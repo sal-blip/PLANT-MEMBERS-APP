@@ -47,6 +47,13 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 - Use two beta accounts to test the help loop. Search Answers, carry the search into a question, post a reply from the second account, then reopen the original thread from the alert or Launch Pad and add an update. Verify older posts and bookmarks in the Feed filters. Reuse the existing check-in milestones to measure starts and returns.
 - Add a staff-only Collections suggestion queue if the team needs to review inside S3. The Overskill data table can serve as the review inbox during the pilot. Leave final Catch Up / Field Notes placement open while testing how members find updates.
 
+#### Free member beta checkpoint · December 8, 2026
+
+- Reviewed the two draft lessons and verified that the three existing Plant Answers they reference are published. The member takes a reference photo or note, records the first check-in, then compares the same plant seven days later. Sharing the comparison in Community is optional.
+- Launch Pad now checks course availability before offering the challenge. Once a member starts, it shows when the follow-up opens and links to the saved lesson. While the course is a draft, the Welcome Tour and Launch Pad point to Plant Academy. Catch Up links to the public challenge overview.
+- Launch Pad and the global bell open the exact reply, even after a reload or on a busy thread. The inbox refreshes when the member returns to the app.
+- Mobile Chromium tests passed with simulated auth, progress, and two member accounts. The checks covered the welcome flow, failed-save recovery, week-later completion, and Answers search through a Community reply and follow-up. Live sign-in, notification delivery, and real-device behavior still need the two-account preview check. After that, publish the pilot lesson and verify the date before assigning the Roadmap countdown.
+
 ### 2. Close a purchase loop and validate the first paid tier
 
 - Pick one published Plant Answer and one matching guide. Verify the member can preview it in S3, buy it on Whop, and reopen the owned guide after signing back in. Check the return after failed or canceled checkout and the ownership state after a refund.
