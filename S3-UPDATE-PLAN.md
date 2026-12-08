@@ -86,6 +86,7 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 #### Direct Whop checkout preview
 
 - Whop issued a checkout configuration for the pilot guide under the existing Houseplant & Indoor Plant Care merchant account. The [S3 preview pilot](https://preview-erblbx.overskill.app/members/community/answers/c87ef391-46f9-4c0b-8f60-5e6b69bf9a27?test-guide=1) uses Whop's embedded form inside the guide dialog.
+- The preview uses current Whop Elements with the existing store’s checkout configuration. Overskill’s editor reports that its managed checkout upgrade needs support. The editor notice and a real checkout still need to be verified separately.
 - Prefill the current S3 member's email. The browser completion message starts a server purchase check. The guide becomes owned only when the authenticated ledger confirms that exact product, and the check can resume after refreshing.
 - Mobile browser tests used a simulated Whop frame and ledger. They covered staying in the S3 tab, cancellation, confirmation pending across a reload, and exact-product ownership. Live buyer checkout, purchase history, and hosting the full guide in S3 remain to be verified or built.
 
