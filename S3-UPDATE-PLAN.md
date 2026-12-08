@@ -83,6 +83,12 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 - Use **Tropical Plant Care Kit** for the future pilot. Obtain a publishable source or approved export from Synthesise to host the guide inside S3. The verified Whop catalog connection provides product and experience metadata. The separate Overskill embedded payment endpoint returned `plan_unavailable` for the current guide plan. Verify that Overskill Payments can accept a Whop plan for this guide under its managed account before enabling the pop-up for members.
 - Acceptance covers a signed-in checkout, one product unlocked, a receipt and guide available on another device, and correct behavior after cancel, retry, an unrelated account, and refund. Confirm the test with a purchase before publishing the new flow.
 
+#### Direct Whop checkout preview
+
+- Whop issued a checkout configuration for the pilot guide under the existing Houseplant & Indoor Plant Care merchant account. The [S3 preview pilot](https://preview-erblbx.overskill.app/members/community/answers/c87ef391-46f9-4c0b-8f60-5e6b69bf9a27?test-guide=1) uses Whop's embedded form inside the guide dialog.
+- Prefill the current S3 member's email. The browser completion message starts a server purchase check. The guide becomes owned only when the authenticated ledger confirms that exact product, and the check can resume after refreshing.
+- Mobile browser tests used a simulated Whop frame and ledger. They covered staying in the S3 tab, cancellation, confirmation pending across a reload, and exact-product ownership. Live buyer checkout, purchase history, and hosting the full guide in S3 remain to be verified or built.
+
 ### 3. Close the Plant Drop acquisition loop
 
 - Publish the standalone destination when the entry and winner flows are ready. Use the same published drop ID, image, and entry times for its public page and the Launch Pad card.
