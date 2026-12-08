@@ -36,4 +36,34 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 - Shop retail prices, product photos, and checkout links need supplier verification. The first three cards can show the existing illustrations.
 - The Plant Drop card reads a published JSON feed when `VITE_PLANT_DROP_FEED_URL` and `VITE_PLANT_DROP_PUBLIC_URL` are configured. The standalone project has a preview URL but no published URL. Ticket carryover still needs verified account linking.
 - The Rewards page and badge are staged. Keep `VITE_REWARDS_ENABLED` off until S3 has an authoritative rewards service. The client expects `GET /api/rewards`, `POST /api/rewards/check-in`, and `POST /api/rewards/seen`. The service needs an idempotent daily award and verified earning events.
-- Use the S3 preview for rollout checks. Existing production membership and checkout remain on their published version until a separate publish.
+- Use the S3 preview for rollout checks. On December 8, Overskill reported a subsequent production deployment (`954623`). The Cloud network blocked direct access to the live domain, so live behavior still needs a phone smoke test.
+
+## Next delivery sequence
+
+### 1. Close the free member loop
+
+- Start from a public share link on a real phone. Join, finish the Welcome Tour, and land on Launch Pad. Compare sign-in and return behavior against the preview fixtures.
+- Review the existing Day 1 and Day 7 Plant Check-In draft. Recommended first deliverable is the free check-in loop. Use one plant, record an observation, and reopen the same check-in a week later. Until the lesson is approved, keep the tour’s Plant Academy fallback. Add the Roadmap countdown only when the deliverable date is confirmed.
+- Use two beta accounts to test the help loop. Search Answers, carry the search into a question, post a reply from the second account, then reopen the original thread from the alert or Launch Pad and add an update. Verify older posts and bookmarks in the Feed filters. Reuse the existing check-in milestones to measure starts and returns.
+- Add a staff-only Collections suggestion queue if the team needs to review inside S3. The Overskill data table can serve as the review inbox during the pilot. Leave final Catch Up / Field Notes placement open while testing how members find updates.
+
+### 2. Close a purchase loop and validate the first paid tier
+
+- Pick one published Plant Answer and one matching guide. Verify the member can preview it in S3, buy it on Whop, and reopen the owned guide after signing back in. Check the return after failed or canceled checkout and the ownership state after a refund.
+- Define and finish one instantly usable Silver benefit. Start by checking what already exists for the Plant Answers PDF and Gnat Resource Kit Plus. Confirm recurring Silver savings, Gold’s software and monthly expert schedule, Platinum’s distinct benefit, and the scope of Diamond lifetime coverage.
+- Confirm how existing Founders transition to Year 2 prices, including renewal consent and effective dates. Keep new enrollment paused until checkout, access, an upgrade, and an end-of-term downgrade have been verified. Preserve legacy passes and receipts.
+- Validate one physical Shop listing before filling all ten product cards. Obtain the exact supplier variant, approved photo, regular retail price, dealer checkout URL, and proof of how the member discount applies. Check the full handoff as a member.
+
+### 3. Close the Plant Drop acquisition loop
+
+- Publish the standalone destination when the entry and winner flows are ready. Use the same published drop ID, image, and entry times for its public page and the Launch Pad card.
+- Confirm the standalone physical-plant Buy it now decision. Keep the free drawing and optional S3 signup clear.
+- Implement verified ticket linking before offering carryover. Test from a Facebook link through a free entry, optional S3 signup, and the same ticket on return. Repeating the claim or changing accounts must not issue an extra ticket or expose someone else’s entry.
+
+### 4. Close the Rewards loop
+
+- Start with one daily point in a server-authoritative ledger. Verify that refreshing, signing in on another device, or retrying a slow request awards only one point for the same day. Verify that the badge leads to Rewards and the Welcome Tour shows the real award.
+- Set the earning rules for helpful Community replies, eligible learning completions, and verified purchases. Use verified events and reverse refunded purchases.
+- Decide redemption limits and available perks after the earning flow is reliable. Keep the Plant Drop drawing free and keep purchase-earned points out of drawing entries under the proposed design.
+
+The first beta should prove the free member loop end to end, then one verified purchase. Shop catalog research and Plant Drop publication preparation can run alongside that work.
