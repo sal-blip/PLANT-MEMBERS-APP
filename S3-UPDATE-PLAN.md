@@ -86,9 +86,9 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 #### Direct Whop checkout preview
 
 - Whop issued a checkout configuration for the pilot guide under the existing Houseplant & Indoor Plant Care merchant account. The [S3 preview pilot](https://preview-erblbx.overskill.app/members/community/answers/c87ef391-46f9-4c0b-8f60-5e6b69bf9a27?test-guide=1) uses Whop's embedded form inside the guide dialog.
-- The preview uses current Whop Elements with the existing store’s checkout configuration. Overskill’s editor reports that its managed checkout upgrade needs support. The editor notice and a real checkout still need to be verified separately.
-- Prefill the current S3 member's email. The browser completion message starts a server purchase check. The guide becomes owned only when the authenticated ledger confirms that exact product, and the check can resume after refreshing.
-- Mobile browser tests used a simulated Whop frame and ledger. They covered staying in the S3 tab, cancellation, confirmation pending across a reload, and exact-product ownership. Live buyer checkout, purchase history, and hosting the full guide in S3 remain to be verified or built.
+- A member completed payment in the embedded form on Android while already signed in to Whop. After payment, Whop opened the store workspace. Overskill’s editor separately reports that its managed checkout upgrade needs support.
+- On a payment completion, S3 now sends the buyer to the guide in My Library. The pilot checkout configuration uses that S3 destination for Whop’s return as well. S3 shows ownership only after the authenticated ledger confirms the exact product, and the check can resume after refreshing.
+- Simulated mobile browser tests covered returning to the right guide, cancellation, a declined payment, and server-confirmed ownership. A live test of the corrected return and a checkout by someone signed out of Whop remain open. Purchase History and hosting the full guide in S3 are still pending.
 
 ### 3. Close the Plant Drop acquisition loop
 
