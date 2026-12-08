@@ -75,6 +75,14 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 - Mobile automation passed with simulated checkout and access responses, including cancel, failed reconciliation, return, reload, and refund. After setting the Whop account ID, the live preview catalog returned 20 products from the plantcare store. Production still reports missing `WHOP_ACCOUNT_ID`. The selected guide is outside the preview catalog response. Its exact plan is verified directly with Whop and remains reachable from the explicit pilot link. A real buyer checkout and access sync are pending.
 - Whop can also bill paid subscriptions if the team selects it for new memberships. Confirm each plan and its S3 entitlements before enrollment. Supplier checkout remains the plan for physical Shop items.
 
+#### Revised guide purchase flow
+
+- The buyer test required a second account and showed the broader Whop store. Several distinct guide products, including three Amaryllis listings, share one Synthesise experience. Store visibility and access to individual guide files still need separate verification.
+- Target one S3 account for the whole journey. A Plant Answer opens a guide preview. The signed-in member pays in a payment window in S3, sees the receipt under Purchase History, and opens the guide from My Library. Keep saved previews distinct from verified purchases.
+- Use a server-confirmed paid event and the S3 buyer ID from the checkout session to record the order and unlock its exact guide. A refund must update the purchase history and access. Member and guide authorization stays on the server, including access to downloads. Keep a verified migration path for existing Whop purchasers.
+- Pilot **Tropical Plant Care Kit**. Obtain a publishable source or approved export from Synthesise to host the guide inside S3. Whop's product and experience API responses provide catalog metadata. The existing S3 embedded payment endpoint returned `plan_unavailable` when asked to open the current guide plan. Verify whether Overskill Payments can accept a plan for this guide under its managed account. Select another embedded payment provider only if needed and approved. Existing Founders checkout and legacy guide links can remain available during the pilot.
+- Acceptance covers a signed-in checkout, one product unlocked, a receipt and guide available on another device, and correct behavior after cancel, retry, an unrelated account, and refund. Confirm the test with a purchase before publishing the new flow.
+
 ### 3. Close the Plant Drop acquisition loop
 
 - Publish the standalone destination when the entry and winner flows are ready. Use the same published drop ID, image, and entry times for its public page and the Launch Pad card.
