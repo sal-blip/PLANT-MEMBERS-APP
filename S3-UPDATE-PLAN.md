@@ -63,12 +63,12 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 
 ### 2. Close a purchase loop and validate the first paid tier
 
-- Pick one published Plant Answer and one matching guide. Verify the member can preview it in S3, buy it on Whop, and reopen the owned guide after signing back in. Check the return after failed or canceled checkout and the ownership state after a refund.
+- Use one published Plant Answer and one matching guide for the future checkout test. Verify that the member can preview it, pay through Whop in an S3 pop-up, and reopen the owned guide after signing back in. Check canceled and failed payments and the ownership state after a refund.
 - Define and finish one instantly usable Silver benefit. Start by checking what already exists for the Plant Answers PDF and Gnat Resource Kit Plus. Confirm recurring Silver savings, Gold’s software and monthly expert schedule, Platinum’s distinct benefit, and the scope of Diamond lifetime coverage.
 - Confirm how existing Founders transition to Year 2 prices, including renewal consent and effective dates. Keep new enrollment paused until checkout, access, an upgrade, and an end-of-term downgrade have been verified. Preserve legacy passes and receipts.
 - Validate one physical Shop listing before filling all ten product cards. Obtain the exact supplier variant, approved photo, regular retail price, dealer checkout URL, and proof of how the member discount applies. Check the full handoff as a member.
 
-#### First Whop guide test
+#### Earlier hosted Whop checkout test
 
 - Pilot one published answer, **How to transition outdoor plants indoors for winter**, and the **Tropical Plant Care Kit**. The Whop API confirmed a $17 one-time checkout at the time of testing. The association is available through the [explicit preview link](https://preview-erblbx.overskill.app/members/community/answers/c87ef391-46f9-4c0b-8f60-5e6b69bf9a27?test-guide=1).
 - Preview in S3, open Whop checkout, then return to the library tab. S3 checks Whop on return and offers **Check my purchase**. Only the authenticated access ledger determines ownership. Verified purchases appear in **My Library**, where members can open the content on Whop.
@@ -78,9 +78,9 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 #### Revised guide purchase flow
 
 - The buyer test required a second account and showed the broader Whop store. Several distinct guide products, including three Amaryllis listings, share one Synthesise experience. Store visibility and access to individual guide files still need separate verification.
-- Target one S3 account for the whole journey. A Plant Answer opens a guide preview. The signed-in member pays in a payment window in S3, sees the receipt under Purchase History, and opens the guide from My Library. Keep saved previews distinct from verified purchases.
+- The required payment flow uses one S3 account. A Plant Answer opens the guide preview, and Buy opens an embedded payment pop-up inside the current S3 page. Whop processes the payment. The member completes checkout without a Whop storefront visit or separate Whop sign-in, sees the receipt in S3 Purchase History, and opens the purchased guide in S3 My Library. Keep saved previews distinct from verified purchases.
 - Use a server-confirmed paid event and the S3 buyer ID from the checkout session to record the order and unlock its exact guide. A refund must update the purchase history and access. Member and guide authorization stays on the server, including access to downloads. Keep a verified migration path for existing Whop purchasers.
-- Pilot **Tropical Plant Care Kit**. Obtain a publishable source or approved export from Synthesise to host the guide inside S3. Whop's product and experience API responses provide catalog metadata. The existing S3 embedded payment endpoint returned `plan_unavailable` when asked to open the current guide plan. Verify whether Overskill Payments can accept a plan for this guide under its managed account. Select another embedded payment provider only if needed and approved. Existing Founders checkout and legacy guide links can remain available during the pilot.
+- Use **Tropical Plant Care Kit** for the future pilot. Obtain a publishable source or approved export from Synthesise to host the guide inside S3. The verified Whop catalog connection provides product and experience metadata. The separate Overskill embedded payment endpoint returned `plan_unavailable` for the current guide plan. Verify that Overskill Payments can accept a Whop plan for this guide under its managed account before enabling the pop-up for members.
 - Acceptance covers a signed-in checkout, one product unlocked, a receipt and guide available on another device, and correct behavior after cancel, retry, an unrelated account, and refund. Confirm the test with a purchase before publishing the new flow.
 
 ### 3. Close the Plant Drop acquisition loop
