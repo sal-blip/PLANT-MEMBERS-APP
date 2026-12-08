@@ -31,7 +31,7 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 
 ## Preview implementation checkpoint
 
-- The first S3 preview pass contains Membership, the Welcome Tour, Roadmap, Plant Weather, the two Feed filters, Collections, the Answers handoff and guide picker, and the ten-product Shop preview.
+- The first S3 preview pass contains Membership, the Welcome Tour, Roadmap, Plant Weather, the two Feed filters, Collections, the Answers handoff and guide picker, and the ten-product Shop preview. The 7-Day Plant Check-In is still a draft, so the Welcome Tour offers Plant Academy until the course is published.
 - Collection suggestions are stored privately in the user-scoped `collection_suggestion` entity. Review them in the Overskill data table. An in-app admin queue still needs a server-side staff read.
 - Shop retail prices, product photos, and checkout links need supplier verification. The first three cards can show the existing illustrations.
 - The Plant Drop card reads a published JSON feed when `VITE_PLANT_DROP_FEED_URL` and `VITE_PLANT_DROP_PUBLIC_URL` are configured. The standalone project has a preview URL but no published URL. Ticket carryover still needs verified account linking.
