@@ -54,6 +54,13 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 - Launch Pad and the global bell open the exact reply, even after a reload or on a busy thread. The inbox refreshes when the member returns to the app.
 - Mobile Chromium tests passed with simulated auth, progress, and two member accounts. The checks covered the welcome flow, failed-save recovery, week-later completion, and Answers search through a Community reply and follow-up. Live sign-in, notification delivery, and real-device behavior still need the two-account preview check. After that, publish the pilot lesson and verify the date before assigning the Roadmap countdown.
 
+#### 7-Day Plant Check-In release plan
+
+- Staff can open the real draft lessons in the Overskill preview from [Admin Tools → Courses](https://preview-erblbx.overskill.app/members/admin?tab=courses&rehearse=plant-check-in). Save Day 1, check that Day 7 is locked, use **Simulate seven days**, then save Day 7. Test progress stays in that browser tab.
+- The first pilot uses two checkpoints. On Day 1, choose one plant and keep a reference photo or note. Seven days after saving, reopen the exercise from Launch Pad and compare the same detail. Members can choose to share what changed in Community. S3 saves completion dates. Members keep the observation or photo themselves for this pilot.
+- To open the member pilot, publish the draft course and activate its staged Launch Pad step once the release is approved. Verify a regular member can save Day 1, sign back in on another device, and save Day 7 after the actual interval. Use a second account to check progress isolation. Confirm real persistence, the return link, and optional sharing before promoting it more broadly.
+- Launch Pad provides the return cue today. A timed email or push reminder would need a scheduled send tied to the saved Day 1 date and notification preferences.
+
 ### 2. Close a purchase loop and validate the first paid tier
 
 - Pick one published Plant Answer and one matching guide. Verify the member can preview it in S3, buy it on Whop, and reopen the owned guide after signing back in. Check the return after failed or canceled checkout and the ownership state after a refund.
