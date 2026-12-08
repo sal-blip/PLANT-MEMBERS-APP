@@ -68,6 +68,13 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 - Confirm how existing Founders transition to Year 2 prices, including renewal consent and effective dates. Keep new enrollment paused until checkout, access, an upgrade, and an end-of-term downgrade have been verified. Preserve legacy passes and receipts.
 - Validate one physical Shop listing before filling all ten product cards. Obtain the exact supplier variant, approved photo, regular retail price, dealer checkout URL, and proof of how the member discount applies. Check the full handoff as a member.
 
+#### First Whop guide test
+
+- Pilot one published answer, **How to transition outdoor plants indoors for winter**, and the **Tropical Plant Care Kit**. The Whop API confirmed a $17 one-time checkout at the time of testing. The association is available through the [explicit preview link](https://preview-erblbx.overskill.app/members/community/answers/c87ef391-46f9-4c0b-8f60-5e6b69bf9a27?test-guide=1).
+- Preview in S3, open Whop checkout, then return to the library tab. S3 checks Whop on return and offers **Check my purchase**. Only the authenticated access ledger determines ownership. Verified purchases appear in **My Library**, where members can open the content on Whop.
+- Mobile automation passed with simulated checkout and access responses, including cancel, failed reconciliation, return, reload, and refund. The live catalog endpoint reported missing `WHOP_ACCOUNT_ID` in both environments. Verify `WHOP_API_KEY` and `WHOP_ACCOUNT_ID` in Overskill before the live access check. The Codex Cloud connection is separate.
+- Whop can also bill paid subscriptions if the team selects it for new memberships. Confirm each plan and its S3 entitlements before enrollment. Supplier checkout remains the plan for physical Shop items.
+
 ### 3. Close the Plant Drop acquisition loop
 
 - Publish the standalone destination when the entry and winner flows are ready. Use the same published drop ID, image, and entry times for its public page and the Launch Pad card.
