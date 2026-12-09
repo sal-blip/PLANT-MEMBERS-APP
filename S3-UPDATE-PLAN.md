@@ -92,10 +92,16 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 
 #### Published Amaryllis purchase and in-app delivery
 
+- **Status: Paused.** Resume with the existing Whop and Synthesise setup. Jonny chose Synthesise because it made ready-to-sell products that worked with Whop checkout.
 - On December 8, 2026, the Android test used the published S3 app. Whop recorded a successful $0 **Amaryllis Gift Care Kit** purchase at 6:12 p.m. Eastern and confirmed the buyer’s access. The payment record identified Whop-hosted checkout. After purchase, the buyer landed in the Whop workspace. S3 showed no purchase in My Library and still offered **Get it on Whop**. The seller account’s Whop API listed no registered webhooks. The production access sync failure still needs a signed-in trace.
 - Keep Whop for processing payments and keep the member’s library and reading experience in S3. After server verification, automatically add the exact product to **My Library**. The buyer should have no Save step. On the Plant Answer and guide preview, show **View in My Library** once ownership is verified. While the check is pending, avoid prompting the member to pay again. Keep the receipt in S3 Purchase History.
 - The Amaryllis product grants access to a Synthesise experience. Whop’s API returned no native course for that experience. Whop exposes purchase and access data and can read native course lessons and their attachments. Synthesise content needs an approved export or authorized content API. A live Synthesise connection is optional if we can import the source. [Whop API specification](https://api.whop.com/openapi.json)
 - Resume with one approved Amaryllis source file. Serve the guide through a private reader in S3 and use the Plant Academy lesson player for courses. Check the member’s product access server-side before serving paid content. Reconcile the existing Amaryllis purchase, then prove it appears automatically and opens in S3 without another payment. Also test embedded checkout with a buyer who starts signed out of Whop.
+
+#### Plan B — Coassemble (deferred)
+
+- Revisit Coassemble if the Synthesise guides cannot be exported or served in S3, or if Jonny needs an embedded course builder. Overskill’s connector documents read actions. Coassemble’s separate API supports an embedded builder and player with signed learner links. Whop would still handle checkout, and S3 would verify purchase access before opening the course in My Library. [Overskill connector](https://www.overskill.com/integrations/coassemble/docs) · [Coassemble embed starter](https://github.com/coassemble/embed-starter)
+- A paid plan with API and authoring access is required for embedded authoring. The starter’s simulated tests passed. Independent customer reviews, pricing and learner limits, and a live S3 mobile checkout-to-course test remain open. [Coassemble plan requirements](https://github.com/coassemble/moodle-mod_coassemble#requirements)
 
 ### 3. Close the Plant Drop acquisition loop
 
