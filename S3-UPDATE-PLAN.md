@@ -105,6 +105,8 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 
 ### 3. Close the Plant Drop acquisition loop
 
+- Preserve Jonny’s [original Daily Plant Drop](https://daily-plant-drop.overskill.app) funnel. Visitors follow the Facebook link to the standalone site, sign in to a free Plant Drop account, and complete the Plant Passport with their name, email, and mailing address before claiming their first entry. The site confirms the claim on screen and records it in My Entries. Members return to the same Plant Drop address and use the same account to see their entries.
+- Keep up to four free entries per drop. Members can claim the first entry, return at six-hour intervals for up to two more while the drop is open, and earn one share bonus. Keep prize eligibility, winner review, and the 60-day featured-prize cooldown from the original rules. Email and SMS marketing consent stays optional. [Original giveaway rules](https://daily-plant-drop.overskill.app/rules)
 - Publish the standalone destination when the entry and winner flows are ready. Use the same published drop ID, image, and entry times for its public page and the Launch Pad card.
 - Confirm the standalone physical-plant Buy it now decision. Keep the free drawing and optional S3 signup clear.
 - Implement verified ticket linking before offering carryover. Test from a Facebook link through a free entry, optional S3 signup, and the same ticket on return. Repeating the claim or changing accounts must not issue an extra ticket or expose someone else’s entry.
