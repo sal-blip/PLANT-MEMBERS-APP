@@ -1,14 +1,37 @@
 # S3 Update Plan
 
+## December 15, 2026 · End of day
+
+**Live.** Overskill recorded production deployment `1004802` at 20:45 UTC after verified preview `1004787`. All 41 [public answers](https://my.houseplantanswers.com/answers) include the Club invitation script once. All 40 older Club article links we checked redirected to the correct answer with the Facebook referral intact. [Verification details](HOUSE-PLANT-DOMAIN-CHECKS.md) · [Website roles](S3-BUSINESS-STRUCTURE.md)
+
+**Visitor flow.** Read the full answer → see the free House Plant Club invitation → explore an optional guide or Library shelf → browse related questions. Joining takes guests to registration and the Welcome Tour. Returning signed-in members go to Launch Pad. The shared template applies to future publications. Keep the fallback HTML intact. Routine offer design changes can use `public/answer-offer.js` while the template keeps loading it.
+
+### Next session
+
+1. On a real phone, follow a Facebook link through free signup, confirm the recorded signup source, finish the tour and return as an existing member. Check the guide-specific sign-in path separately.
+2. Verify account settings on two real devices and two accounts. Test independent shortcut edits, reloads and account switching. Then check the Community reply and follow-up flow with both accounts.
+3. With isolated test data, publish, edit, withdraw and restore an answer. Check its URL, photo, guide fallback, related links and sitemap. Review the eight guide selections and missing photos. [Publishing checklist](HOUSE-PLANT-ANSWERS-DOMAIN-PLAN.md#automatic-publishing-and-release-checks)
+4. Keep the 7-Day Check-In in testing and the affiliate pilot in staging. Keep Plantigotchi migration, public guide prices and private in-app guide storage deferred. Resume Whop ownership testing with the existing Amaryllis purchase before expanding embedded checkout.
+
+## Account preferences · House Plant Club
+
+The live Club app serves the same bundle as preview, including account preferences. Real cross-device behavior still needs verification.
+
+- Save signed-in preferences automatically in the member’s private database record. Keep this behavior consistent across the app with no sync switch. Every admin has five personal shortcut slots. Save and confirm the one slot edited, refresh other tabs, and reload on return to the app.
+- Use the same account record for theme, Plant Weather location and Indoor/Patio choice, Welcome Tour completion, Plant Drop minimization for the current drawing, dismissed notices, activity counts, viewed Sprouts, learning activity, and the latest plant report reference. Resume the Gnat Care Plan from its existing protocol record.
+- Import member-specific settings when the original browser next opens the feature while signed in. A different domain cannot read that browser’s old data. Shared browser settings without an owner, such as theme and grow space, start from defaults until the member chooses again.
+- Keep device permissions, installation prompts, sign-in sessions and the 7-Day rehearsal device-specific. Defer Plantigotchi. An empty private table exists, with no game connection or imported saves.
+- Browser tests used simulated accounts and storage. For the live check, save different pins on two accounts, reopen each on a second device, and confirm both isolation and recovery with real Overskill authentication. Check weather, theme, and tour completion on both devices. The preview and live app share the database.
+
 ## Membership, Welcome Tour, and Roadmap
 
 - Add **Membership** to the main menu. Link to it from the public homepage, Roadmap, and Founders Preview. Show the signed-in member’s verified plan, existing pass, and billing management where supported. Compare all five tiers and distinguish available benefits from planned benefits.
 - Bronze is free. Founders pricing covers the first full year at $7 for Silver, $27 for Gold, and $47 for Platinum. Diamond is $297 lifetime. From the start of Year 2, monthly and annual prices are $7/$70, $27/$270, and $47/$470 respectively. Diamond is $1,497 lifetime. Keep new paid enrollment paused while benefits and billing are configured. When paid plan changes are ready, show the cost and effective date before confirmation. Apply upgrades after confirmed payment and downgrades when the current paid term ends.
-- Replace the first-visit photo check with a Welcome Tour after sign-in. Introduce Community, Plant Academy, and Launch Pad, then point to the first challenge when available. Include daily Rewards when the feature is active. The tour uses zero Overskill AI calls.
+- Replace the first-visit photo check with a Welcome Tour after sign-in. Introduce Community, learning tools and Launch Pad, then point to the first challenge when available. Include daily Rewards when the feature is active. The tour uses zero Overskill AI calls.
 - Use Roadmap for member progress and quarterly milestones. Move the pricing comparison to Membership. Add a countdown when the next deliverable and its date are confirmed.
 - Keep Plant Weather first. Show current conditions, temperature, and the Indoor/Patio selector and care tip on the main card. Put the detailed humidity, wind, and air quality graphics in More, with overnight low, rain window, and gust forecast.
 
-## Community and Plant Academy
+## Community and learning
 
 - Put slim My Posts and Saved Posts filters side by side below Sprouts and above the Feed settings. Use a mint profile icon and a gold bookmark. Filter across accessible posts, including older posts. Return to the full Feed from the same controls. Move Saved Posts out of More and retain a working path from old bookmarks links.
 - Carry the plant or symptom into the composer when a member asks from a zero-result Answers search or from a published answer. Suggest a Whop guide to editors by plant and symptom. Editors can keep, replace, or clear it. Members can preview it in S3, buy through Whop, or open it if owned. Show “No related guide yet” and “Browse Plant Care Library” when unmatched.
@@ -17,9 +40,9 @@
 
 ## Shop, Plant Drop, and Rewards
 
-- Use the supplier’s ten 4-inch candidates for a local Shop demo. Verify exact variants, recent demand, retail prices, approved photos, and product links. Show the regular price crossed out and the 20% preview member price beneath it. The supplier handles checkout.
-- Initial candidates are Monstera deliciosa, Golden Pothos, Laurentii Snake Plant, ZZ Plant, Bonnie Spider Plant, Braided Money Tree, Ficus Tineke, Philodendron Brasil, Pink Princess, and Thai Constellation. Feature Monstera, Golden Pothos, and Laurentii on Launch Pad. The December 8 supplier snapshot lists wholesale costs, not customer retail prices. Recheck Thai Constellation stock first.
-- Preserve Plant Drop as a distinct public experience. Use S3’s `/plant-drop` page as its eventual Facebook destination, with one sign-in and one ticket ledger after existing entries can be carried over safely. Entry is free and joining the broader S3 community is optional. Launch Pad links to the page through a floating plant card, with shared entry times and status when the feed is connected. Let members minimize it per drop.
+- Start with one manually curated sample, Golden Pothos, in Shop Discounts and Launch Pad. Keep the remaining physical plant candidates for later. Only House Plant Shop will accept retail orders.
+- Keep the free drawing separate. The December 12 handoff supersedes the earlier voucher and ten-product demo proposals. See the pilot below.
+- Use [S3 – FreePlantDrop](https://app.freeplantdrop.com/) as the intended public site for the existing `dropline-remix-copy-hzdh` project. Verify the custom domain before changing referral links. Facebook visitors can open it directly. The animated Launch Pad card opens the drawing details in S3, then **Visit Plant Drop** opens the standalone homepage. Entry is free and joining House Plant Club is optional.
 - Add Rewards at the top left of the global menu with a gold medal. Use Plant Points as the working name. Award one point on the first signed-in visit each day. Add awards for helpful replies, verified course or class completion, and verified purchases. Reverse purchase awards on refunds. Show balance, earning history, and available rewards.
 - Add a tiny gold badge to the flower menu icon. Show points earned since the last Rewards visit or a dot for an outstanding action. Briefly shimmer for a new award or action and respect reduced motion. Show the first earned point and the menu location in the Welcome Tour.
 
@@ -27,18 +50,33 @@
 
 Test mobile signup through the Welcome Tour, Launch Pad and challenge links, Founder receipt access, membership states, Feed pagination, reduced motion, and duplicate prevention for tickets and awards. Use the Overskill managed source and preview workflow.
 
-Confirm the first deliverable date, paid benefit availability, billing setup, the standalone Buy it now button, and future points-for-tickets rules before enabling those features.
+Confirm the first deliverable date, paid benefit availability, billing setup, the tracked retail code, and future points-for-tickets rules before enabling those features.
 
-## Preview implementation checkpoint
+## Earlier preview checkpoint · December 8, 2026
 
-- The first S3 preview pass contains Membership, the Welcome Tour, Roadmap, Plant Weather, the two Feed filters, Collections, the Answers handoff and guide picker, and the ten-product Shop preview. The 7-Day Plant Check-In is still a draft, so the Welcome Tour offers Plant Academy until the course is published.
+- The first S3 preview pass contains Membership, the Welcome Tour, Roadmap, Plant Weather, the two Feed filters, Collections, the Answers handoff and guide picker, and the original ten-product Shop preview. The December 12 pilot reduced shopping to one hand-picked product. The 7-Day Plant Check-In is still a draft, so the Welcome Tour offers Plant Academy until the course is published.
 - Collection suggestions are stored privately in the user-scoped `collection_suggestion` entity. Review them in the Overskill data table. An in-app admin queue still needs a server-side staff read.
-- Shop retail prices, product photos, and checkout links need supplier verification. The first three cards can show the existing illustrations.
-- S3 has a public `/plant-drop` page and a Launch Pad card that stays visible between drops. The card links to the S3 page and uses a floating transparent PNG with a moving gold border. Set `VITE_PLANT_DROP_FEED_URL` to show a scheduled plant, countdown, or recent results. Add `cutout_image_url` to a drop’s feed record to replace the default Monstera with a transparent image of the featured plant. The page links to the existing Daily Plant Drop drawing and My Entries during the transition. The shared sign-in and ticket migration still need backend work.
+- Shop retail prices, product photos, and checkout links need supplier verification. Use the existing Golden Pothos illustration for the preview.
+- In S3 preview, the Launch Pad card and public `/plant-drop` overview read the remix’s public plant-drop records. They refresh every minute and when a member returns to the tab. A recorded opening time drives the next-drop countdown. The overview shows the prize, description, photo, and Eastern entry times. My Entries opens My Collection in the remix. The floating card uses a transparent prize image if the record has one.
 - The Rewards page and badge are staged. Keep `VITE_REWARDS_ENABLED` off until S3 has an authoritative rewards service. The client expects `GET /api/rewards`, `POST /api/rewards/check-in`, and `POST /api/rewards/seen`. The service needs an idempotent daily award and verified earning events.
 - Use the S3 preview for rollout checks. On December 8, Overskill reported a subsequent production deployment (`954623`). The Cloud network blocked direct access to the live domain, so live behavior still needs a phone smoke test.
 
 ## Next delivery sequence
+
+### House Plant Answers publishing
+
+- The initial preview broke 23 of 40 addresses. The corrective pass restored all 40. Use the [latest checks](HOUSE-PLANT-DOMAIN-CHECKS.md) for current counts.
+- Admins can preview Google and Facebook snippets privately above Publish. Keep global indexing rules. The per-answer Google toggle remains deferred.
+- Exclude hidden Whop products and their images. Review the existing Ficus answer paired with a Philodendron guide. Where no suitable public product exists, show the general Plant Care Library preview.
+
+### Guide handoff and delivery
+
+- Preserve the selected guide when a visitor signs in or joins from its preview. If sign-in is cancelled, return to the public guide. Include an explicit guide ID in the managed header link in the next template update so it also works with referrer information disabled.
+- My Library should show saved previews and verified purchases. A saved guide that becomes a purchase gets one Owned entry. A bookmark alone grants no paid access. Check the existing Amaryllis purchase against the signed-in account before calling the payment flow complete. The team will run real-world tests.
+- **Deferred** — store guide files privately in House Plant Club with a database record for each asset and enforce access before opening the in-app reader. For now, verified owners use the existing Whop link.
+- **Publishing rule** — keep the original Facebook link when editing a published answer. On withdrawal, hide the article from public links, related answers, directory and sitemap. Show a generic 404 with “This answer is no longer available” and a Browse Answers button. Keep the record available privately. The Delete draft action is reserved for drafts that have never been published.
+- **Related answers** — retain up to three public matches below the Club invitation. Rank shared plant and symptom first, omit the section when nothing matches and remove withdrawn links.
+
 
 ### 1. Close the free member loop
 
@@ -66,7 +104,7 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 - Use one published Plant Answer and one matching guide for the future checkout test. Verify that the member can preview it, pay through Whop in an S3 pop-up, and reopen the owned guide after signing back in. Check canceled and failed payments and the ownership state after a refund.
 - Define and finish one instantly usable Silver benefit. Start by checking what already exists for the Plant Answers PDF and Gnat Resource Kit Plus. Confirm recurring Silver savings, Gold’s software and monthly expert schedule, Platinum’s distinct benefit, and the scope of Diamond lifetime coverage.
 - Confirm how existing Founders transition to Year 2 prices, including renewal consent and effective dates. Keep new enrollment paused until checkout, access, an upgrade, and an end-of-term downgrade have been verified. Preserve legacy passes and receipts.
-- Validate one physical Shop listing before filling all ten product cards. Obtain the exact supplier variant, approved photo, regular retail price, dealer checkout URL, and proof of how the member discount applies. Check the full handoff as a member.
+- Validate the single manual product before considering expansion. Obtain the exact supplier variant, approved photo, regular retail price, retail product URL, and proof of how the member discount applies. Check the full handoff as a member.
 
 #### Earlier hosted Whop checkout test
 
@@ -76,6 +114,8 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 - Whop can also bill paid subscriptions if the team selects it for new memberships. Confirm each plan and its S3 entitlements before enrollment. Supplier checkout remains the plan for physical Shop items.
 
 #### Revised guide purchase flow
+
+**Target behavior.** The embedded checkout pilot remains limited to one guide. The membership offer release did not enable automatic embedded checkout across the catalog. Keep price discovery in checkout for now. Of 34 products, 23 had verified positive prices in Whop, but the public feed returned blank price fields. Do not substitute guessed prices.
 
 - The buyer test required a second account and showed the broader Whop store. Several distinct guide products, including three Amaryllis listings, share one Synthesise experience. Store visibility and access to individual guide files still need separate verification.
 - The required payment flow uses one S3 account. A Plant Answer opens the guide preview, and Buy opens an embedded payment pop-up inside the current S3 page. Whop processes the payment. The member completes checkout without a Whop storefront visit or separate Whop sign-in, sees the receipt in S3 Purchase History, and opens the purchased guide in S3 My Library. Keep saved previews distinct from verified purchases.
@@ -105,12 +145,25 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 
 ### 3. Close the Plant Drop acquisition loop
 
-- Preserve Jonny’s [original Daily Plant Drop](https://daily-plant-drop.overskill.app) funnel. Visitors follow the Facebook link to the standalone site, sign in to a free Plant Drop account, and complete the Plant Passport with their name, email, and mailing address before claiming their first entry. The site confirms the claim on screen and records it in My Entries. Members return to the same Plant Drop address and use the same account to see their entries.
-- Keep up to four free entries per drop. Members can claim the first entry, return at six-hour intervals for up to two more while the drop is open, and earn one share bonus. Keep prize eligibility, winner review, and the 60-day featured-prize cooldown from the original rules. Email and SMS marketing consent stays optional. [Original giveaway rules](https://daily-plant-drop.overskill.app/rules)
-- The original Daily Plant Drop preview offers free S3 membership on the public landing page and after the first confirmed ticket claim. **Explore S3 Plant Academy** opens the public S3 welcome page with `src=plant_drop`. Members can return to the drawing from the confirmation. [Daily Plant Drop preview](https://preview-nmwnzj.overskill.app) · [S3 welcome page](https://plantcare-members-community.overskill.app/?src=plant_drop)
-- Keep the original public drawing as the ticket authority until S3 supports protected claims and the original eligibility and winner rules. Use the same drop ID, image, and entry times for the S3 public page and the Launch Pad card.
-- Confirm the standalone physical-plant Buy it now decision. Keep the free drawing and optional S3 signup clear.
-- Verify the person behind each existing Plant Drop account before mapping it to S3. Preserve original ticket IDs, timestamps, and ownership. Run a read-only migration comparison, then switch claims to the shared ledger at a drop boundary. Test from a Facebook link through a free entry, optional S3 signup, and the same ticket on a second device. Repeating the claim or changing accounts must not issue an extra ticket or expose someone else’s entry.
+#### December 12 staging handoff
+
+[Team handoff](https://docs.google.com/document/d/1kLe_5-mPvbGXtXWicmALbCVAO-fNaPgVi_gaipBlNso/edit?usp=drivesdk) · Scope based on Sal’s pasted summary and Andy’s prior reply. Keep production unchanged until Andy confirms terms and one tracked retail checkout passes.
+
+- **Free giveaway.** Facebook → [Plant Drop preview](https://preview-erybvr.overskill.app/) → sign in to Plant Drop and enter with a phone number → My Collection. House Plant Club signup is optional. For Club members, Launch Pad → [drawing details](https://preview-erblbx.overskill.app/plant-drop) → Plant Drop. The preview environments link to each other. The remix remains the ticket authority. Jonny’s earlier Daily Plant Drop app has separate records.
+- **Entry rules.** Up to four free entries per drawing. After the first claim, two more unlock six hours apart. The quiz and sharing use the same fourth slot. No voucher or purchase. Verify the rules and the ticket service on an authorized test drawing, including after a sign-in, tab switch, conflicting claim and a second device.
+- **Proposed trial.** Four weekly drawings over 30 days. S3 runs the drawings. Confirm House Plant Shop’s prize supply and shipping commitment, participating plants, dates and winner handoff with Andy. In [Plant Drop admin](https://preview-erybvr.overskill.app/admin) expand Weekly pilot to check a possible starting date. This calculator never creates drawings. Check existing daily jobs, reminders and winner reveal settings before scheduling. No trial was activated.
+- **Artwork.** Use a transparent PNG photo for the weekly floating plant. If Overskill supplies a separate cutout_image_url column, the admin editor offers a second URL. A regular photo can appear in details while the card uses its fallback illustration.
+- **Shopping.** [Shop Discounts](https://preview-erblbx.overskill.app/members/shop-discounts) features one manual sample, Golden Pothos. The quiz adds two recommendations for learning. Keep a separate free entry form. The retailer handles payment, shipping, returns and monthly reporting. No S3 cart, wholesale order submission, payment setup or voucher.
+- **Commercial terms.** Jonny proposed 15% off for members and 25% commission to S3. Both are unconfirmed. The $200 tracked-sales benchmark is for trial review. Andy described code-based credit, free shipping and exclusion of refunds and replacements. Confirm commission base, payout timing and method, qualifying items and stock, and any pilot-specific conditions in writing.
+- **Before release.** Verify one exact retail variant, approved price, image, active dates, inventory, product URL and member code. Validate the discount at House Plant Shop and match one authorized transaction to the S3 referral report. Keep the offer unset until ready for a supervised test. No checkout or payment has been initiated by this work.
+- **Technical verification.** Confirm the public schedule from the Club origin, opening and closing times in Eastern time, and the saved drawing ID on the server. The preview rechecks selection before claiming and checks the returned profile. Server enforcement and real cross-device consistency still need a test.
+
+#### Plant Drop quiz preview
+
+- **Find the quiz on Plant Drop and in the fourth-entry card.** “Which plant is for me?” asks about light, care routine, available space, and pet preferences. Guests can see the results, and answers can carry through Plant Drop sign-in in the same tab. [Plant Drop quiz preview](https://preview-erybvr.overskill.app/#plant-match)
+- **Show three sample plants.** Results feature a sample Plant of the Day and two distinct recommendations with reasons. Only the hand-picked featured product can receive an approved retail link in this pilot. The free prize uses the existing winner flow.
+- **Use one free bonus slot.** An eligible entrant who finishes the quiz can claim the existing fourth entry automatically. Sharing unlocks a manual claim to the same server-backed slot. Retakes and repeat visits reuse the same ticket. Quiz answers are stored in the current browser tab for the session.
+- **Verify the pilot before publishing.** Simulated mobile and desktop checks covered both ways to claim, retries, and sign-in. Verify the claim against a real preview drawing and reflect the quiz bonus in the published drawing rules. After retail links are active, compare tracked sales with Andy’s report.
 
 ### 4. Close the Rewards loop
 
