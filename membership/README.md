@@ -27,6 +27,16 @@ Before enrollment, confirm delivery of both Silver resources, eligible discounts
 
 ## Billing setup
 
+### Billing decision
+
+Use **Overskill Native Payments** for every paid House Plant Club membership. Set up Silver, Gold and Platinum subscriptions and Diamond lifetime purchases in the Club app’s Payments catalog. Bronze stays free. Members start checkout inside the Club and manage their subscription through Overskill’s billing controls.
+
+Overskill can use Whop to process a payment behind the scenes. The Club server must verify the native plan and member entitlement before granting tier benefits. Keep the existing direct Whop integration for individual Plant Care Library guides. Never create duplicate membership offers in that store or use guide receipts to assign membership.
+
+[Overskill’s explanation of app access and product sales](https://www.overskill.com/help/articles/selling-access-to-your-app-vs-selling-products-through-your-app)
+
+### Provisioning checklist
+
 1. Start with [setup.json](setup.json). The preview draft contains 11 separate paid prices in USD cents and zero live bindings. Silver, Gold and Platinum each have a dedicated Founders annual price and two standard prices. Diamond has two distinct lifetime prices. Bronze requires no billing plan.
 2. Verify the correct Overskill team and Club app. Inspect existing products and reuse exact matches only. Preserve old passes and all guide purchases separately. Use the Payments dashboard or [authenticated connector](https://www.overskill.com/SKILL.md) to set up products and plans after authorization. Confirm whether inactive staging is available before writing anything.
 3. Use dedicated recurring annual plans at $7, $27 and $47 for Founders. Verify that the initial and renewal amounts match indefinitely. Never implement these prices with a temporary discount. When launch ends, close new enrollment on these IDs while retaining existing subscriptions at the original prices. Open the standard monthly, annual and lifetime plans only to new buyers after launch.

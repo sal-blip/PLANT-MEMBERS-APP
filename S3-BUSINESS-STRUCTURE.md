@@ -27,6 +27,9 @@ The [December 15 domain checks](HOUSE-PLANT-DOMAIN-CHECKS.md) confirm the public
 
 ## Platform and publishing notes
 
+- **House Plant Club memberships** use Overskill Native Payments for plan setup, checkout, renewals and billing management. Bronze is free.
+- **Plant Care Library guides** stay on the existing Whop store. Buying an individual guide grants access to that guide only. See the [membership billing decision](membership/README.md#billing-decision).
+
 - **Overskill** — Earlier notes refer to S3 - HousePlantClub as S3 Plant Academy and S3 - FreePlantDrop as S3 Plant Drop Ship. The member-facing name is **House Plant Club** throughout. Keep existing saved progress and URLs.
 - **ClickFunnels** — Read access to funnels and domains was verified in the Houseplant & Indoor Plant Care workspace (`100161`). Keep the access token in environment secrets.
 - **HousePlantClub** — ClickFunnels lists `www.houseplantclub.com` as connected and secured. Its Funnel Hub (`1016272`) is archived and contains a homepage review page. Keep the archived funnel intact. Use the active site homepage for the new design.

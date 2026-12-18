@@ -84,6 +84,8 @@ Verified the deployed Launch Pad link and comparison at 375, 1024 and 1152 px wi
 
 ## Connect real pricing later
 
+Provision every paid price below through **Overskill Native Payments** in House Plant Club. The existing Whop guide store stays independent. A guide purchase cannot change the member’s Club tier.
+
 | Club tier | Founders | New members after launch |
 | --- | --- | --- |
 | Bronze | Free | Free |

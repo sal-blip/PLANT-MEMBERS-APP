@@ -15,6 +15,8 @@ See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and
 
 ### Membership reviews and checkout
 
+**Decision** — Use Overskill Native Payments for all paid Club memberships, including Diamond lifetime. Keep standalone Plant Care Library purchases on the existing Whop store. [Billing setup](membership/README.md#billing-decision)
+
 The [Club preview](https://preview-erblbx.overskill.app/members/membership) now lets free members review each paid plan before payment. Admins can check the app catalog from the same screen. The deployed app reports Whop with no active subscription offerings. Enrollment stays closed. The [billing checklist](membership/README.md#checkout-preview-and-activation-checklist) covers connecting the Payments workspace, approved IDs, server enforcement, verified account tests and the remaining benefit decisions. The [pricing worksheet](membership/prices.csv) separates the 11 intended prices.
 
 ## December 15, 2026 · End of day
