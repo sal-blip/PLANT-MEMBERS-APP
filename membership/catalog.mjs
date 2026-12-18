@@ -4,12 +4,12 @@ import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 const variable=key=>'VITE_PLAN_CLUB_'+key.replaceAll('-','_').toUpperCase()
 export function worksheet(){
-  const lines=['Proposed product,Offer key,Audience,Billing,USD due,USD renewal,ID variable,Enrollment']
+  const lines=['Proposed product,Offer key,Audience,Billing,USD due,USD renewal,ID variable,Club checkout']
   for(const o of draft.offerings){
     const term={year:'Annual',month:'Monthly',lifetime:'Lifetime (once)'}[o.term]
     lines.push(['House Plant Club '+o.tier,o.key,o.offer==='founders'?'Founders':'New members after launch',
       term,(o.cents/100).toFixed(2),o.renewalCents==null?'None':(o.renewalCents/100).toFixed(2),
-      variable(o.key),'Closed'].join(','))
+      variable(o.key),o.key==='silver-founders'?'Preview only (live payment)':'Closed'].join(','))
   }
   return lines.join('\n')+'\n'
 }

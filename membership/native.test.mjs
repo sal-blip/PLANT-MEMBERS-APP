@@ -43,3 +43,19 @@ for(const grants of [[silver,gold],[silver,silver],[{...silver,interval:'month'}
   await test(503,grants)
 }
 console.log('PASS native feature gate, all 11 Club prices, expired and conflicting grants, guide and app isolation')
+
+import preview from './silver-preview.json' with {type:'json'}
+import {compile} from './catalog.mjs'
+const config=compile(preview)
+assert.equal(config.clubPrices.length,1)
+assert.equal(config.clubPrices[0].tier,'Silver')
+assert.equal(config.variables.VITE_PLAN_CLUB_SILVER_FOUNDERS,preview.catalog[0].planId)
+assert.equal(config.enrollment.phase,'closed')
+const runtime={readCatalog:()=>preview.catalog,bindings:preview.bindings}
+const sample=grant(preview.catalog[0])
+assert.deepEqual(await test(200,[sample],runtime),{member:'signed-member',tier:'Silver',offer:'founders',term:'year'})
+await test(403,[],runtime)
+await test(503,[{...sample,product_plan_id:42}],runtime)
+await test(403,[sample],{...runtime,app:draft.dropApp})
+assert.throws(()=>compile({...preview,catalog:[{...preview.catalog[0],renewalCents:7000}]}))
+console.log('PASS Silver preview identifiers with simulated grants and fixed annual renewal')

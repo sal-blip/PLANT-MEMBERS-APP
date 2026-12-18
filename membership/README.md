@@ -1,6 +1,6 @@
 # Q1 memberships and pricing
 
-This is a draft for setup. Enrollment stays closed. The Club preview shows the comparison and individual plan reviews. No provider plans, coupons, roles, account links or charges have been created.
+**Silver Founders is live in Overskill Payments.** The [Club preview](https://preview-erblbx.overskill.app/members/membership) can initiate a real $7 annual subscription. Review the [test limits](#silver-founders--december-18-2026) before proceeding.
 
 ## Member experience
 
@@ -16,7 +16,7 @@ All ordinary Free Plant Drop entrants use the same free experience regardless of
 
 Silver, Gold and Platinum Founders keep their original annual rate on every renewal. They pay once a year and never monthly. This saves $63, $243 and $423 per year respectively compared with the corresponding standard annual price. Only new members who join after the Founders launch choose between standard monthly and annual prices.
 
-Before enrollment, confirm delivery of both Silver resources, eligible discounts, the Gold schedule and software access, the distinct Platinum package and Diamond coverage. Do not assume lifetime access includes every future paid product. Guides remain separate purchases unless specifically included.
+Before public enrollment, confirm delivery of both Silver resources, eligible discounts, the Gold schedule and software access, the distinct Platinum package and Diamond coverage. Do not assume lifetime access includes every future paid product. Guides remain separate purchases unless specifically included.
 
 ## Roles and identity
 
@@ -47,7 +47,7 @@ The server adapter [native.mjs](native.mjs) is ready for preview integration. It
 
 ### Provisioning checklist
 
-1. Start with [setup.json](setup.json). The preview draft contains 11 separate paid prices in USD cents and zero live bindings. Silver, Gold and Platinum each have a dedicated Founders annual price and two standard prices. Diamond has two distinct lifetime prices. Bronze requires no billing plan.
+1. Start with [setup.json](setup.json). The offline template contains 11 separate paid prices in USD cents and zero live bindings. Silver, Gold and Platinum each have a dedicated Founders annual price and two standard prices. Diamond has two distinct lifetime prices. Bronze requires no billing plan.
 2. Verify the correct Overskill team and Club app. Inspect existing products and reuse exact matches only. Preserve old passes and all guide purchases separately. Use the Payments dashboard or [authenticated connector](https://www.overskill.com/SKILL.md) to set up products and plans after authorization. Confirm whether inactive staging is available before writing anything.
 3. Use dedicated recurring annual plans at $7, $27 and $47 for Founders. Verify that the initial and renewal amounts match indefinitely. Never implement these prices with a temporary discount. When launch ends, close new enrollment on these IDs while retaining existing subscriptions at the original prices. Open the standard monthly, annual and lifetime plans only to new buyers after launch.
 4. Show the initial cost, billing interval, renewal amount and date before payment. Keep Founder status through renewals. Never move a Founder to standard pricing automatically. Confirm the policy for voluntary tier changes or returning after cancellation before allowing either path to change a locked rate. Both Diamond offers are single payments without renewal.
@@ -58,26 +58,29 @@ Run `node membership/verify.mjs` from the repo root with Node 24 for offline che
 
 ## Checkout preview and activation checklist
 
-[Review the plans](https://preview-erblbx.overskill.app/members/membership) with a signed-in free member. Open **Review Silver** to see the $7 renewal and $63 annual savings. Review each paid tier and return to the comparison. No payment form opens with the current configuration. An existing pass or a verified subscription suppresses the purchase prompt.
+[Review the plans](https://preview-erblbx.overskill.app/members/membership) with a signed-in free member. Open **Review Silver** to see the $7 renewal and $63 annual savings. Review each paid tier and return to the comparison. Only Silver Founders can open a payment form in the preview. An existing pass or a verified subscription suppresses the purchase prompt.
 
 An app admin can expand **Admin · Membership setup** and select **Check Overskill products**. This calls the existing read-only product list. A legacy pass with a familiar price doesn't establish that a subscription exists. This list does not verify renewals or grant benefits.
 
-### Silver Founders provisioning attempt · December 18, 2026
+### Silver Founders · December 18, 2026
 
-Overskill builder job `20697362c720a000dcc008a7` reported that it could not inspect the existing catalog and that a new native plan would be live and chargeable immediately. It stopped before creating a plan or checkout route. The job status says completed, which only means the request finished. The app file comparison showed no changes. Preview remained on `1016534`. The balance dropped from 2,305 to 1,787 credits.
+The Club preview uses **a real, chargeable subscription**. Sign in as a free member, open [Membership](https://preview-erblbx.overskill.app/members/membership), choose **Review Silver** and then **Continue to secure checkout**. Stop before submitting payment unless a real subscription is intended. The other ten prices stay closed. Existing verified subscribers and legacy pass holders should not see another purchase offer.
 
-Do not repeat the same builder request. Check Dashboard → Monetize → Products or the official connector's `list_app_products` for an existing Silver annual membership. Distinguish the older $7 one-time toolkit. If no match exists, get explicit approval for a live, chargeable $7 USD annual subscription with locked renewals before creation. Keep website enrollment closed and production unchanged. The $0 editor test only exercises the first eligible plan, so identify its target before testing.
+- Overskill job `2b5ab2b9e9d56c58986280fb` created Club product `9321` and the recurring price after approval. The second job used 254 credits, leaving 1,533. Do not create another Silver price. The earlier stopped job used 518 credits.
+- A non-charging request to `POST /api/whop/checkout-session` returned HTTP 201, 700 USD cents, app `erBlBx`, product `9321`, plan `11959`, provider plan `plan_mm4gW6sDmJgNQ` and a matching checkout intent and Club return URL. The provider reports $7 due now, $7 every 365 days, no trial and applicable taxes added separately. Check the Payments tax verification flag before customer rollout.
+- [Silver preview mapping](silver-preview.json) records the live IDs. Preview describes where the UI runs. The billing environment is live. The subscription access shape is expected pending a real grant. Use `node membership/catalog.mjs membership/silver-preview.json` to verify pricing offline. The generator always emits closed defaults. Only the Club preview explicitly enables this one key.
+- The app checks account, legacy pass, entitlements and offer before mounting the native payment form. It polls current entitlements on return. Neither the redirect nor a browser marker grants paid access. Mobile and desktop tests used simulated accounts, payments and grants. No customer was charged or assigned a plan during testing.
+- The shared generic shop API includes Silver even on production. The updated Club UI excludes it from guides and shopping results. The dedicated library feed did not contain it. The existing production site can still show the generic listing. No website release was made.
+- Before general sale, verify the first real entitlement and member mapping, tax status, cancellation and benefit delivery. The native checkout and entitlement services exist. The additional server checks in this repository remain local. Browser locking cannot prevent concurrent purchases from different devices.
 
-### Platform status
-
-The Club preview and production shells both report `PAYMENT_BACKEND=whop` and `SUBSCRIPTION_PLANS_OFFERED=false`. These values describe the deployed app. They cannot establish whether the merchant onboarding is complete, whether drafts exist or whether payouts work. The connected REST tools support app files and records. The [OAuth connector](https://www.overskill.com/connect) documents separate billing tools. The initial plan reviews and access checks used no builder credits.
+### Remaining platform work
 
 1. Confirm the connected team and Club app `erBlBx` using `whoami` and `list_apps`. Inspect Payments and `list_app_products`. Check whether writes can safely stage inactive products, whether an initial product automatically creates a price, and whether one product supports two lifetime prices. Do not add an accidental one-time price to a subscription. Keep guides, historical passes and Free Plant Drop untouched.
 2. Use [prices.csv](prices.csv) as a human worksheet for four proposed products. Use `create_app_product` and `create_app_plan` only for missing, supported prices in an isolated setup. If Diamond requires separate products, verify lifetime access for each. Only approved Founders offers should open at launch. Keep standard offers closed until the later sales window. Confirm benefits, especially Diamond, before taking payment.
 3. Record both IDs from trusted sources. On the server run the validator on a normalized catalog. Each row needs the fields read by [mapping.mjs](mapping.mjs) plus provider, kind, access and active state. Supply separate operator-approved bindings containing key, planId and productPlanId. Never accept the catalog from the browser. Run `node membership/catalog.mjs /path/to/verified.json` on a JSON object with catalog and bindings arrays to generate the display mapping and VITE variable names with enrollment closed. Running it without a path prints the worksheet.
-4. Mount the server check in [checkout.mjs](checkout.mjs) at `POST /api/club/checkout` on the preview worker. It requires the authenticated active Club principal, a private price list, approved offers, and a complete billing lookup including legacy passes and pending payments. No such handler is deployed yet. Apply the same checks inside the managed checkout session mint and reserve one active attempt per member atomically. A separate preflight alone cannot prevent simultaneous or direct provider requests. Block mismatched accounts, amounts, terms, destinations and duplicates. Never expose a plan as available until enforcement is verified.
+4. Mount the server check in [checkout.mjs](checkout.mjs) at `POST /api/club/checkout` on the preview worker. It requires the authenticated active Club principal, a private price list, approved offers, and a complete billing lookup including legacy passes and pending payments. No such handler is deployed yet. Apply the same checks inside the managed checkout session mint and reserve one active attempt per member atomically. A separate preflight alone cannot prevent simultaneous or direct provider requests. Block mismatched accounts, amounts, terms, destinations and duplicates. Keep general enrollment closed until enforcement is verified.
 5. The app has a guarded Elements checkout and a same-tab return to Membership. The browser marker is for navigation only. A signed-in buyer waits for the matching active server entitlement. Only a verified billing link opens billing management. Verify webhook delivery, paid feature checks, receipts, refunds, signed-out recovery, stale tabs, cancellation, revocation, overlapping plans and real account changes. Do not route a paid tier through the legacy Founder pass flow.
-6. Use [Overskill's test checkout](https://www.overskill.com/help/articles/test-your-checkout-without-paying) only after checking the selected account and first eligible price. The editor test can grant access, and a normal preview checkout can charge real money. The editor simulation cannot prove annual renewal. Keep billing closed until the managed checks, benefits and real integration are accepted.
+6. Use [Overskill's test checkout](https://www.overskill.com/help/articles/test-your-checkout-without-paying) only after checking the selected account and first eligible price. The editor test can grant access, and a normal preview checkout can charge real money. The editor simulation cannot prove annual renewal. Keep broad enrollment closed until the managed checks, benefits and real integration are accepted.
 
 ### Tests and limits
 

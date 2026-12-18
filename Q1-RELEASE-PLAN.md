@@ -1,6 +1,6 @@
 # Free Plant Drop and House Plant Club · Q1 rollout
 
-December 18, 2026 · Engineering preview only · Club `1016534` · Free Plant Drop `1016353`
+December 18, 2026 · Engineering preview only · Club `1016851` · Free Plant Drop `1016353`
 
 Free Plant Drop opens first. House Plant Club has one member app with a smaller Q1 experience. The wider Club opens later, with Q2 as a target. Release access and pricing are independent.
 
@@ -78,14 +78,12 @@ Verified the deployed Launch Pad link and comparison at 375, 1024 and 1152 px wi
 ### Club checkout preview
 
 - Sign in as a free member and open [Membership](https://preview-erblbx.overskill.app/members/membership). Review the amount, recurrence and proposed benefits on each paid tier. Returning to the plan list does not start a transaction.
-- App admins can open **Admin · Membership setup** to read the Overskill product list. The public runtime reports Whop and no subscription offering. Only verified bindings count toward the 11 prices.
-- The preview has no linked prices. The embedded checkout and account-specific return path were exercised with a simulated Silver offer in a separate local build. No one was signed up or charged. The hosted review and admin panel tests used simulated accounts and responses.
-- [Payment setup and testing](membership/README.md#checkout-preview-and-activation-checklist) includes the server requirements and the limits of the current connector. The managed server, live payment processing and membership benefits still need integration.
-- The Club preview now pauses checkout on conflicting grants. The [native access checks](membership/README.md#native-access-checks) passed local tests. The managed worker and Payments catalog remain unconfigured.
+- **Silver Founders can charge real money in preview.** The checkout uses Overskill Native Payments. It confirms a $7 annual subscription plus applicable tax and requires a matching active entitlement on return. All other new offers stay closed.
+- [Payment setup and testing](membership/README.md) records verified IDs, shared catalog visibility, simulated tests and outstanding server work. No payment was submitted. Confirm tax status, benefit delivery, duplicate protection and a real grant before public enrollment.
 
-## Connect real pricing later
+## Club pricing
 
-Provision every paid price below through **Overskill Native Payments** in House Plant Club. The existing Whop guide store stays independent. A guide purchase cannot change the member’s Club tier.
+Provision the remaining paid prices through **Overskill Native Payments** in House Plant Club. The existing Whop guide store stays independent. A guide purchase cannot change the member’s Club tier.
 
 | Club tier | Founders | New members after launch |
 | --- | --- | --- |
@@ -95,10 +93,10 @@ Provision every paid price below through **Overskill Native Payments** in House 
 | Platinum | $47 every year | $47 monthly or $470 annually |
 | Diamond | $297 once | $1,497 once for new buyers |
 
-Paid enrollment remains closed. Silver, Gold and Platinum Founders are billed once annually at the original rate, never monthly. No later increase applies to these subscriptions. Diamond never renews.
+Only the Silver Founders checkout is enabled in the preview. Silver, Gold and Platinum Founders are billed once annually at the original rate, never monthly. No later increase applies to these subscriptions. Diamond never renews.
 
 - **Provisioning.** Record each approved Club offer in a server-owned mapping keyed by app, environment, Overskill product plan ID and provider plan ID. Store tier, Founders or standard offer, term, currency, price in cents, benefits and renewal terms. Use a free membership record for Bronze. Keep existing passes separately until their benefit mapping is approved.
-- **Reading.** The preview reads the Overskill SDK entitlement list and checks the existing pass through `/api/funnel/sync-tier`. The display mapping in `src/lib/clubRelease.ts` is intentionally empty until real IDs are approved. Match both `product_plan_id` and `plan_id`. Require active access, valid term and unexpired period for subscriptions. Preserve access through the end of a paid period after scheduled cancellation. Resolve overlapping valid plans to the highest tier for display and flag overlaps for reconciliation. Never infer a plan from a price, guide purchase or badge.
+- **Reading.** The preview reads the Overskill SDK entitlement list and checks the existing pass through `/api/funnel/sync-tier`. The display mapping in `src/lib/clubRelease.ts` contains only the approved Silver Founders binding. Match both `product_plan_id` and `plan_id`. Require active access, valid term and unexpired period for subscriptions. Preserve access through the end of a paid period after scheduled cancellation. Pause new checkout and flag overlapping grants for reconciliation. Never infer a plan from a price, guide purchase or badge.
 - **Purchasing.** Resolve the offer on the server for the signed-in member. Show the exact total, renewal and effective date before checkout. After a verified payment, reconcile the provider record and Overskill membership. Process each event once and re-read current state on delayed, duplicate or reversed events. The client’s success screen cannot grant access. Re-check access on every paid operation.
 - **Changes.** Confirm upgrades only after successful payment. Schedule downgrades at term end. Test cancellation, refunds, payment failures, duplicate events, guide purchases, existing passes and account switching with isolated test data. Keep automated plan grants and payments off until approved.
 

@@ -1,0 +1,35 @@
+{
+  "applicationEnvironment": "preview",
+  "billingEnvironment": "live",
+  "entitlementVerification": "pending-first-real-grant",
+  "catalog": [
+    {
+      "key": "silver-founders",
+      "planId": "plan_mm4gW6sDmJgNQ",
+      "productPlanId": 11959,
+      "tier": "Silver",
+      "offer": "founders",
+      "term": "year",
+      "cents": 700,
+      "renewalCents": 700,
+      "currency": "USD",
+      "environment": "preview",
+      "app": "erBlBx",
+      "purpose": "club-membership",
+      "billingSystem": "overskill-native",
+      "provider": "whop",
+      "productId": 9321,
+      "externalProductId": "prod_aJwaumUbEdtJ4",
+      "kind": "subscription",
+      "access": true,
+      "active": true
+    }
+  ],
+  "bindings": [
+    {
+      "key": "silver-founders",
+      "planId": "plan_mm4gW6sDmJgNQ",
+      "productPlanId": 11959
+    }
+  ]
+}

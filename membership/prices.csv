@@ -1,5 +1,5 @@
-Proposed product,Offer key,Audience,Billing,USD due,USD renewal,ID variable,Enrollment
-House Plant Club Silver,silver-founders,Founders,Annual,7.00,7.00,VITE_PLAN_CLUB_SILVER_FOUNDERS,Closed
+Proposed product,Offer key,Audience,Billing,USD due,USD renewal,ID variable,Club checkout
+House Plant Club Silver,silver-founders,Founders,Annual,7.00,7.00,VITE_PLAN_CLUB_SILVER_FOUNDERS,Preview only (live payment)
 House Plant Club Silver,silver-month,New members after launch,Monthly,7.00,7.00,VITE_PLAN_CLUB_SILVER_MONTH,Closed
 House Plant Club Silver,silver-year,New members after launch,Annual,70.00,70.00,VITE_PLAN_CLUB_SILVER_YEAR,Closed
 House Plant Club Gold,gold-founders,Founders,Annual,27.00,27.00,VITE_PLAN_CLUB_GOLD_FOUNDERS,Closed
