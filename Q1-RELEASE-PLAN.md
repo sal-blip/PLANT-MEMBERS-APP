@@ -1,6 +1,6 @@
 # Free Plant Drop and House Plant Club · Q1 rollout
 
-December 18, 2026 · Engineering preview only · Club `1016429` · Free Plant Drop `1016353`
+December 18, 2026 · Engineering preview only · Club `1016480` · Free Plant Drop `1016353`
 
 Free Plant Drop opens first. House Plant Club has one member app with a smaller Q1 experience. The wider Club opens later, with Q2 as a target. Release access and pricing are independent.
 
@@ -74,6 +74,13 @@ These are presentation rules in the Club preview. **Do not publish as an access 
 Plant Drop entrants share one free experience. Club members share ordinary permissions across all tiers. Each app retains its local user ID. A shared member ID can link the two only after verifying the same account. The offline schema and tests do not change actual accounts or enable shared sign-in.
 
 Verified the deployed Launch Pad link and comparison at 375, 1024 and 1152 px with a simulated member. The comparison uses `src/lib/clubMembership.ts`. The draft contains three locked Founders annual prices, six standard subscription prices for new members after launch and two one-time Diamond prices. The service and app have no active billing bindings.
+
+### Club checkout preview
+
+- Sign in as a free member and open [Membership](https://preview-erblbx.overskill.app/members/membership). Review the amount, recurrence and proposed benefits on each paid tier. Returning to the plan list does not start a transaction.
+- App admins can open **Admin · Membership setup** to read the Overskill product list. The public runtime reports Whop and no subscription offering. Only verified bindings count toward the 11 prices.
+- The preview has no linked prices. The embedded checkout and account-specific return path were exercised with a simulated Silver offer in a separate local build. No one was signed up or charged. The hosted review and admin panel tests used simulated accounts and responses.
+- [Payment setup and testing](membership/README.md#checkout-preview-and-activation-checklist) includes the server requirements and the limits of the current connector. The managed server, live payment processing and membership benefits still need integration.
 
 ## Connect real pricing later
 

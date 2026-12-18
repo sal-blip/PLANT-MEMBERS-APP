@@ -13,6 +13,10 @@ See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and
 - [Membership preparation](membership/README.md) records benefits, locked Founders annual rates, plan verification and the member ID design. All Club plans have equal Plant Drop access. The preview keeps checkout closed.
 - Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No new charges, plans, real awards, live entries or emails have been enabled. Remember ClickFunnels onboarding for both signup sources.
 
+### Membership reviews and checkout
+
+The [Club preview](https://preview-erblbx.overskill.app/members/membership) now lets free members review each paid plan before payment. Admins can check the app catalog from the same screen. The deployed app reports Whop with no active subscription offerings. Enrollment stays closed. The [billing checklist](membership/README.md#checkout-preview-and-activation-checklist) covers connecting the Payments workspace, approved IDs, server enforcement, verified account tests and the remaining benefit decisions. The [pricing worksheet](membership/prices.csv) separates the 11 intended prices.
+
 ## December 15, 2026 · End of day
 
 **Live.** Overskill recorded production deployment `1004802` at 20:45 UTC after verified preview `1004787`. All 41 [public answers](https://my.houseplantanswers.com/answers) include the Club invitation script once. All 40 older Club article links we checked redirected to the correct answer with the Facebook referral intact. [Verification details](HOUSE-PLANT-DOMAIN-CHECKS.md) · [Website roles](S3-BUSINESS-STRUCTURE.md)

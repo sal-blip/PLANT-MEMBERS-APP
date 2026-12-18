@@ -1,6 +1,6 @@
 # Q1 memberships and pricing
 
-This is a draft for setup. Enrollment stays closed. The Club preview shows the comparison. No provider plans, coupons, roles, account links or charges have been created.
+This is a draft for setup. Enrollment stays closed. The Club preview shows the comparison and individual plan reviews. No provider plans, coupons, roles, account links or charges have been created.
 
 ## Member experience
 
@@ -35,3 +35,24 @@ Before enrollment, confirm delivery of both Silver resources, eligible discounts
 6. Test a guide-only purchase, incorrect amount or currency, wrong app, duplicate events, refunds, failed payment, expiry and account switching. Check renewals and lifetime grants with the provider before launch. Server enforcement is still pending.
 
 Run `node membership/verify.mjs` from the repo root with Node 24 for offline checks. This command uses an in-memory SQLite database and test plan IDs. It sends no network requests.
+
+## Checkout preview and activation checklist
+
+[Review the plans](https://preview-erblbx.overskill.app/members/membership) with a signed-in free member. Open **Review Silver** to see the $7 renewal and $63 annual savings. Review each paid tier and return to the comparison. No payment form opens with the current configuration. An existing pass or a verified subscription suppresses the purchase prompt.
+
+An app admin can expand **Admin · Membership setup** and select **Check Overskill products**. This calls the existing read-only product list. A legacy pass with a familiar price doesn't establish that a subscription exists. This list does not verify renewals or grant benefits.
+
+### Platform status
+
+The Club preview and production shells both report `PAYMENT_BACKEND=whop` and `SUBSCRIPTION_PLANS_OFFERED=false`. These values describe the deployed app. They cannot establish whether the merchant onboarding is complete, whether drafts exist or whether payouts work. The connected REST tools support app files and records. The [OAuth connector](https://www.overskill.com/connect) documents separate billing tools. No AI credits, product writes, billing changes or member changes were used for this pass.
+
+1. Confirm the connected team and Club app `erBlBx` using `whoami` and `list_apps`. Inspect Payments and `list_app_products`. Check whether writes can safely stage inactive products, whether an initial product automatically creates a price, and whether one product supports two lifetime prices. Do not add an accidental one-time price to a subscription. Keep guides, historical passes and Free Plant Drop untouched.
+2. Use [prices.csv](prices.csv) as a human worksheet for four proposed products. Use `create_app_product` and `create_app_plan` only for missing, supported prices in an isolated setup. If Diamond requires separate products, verify lifetime access for each. Only approved Founders offers should open at launch. Keep standard offers closed until the later sales window. Confirm benefits, especially Diamond, before taking payment.
+3. Record both IDs from trusted sources. On the server run the validator on a normalized catalog. Each row needs the fields read by [mapping.mjs](mapping.mjs) plus provider, kind, access and active state. Supply separate operator-approved bindings containing key, planId and productPlanId. Never accept the catalog from the browser. Run `node membership/catalog.mjs /path/to/verified.json` on a JSON object with catalog and bindings arrays to generate the display mapping and VITE variable names with enrollment closed. Running it without a path prints the worksheet.
+4. Mount the server check in [checkout.mjs](checkout.mjs) at `POST /api/club/checkout` on the preview worker. It requires the authenticated active Club principal, a private price list, approved offers, and a complete billing lookup including legacy passes and pending payments. No such handler is deployed yet. Apply the same checks inside the managed checkout session mint and reserve one active attempt per member atomically. A separate preflight alone cannot prevent simultaneous or direct provider requests. Block mismatched accounts, amounts, terms, destinations and duplicates. Never expose a plan as available until enforcement is verified.
+5. The app has a guarded Elements checkout and a same-tab return to Membership. The browser marker is for navigation only. A signed-in buyer waits for the matching active server entitlement. Only a verified billing link opens billing management. Verify webhook delivery, paid feature checks, receipts, refunds, signed-out recovery, stale tabs, cancellation, revocation, overlapping plans and real account changes. Do not route a paid tier through the legacy Founder pass flow.
+6. Use [Overskill's test checkout](https://www.overskill.com/help/articles/test-your-checkout-without-paying) only after checking the selected account and first eligible price. The editor test can grant access, and a normal preview checkout can charge real money. The editor simulation cannot prove annual renewal. Keep billing closed until the managed checks, benefits and real integration are accepted.
+
+### Tests and limits
+
+Run `node membership/checkout.test.mjs` with Node 24. The local contract exercises all eleven prices, incompatible sales windows, guide ownership, duplicate or existing purchases and invalid catalog/account data. The separate browser simulation uses a synthetic Silver plan and simulated Whop Elements. It verifies that a different account cannot start checkout and that a return waits for an entitlement before displaying Silver, a scheduled end date and billing management. Simulations also checked all seven standard price choices, the old $7 pass and a forged success URL. No provider checkout, subscription creation, auto-renewal or protected benefit was tested against a real member.
