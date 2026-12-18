@@ -1,6 +1,6 @@
 # Q1 memberships and pricing
 
-**Silver Founders is live in Overskill Payments.** The [Club preview](https://preview-erblbx.overskill.app/members/membership) can initiate a real $7 annual subscription. Review the [test limits](#silver-founders--december-18-2026) before proceeding.
+**All four paid Founders offers are live in Overskill Payments.** Review the [test limits](#founders-checkout--december-18-2026) before proceeding.
 
 ## Member experience
 
@@ -16,7 +16,7 @@ All ordinary Free Plant Drop entrants use the same free experience regardless of
 
 Silver, Gold and Platinum Founders keep their original annual rate on every renewal. They pay once a year and never monthly. This saves $63, $243 and $423 per year respectively compared with the corresponding standard annual price. Only new members who join after the Founders launch choose between standard monthly and annual prices.
 
-Before public enrollment, confirm delivery of both Silver resources, eligible discounts, the Gold schedule and software access, the distinct Platinum package and Diamond coverage. Do not assume lifetime access includes every future paid product. Guides remain separate purchases unless specifically included.
+For benefit delivery, confirm delivery of both Silver resources, eligible discounts, the Gold schedule and software access, the distinct Platinum package and Diamond coverage. Do not assume lifetime access includes every future paid product. Guides remain separate purchases unless specifically included.
 
 ## Roles and identity
 
@@ -58,20 +58,28 @@ Run `node membership/verify.mjs` from the repo root with Node 24 for offline che
 
 ## Checkout preview and activation checklist
 
-[Review the plans](https://preview-erblbx.overskill.app/members/membership) with a signed-in free member. Open **Review Silver** to see the $7 renewal and $63 annual savings. Review each paid tier and return to the comparison. Only Silver Founders can open a payment form in the preview. An existing pass or a verified subscription suppresses the purchase prompt.
+### Founders checkout · December 18, 2026
 
-An app admin can expand **Admin · Membership setup** and select **Check Overskill products**. This calls the existing read-only product list. A legacy pass with a familiar price doesn't establish that a subscription exists. This list does not verify renewals or grant benefits.
+The public site still needs an editor release. Overskill’s deploy API rejected the request because it could not find the dist bundle. Use the verified Club preview before publishing. Avoid creating another product.
 
-### Silver Founders · December 18, 2026
+[Open Membership in preview](https://preview-erblbx.overskill.app/members/membership). These are real billing plans. A signed-in free member sees **Bronze · Free member**, a Silver upgrade and a button on each paid card. Review the terms before continuing. Never submit a payment during a dry run. New members can start signup on a public card and return to their chosen plan.
 
-The Club preview uses **a real, chargeable subscription**. Sign in as a free member, open [Membership](https://preview-erblbx.overskill.app/members/membership), choose **Review Silver** and then **Continue to secure checkout**. Stop before submitting payment unless a real subscription is intended. The other ten prices stay closed. Existing verified subscribers and legacy pass holders should not see another purchase offer.
+| Account state | Action |
+| --- | --- |
+| Verified Bronze | Select any paid tier, review the cost and continue to payment. |
+| Editor sandbox | Verify the signed-in account in place using the native service. Block payment on unverifiable responses and allow retry. |
+| Existing subscriber | Show the current plan and billing options. Plan changes can be requested through support. |
+| Legacy pass | View pass or ask support about switching. |
+| Verification pending or failed | Review status or retry verification. Do not open another checkout. |
 
-- Overskill job `2b5ab2b9e9d56c58986280fb` created Club product `9321` and the recurring price after approval. The second job used 254 credits, leaving 1,533. Do not create another Silver price. The earlier stopped job used 518 credits.
-- A non-charging request to `POST /api/whop/checkout-session` returned HTTP 201, 700 USD cents, app `erBlBx`, product `9321`, plan `11959`, provider plan `plan_mm4gW6sDmJgNQ` and a matching checkout intent and Club return URL. The provider reports $7 due now, $7 every 365 days, no trial and applicable taxes added separately. Check the Payments tax verification flag before customer rollout.
-- [Silver preview mapping](silver-preview.json) records the live IDs. Preview describes where the UI runs. The billing environment is live. The subscription access shape is expected pending a real grant. Use `node membership/catalog.mjs membership/silver-preview.json` to verify pricing offline. The generator always emits closed defaults. Only the Club preview explicitly enables this one key.
-- The app checks account, legacy pass, entitlements and offer before mounting the native payment form. It polls current entitlements on return. Neither the redirect nor a browser marker grants paid access. Mobile and desktop tests used simulated accounts, payments and grants. No customer was charged or assigned a plan during testing.
-- The shared generic shop API includes Silver even on production. The updated Club UI excludes it from guides and shopping results. The dedicated library feed did not contain it. The existing production site can still show the generic listing. No website release was made.
-- Before general sale, verify the first real entitlement and member mapping, tax status, cancellation and benefit delivery. The native checkout and entitlement services exist. The additional server checks in this repository remain local. Browser locking cannot prevent concurrent purchases from different devices.
+A support request starts an email draft. Automatic paid-to-paid changes and prorated credits are still pending. Tests used simulated member and staff sessions, including an admin with a numeric ID. The in-frame simulation with an available session opened all four checkout forms without another tab. A separate cross-site iframe with storage blocked failed before sign-in. The editor depends on the host authentication session. Verify the real editor session separately.
+
+- Silver, Gold and Platinum renew every 365 days at $7, $27 and $47 respectively. Diamond costs $297 once without renewal. Future Diamond benefits are still being defined. Applicable tax is separate. Standard prices remain comparisons.
+- [Founders mapping](founders-preview.json) supersedes the [original Silver example](silver-preview.json). Do not create these offers again. The billing environment is live. The mapping uses the preview contract and expected entitlement shape. Verify actual grants before relying on them for benefits.
+- Provider reads confirmed initial prices and renewal terms. Four non-charging requests to `POST /api/whop/checkout-session` returned HTTP 201, the expected currency, price, app, product, numeric plan, provider plan, checkout intent and return host. Managed checkout and `/api/me/entitlements` supply the transaction and access state. The custom worker adapters remain local.
+- The frontend recognizes the signed-in member and existing pass. Neither the redirect nor browser state grants membership. Simulated accounts exercised numeric and string IDs, all four purchases, return, expiry handling and retry after unavailable checks. Multiple devices can still race. Confirm atomic reservation, first real entitlement, cancellation, receipts, benefit delivery and refund behavior. No payment was submitted during these tests.
+- The updated shop and library UI exclude memberships even though the generic shop API includes them. The Q1 limited menu remains preview-only.
+- The three additional products used one 176-credit job, leaving 1,357. All four products returned a tax verification flag. Review Overskill Payments before relying on tax collection. The native app identity is `erBlBx`. Free Plant Drop has no billing integration.
 
 ### Remaining platform work
 

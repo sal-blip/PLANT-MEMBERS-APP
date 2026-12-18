@@ -44,10 +44,10 @@ for(const grants of [[silver,gold],[silver,silver],[{...silver,interval:'month'}
 }
 console.log('PASS native feature gate, all 11 Club prices, expired and conflicting grants, guide and app isolation')
 
-import preview from './silver-preview.json' with {type:'json'}
+import preview from './founders-preview.json' with {type:'json'}
 import {compile} from './catalog.mjs'
 const config=compile(preview)
-assert.equal(config.clubPrices.length,1)
+assert.equal(config.clubPrices.length,4)
 assert.equal(config.clubPrices[0].tier,'Silver')
 assert.equal(config.variables.VITE_PLAN_CLUB_SILVER_FOUNDERS,preview.catalog[0].planId)
 assert.equal(config.enrollment.phase,'closed')
@@ -58,4 +58,15 @@ await test(403,[],runtime)
 await test(503,[{...sample,product_plan_id:42}],runtime)
 await test(403,[sample],{...runtime,app:draft.dropApp})
 assert.throws(()=>compile({...preview,catalog:[{...preview.catalog[0],renewalCents:7000}]}))
-console.log('PASS Silver preview identifiers with simulated grants and fixed annual renewal')
+for (const plan of preview.catalog) {
+  const sample=grant(plan)
+  const member=await test(200,[sample],runtime)
+  assert.equal(member.tier,plan.tier)
+  assert.equal(member.offer,'founders')
+  assert.equal(member.term,plan.tier==='Diamond'?'lifetime':'year')
+  await test(403,[{...sample,status:'refunded'}],runtime)
+  await test(503,[{...sample,kind:'one_time'}],runtime)
+  await test(503,[{...sample,product_plan_id:0}],runtime)
+}
+await test(503,preview.catalog.map(grant),runtime)
+console.log('PASS four Founders mappings with simulated grants, annual renewals and lifetime access')

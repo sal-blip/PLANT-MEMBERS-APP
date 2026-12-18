@@ -1,6 +1,6 @@
 # Free Plant Drop and House Plant Club · Q1 rollout
 
-December 18, 2026 · Engineering preview only · Club `1016851` · Free Plant Drop `1016353`
+December 18, 2026 · Engineering preview only · Club `1016975` · Free Plant Drop `1016353`
 
 Free Plant Drop opens first. House Plant Club has one member app with a smaller Q1 experience. The wider Club opens later, with Q2 as a target. Release access and pricing are independent.
 
@@ -75,10 +75,12 @@ Plant Drop entrants share one free experience. Club members share ordinary permi
 
 Verified the deployed Launch Pad link and comparison at 375, 1024 and 1152 px with a simulated member. The comparison uses `src/lib/clubMembership.ts`. The draft contains three locked Founders annual prices, six standard subscription prices for new members after launch and two one-time Diamond prices. The service and app have no active billing bindings.
 
-### Club checkout preview
+### Club checkout
+
+The public site still needs an editor release. Overskill’s deploy API rejected the request because it could not find the dist bundle. Use the verified Club preview before publishing. Avoid creating another product.
 
 - Sign in as a free member and open [Membership](https://preview-erblbx.overskill.app/members/membership). Review the amount, recurrence and proposed benefits on each paid tier. Returning to the plan list does not start a transaction.
-- **Silver Founders can charge real money in preview.** The checkout uses Overskill Native Payments. It confirms a $7 annual subscription plus applicable tax and requires a matching active entitlement on return. All other new offers stay closed.
+- **All four Founders offers can charge real money in preview.** The checkout uses Overskill Native Payments. It shows the offer and any applicable tax and requires a matching active entitlement on return. All other new offers stay closed.
 - [Payment setup and testing](membership/README.md) records verified IDs, shared catalog visibility, simulated tests and outstanding server work. No payment was submitted. Confirm tax status, benefit delivery, duplicate protection and a real grant before public enrollment.
 
 ## Club pricing
@@ -93,10 +95,10 @@ Provision the remaining paid prices through **Overskill Native Payments** in Hou
 | Platinum | $47 every year | $47 monthly or $470 annually |
 | Diamond | $297 once | $1,497 once for new buyers |
 
-Only the Silver Founders checkout is enabled in the preview. Silver, Gold and Platinum Founders are billed once annually at the original rate, never monthly. No later increase applies to these subscriptions. Diamond never renews.
+Only Founders offers are enabled in the preview. Silver, Gold and Platinum Founders are billed once annually at the original rate, never monthly. No later increase applies to these subscriptions. Diamond never renews.
 
 - **Provisioning.** Record each approved Club offer in a server-owned mapping keyed by app, environment, Overskill product plan ID and provider plan ID. Store tier, Founders or standard offer, term, currency, price in cents, benefits and renewal terms. Use a free membership record for Bronze. Keep existing passes separately until their benefit mapping is approved.
-- **Reading.** The preview reads the Overskill SDK entitlement list and checks the existing pass through `/api/funnel/sync-tier`. The display mapping in `src/lib/clubRelease.ts` contains only the approved Silver Founders binding. Match both `product_plan_id` and `plan_id`. Require active access, valid term and unexpired period for subscriptions. Preserve access through the end of a paid period after scheduled cancellation. Pause new checkout and flag overlapping grants for reconciliation. Never infer a plan from a price, guide purchase or badge.
+- **Reading.** The preview reads the Overskill SDK entitlement list and checks the existing pass through `/api/funnel/sync-tier`. The display mapping in `src/lib/clubRelease.ts` contains the verified identifiers for Silver, Gold, Platinum and Diamond Founders. Match both `product_plan_id` and `plan_id`. Require active access, valid term and unexpired period for subscriptions. Preserve access through the end of a paid period after scheduled cancellation. Pause new checkout and flag overlapping grants for reconciliation. Never infer a plan from a price, guide purchase or badge.
 - **Purchasing.** Resolve the offer on the server for the signed-in member. Show the exact total, renewal and effective date before checkout. After a verified payment, reconcile the provider record and Overskill membership. Process each event once and re-read current state on delayed, duplicate or reversed events. The client’s success screen cannot grant access. Re-check access on every paid operation.
 - **Changes.** Confirm upgrades only after successful payment. Schedule downgrades at term end. Test cancellation, refunds, payment failures, duplicate events, guide purchases, existing passes and account switching with isolated test data. Keep automated plan grants and payments off until approved.
 
@@ -110,7 +112,7 @@ Use `src/hooks/useClubPlan.ts` for display. Keep the source of the approved plan
 
 - Both projects passed TypeScript and Vite builds. Confirmed the changed files by reading them back from Overskill.
 - Verified the mobile invitation locally. Overskill verified the Free Plant Drop deployment. The development network refused the hosted Drop URL, so a real browser trip across both hosted apps remains open.
-- Tested the Club’s mobile and desktop navigation, direct routes, optional staff review, no-role users, moderators and tester behavior. Tested the tour with previous completion, no previous completion, skip and replay. Checked the link back to entries and closed enrollment text.
+- Tested the Club’s mobile and desktop navigation, direct routes, optional staff review, no-role users, moderators and tester behavior. Tested the tour with previous completion, no previous completion, skip and replay. Checked the link back to entries and enrollment messaging.
 - Tested the plan matcher with absent, duplicate, expired, paused, mismatched and valid grants. Checked the lifetime and annual terms separately. No payment, signup, role change or ticket was required.
 
 ### Platform references

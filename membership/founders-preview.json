@@ -1,0 +1,113 @@
+{
+  "applicationEnvironment": "preview",
+  "billingEnvironment": "live",
+  "entitlementVerification": "pending-first-real-grant",
+  "catalog": [
+    {
+      "key": "silver-founders",
+      "planId": "plan_mm4gW6sDmJgNQ",
+      "productPlanId": 11959,
+      "tier": "Silver",
+      "offer": "founders",
+      "term": "year",
+      "cents": 700,
+      "renewalCents": 700,
+      "currency": "USD",
+      "environment": "preview",
+      "app": "erBlBx",
+      "purpose": "club-membership",
+      "billingSystem": "overskill-native",
+      "provider": "whop",
+      "productId": 9321,
+      "externalProductId": "prod_aJwaumUbEdtJ4",
+      "kind": "subscription",
+      "access": true,
+      "active": true
+    },
+    {
+      "key": "gold-founders",
+      "planId": "plan_5q1avCbmTEF0d",
+      "productPlanId": 11967,
+      "tier": "Gold",
+      "offer": "founders",
+      "term": "year",
+      "cents": 2700,
+      "renewalCents": 2700,
+      "currency": "USD",
+      "environment": "preview",
+      "app": "erBlBx",
+      "purpose": "club-membership",
+      "billingSystem": "overskill-native",
+      "provider": "whop",
+      "productId": 9328,
+      "externalProductId": "prod_6B86hYx4diE6r",
+      "kind": "subscription",
+      "access": true,
+      "active": true
+    },
+    {
+      "key": "platinum-founders",
+      "planId": "plan_8lwMQ1a2u2TiS",
+      "productPlanId": 11968,
+      "tier": "Platinum",
+      "offer": "founders",
+      "term": "year",
+      "cents": 4700,
+      "renewalCents": 4700,
+      "currency": "USD",
+      "environment": "preview",
+      "app": "erBlBx",
+      "purpose": "club-membership",
+      "billingSystem": "overskill-native",
+      "provider": "whop",
+      "productId": 9329,
+      "externalProductId": "prod_6uqpAmNkOIxVT",
+      "kind": "subscription",
+      "access": true,
+      "active": true
+    },
+    {
+      "key": "diamond-founders",
+      "planId": "plan_gAnORhEBDopWO",
+      "productPlanId": 11969,
+      "tier": "Diamond",
+      "offer": "founders",
+      "term": "lifetime",
+      "cents": 29700,
+      "renewalCents": null,
+      "currency": "USD",
+      "environment": "preview",
+      "app": "erBlBx",
+      "purpose": "club-membership",
+      "billingSystem": "overskill-native",
+      "provider": "whop",
+      "productId": 9330,
+      "externalProductId": "prod_COkc9syW1pOPY",
+      "kind": "lifetime",
+      "access": true,
+      "active": true
+    }
+  ],
+  "bindings": [
+    {
+      "key": "silver-founders",
+      "planId": "plan_mm4gW6sDmJgNQ",
+      "productPlanId": 11959
+    },
+    {
+      "key": "gold-founders",
+      "planId": "plan_5q1avCbmTEF0d",
+      "productPlanId": 11967
+    },
+    {
+      "key": "platinum-founders",
+      "planId": "plan_8lwMQ1a2u2TiS",
+      "productPlanId": 11968
+    },
+    {
+      "key": "diamond-founders",
+      "planId": "plan_gAnORhEBDopWO",
+      "productPlanId": 11969
+    }
+  ]
+}

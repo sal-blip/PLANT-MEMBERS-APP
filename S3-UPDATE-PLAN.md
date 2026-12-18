@@ -4,22 +4,26 @@
 
 [Rollout and plan connections](Q1-RELEASE-PLAN.md) · [Club member view](https://preview-erblbx.overskill.app/dashboard?view=early) · [Free Plant Drop](https://preview-erybvr.overskill.app/)
 
-See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and test limits. The production website was not republished. The shared payment catalog now contains Silver. The Q1 scope below takes precedence over the full Club backlog for the initial launch.
+See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and test limits. The shared payment catalog now contains all four paid Founders offers. The Q1 scope below takes precedence over the full Club backlog for the initial launch.
 
 - [Try the sample drawing](https://preview-erybvr.overskill.app/?entryTest=1). Each activity can earn its own free ticket. The current test offers five. A Club visit is a proposed additional way to earn once the two apps can verify the same visitor. Launch Pad points and drawing tickets are separate.
 
 - Free Plant Drop leads into the limited Club Launch Pad. Keep saved tickets in Plant Drop. The welcome tour, Plant Answers, Rewards, Library, Shop Discounts, settings and Founders comparison are in preview. The full experience stays available to authorized staff.
 - Before release, prove the same account works in both apps. Enforce access in managed server endpoints and table policies, test revoked sessions and direct links, and provision the tester role only after approval. Preview routing alone cannot protect the data.
-- [Membership preparation](membership/README.md) records benefits, locked Founders annual rates, plan verification and the member ID design. All Club plans have equal Plant Drop access. The Club preview can take a real $7 annual Silver Founders payment. All other new prices stay closed.
+- [Membership preparation](membership/README.md) records benefits, locked Founders annual rates, plan verification and the member ID design. All Club plans have equal Plant Drop access. The Club preview accepts real payments for all four Founders offers. Standard pricing stays closed.
 - Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No payment was submitted. Real awards, live entries and emails were untouched. Remember ClickFunnels onboarding for both signup sources.
 
 ### Membership reviews and checkout
 
 **Decision** — Use Overskill Native Payments for all paid Club memberships, including Diamond lifetime. Keep standalone Plant Care Library purchases on the existing Whop store. [Billing setup](membership/README.md#billing-decision)
 
-The [Club preview](https://preview-erblbx.overskill.app/members/membership) now lets free members review each paid plan before payment. Admins can check the app catalog from the same screen. The deployed app reports Whop with no active subscription offerings. Enrollment stays closed. The [billing checklist](membership/README.md#checkout-preview-and-activation-checklist) covers connecting the Payments workspace, approved IDs, server enforcement, verified account tests and the remaining benefit decisions. The [pricing worksheet](membership/prices.csv) separates the 11 intended prices.
+[Club membership preview](https://preview-erblbx.overskill.app/members/membership) · [Billing handoff](membership/README.md#founders-checkout--december-18-2026)
 
-**Native billing progress** — Added the [server access check](membership/README.md#native-access-checks) and tested it offline with all 11 offers. The preview blocks another checkout when Club grants conflict. The [Silver setup attempt](membership/README.md#silver-founders-provisioning-attempt--december-18-2026) stopped because the builder reported immediate live billing. Inspect the catalog and confirm live plan creation before retrying. No products, subscriptions or paid roles were created.
+Overskill verified preview `1016975`. The public site still needs an editor release. Overskill’s deploy API rejected the request because it could not find the dist bundle. Use the verified Club preview before publishing. Avoid creating another product. The Q1 menu stays limited to preview. Free Plant Drop was untouched.
+
+A verified free account shows **Bronze · Free member** and **Upgrade to Silver · $7/year**. The page checks the signed-in account automatically, refreshes on focus and checks again before checkout. Each paid card keeps an action visible. Verified free members can proceed to checkout. Current members see billing or a link to request a change. Account IDs are compared as strings. Failed membership checks offer a retry. Existing pass holders, active subscribers and members awaiting verification are protected against another purchase.
+
+All four native checkout sessions returned matching IDs and prices. Simulations tested the payment return and member state. Verify actual grants, tax status, benefit delivery and cross-device duplicate prevention. No payments were submitted. No tiers or roles were assigned manually.
 
 ## December 15, 2026 · End of day
 
@@ -47,7 +51,7 @@ The December 15 production build includes account preferences. The Q1 preview ad
 ## Membership, Welcome Tour, and Roadmap
 
 - Add **Membership** to the main menu. Link to it from the public homepage, Roadmap, and Founders Preview. Show the signed-in member’s verified plan, existing pass, and billing management where supported. Compare all five tiers and distinguish available benefits from planned benefits.
-- Bronze is free. Silver, Gold and Platinum Founders pay $7, $27 and $47 respectively once every year. They keep those annual rates indefinitely. After launch, only new members choose standard monthly or annual plans at $7/$70, $27/$270 and $47/$470 respectively. Diamond costs $297 once for Founders and $1,497 once for later buyers. Keep general sales paused outside the Silver preview. Show cost and effective date before changes. Apply upgrades after confirmed payment and downgrades at the end of the paid term.
+- Bronze is free. Silver, Gold and Platinum Founders pay $7, $27 and $47 respectively once every year. They keep those annual rates indefinitely. After launch, only new members choose standard monthly or annual plans at $7/$70, $27/$270 and $47/$470 respectively. Diamond costs $297 once for Founders and $1,497 once for later buyers. Only Founders offers are available. Show cost and effective date before changes. Apply upgrades after confirmed payment and downgrades at the end of the paid term.
 - Replace the first-visit photo check with a Welcome Tour after sign-in. Introduce Community, learning tools and Launch Pad, then point to the first challenge when available. Include daily Rewards when the feature is active. The tour uses zero Overskill AI calls.
 - Use Roadmap for member progress and quarterly milestones. Move the pricing comparison to Membership. Add a countdown when the next deliverable and its date are confirmed.
 - Keep Plant Weather first. Show current conditions, temperature, and the Indoor/Patio selector and care tip on the main card. Put the detailed humidity, wind, and air quality graphics in More, with overnight low, rain window, and gust forecast.
@@ -124,7 +128,7 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 
 - Use one published Plant Answer and one matching guide for the future checkout test. Verify that the member can preview it, pay through Whop in an S3 pop-up, and reopen the owned guide after signing back in. Check canceled and failed payments and the ownership state after a refund.
 - Define and finish one instantly usable Silver benefit. Start by checking what already exists for the Plant Answers PDF and Gnat Resource Kit Plus. Confirm recurring Silver savings, Gold’s software and monthly expert schedule, Platinum’s distinct benefit, and the scope of Diamond lifetime coverage.
-- Test that Founders renew at the original annual price after the launch closes. Define what happens to the locked rate on a requested tier change or rejoining after cancellation. Keep general enrollment paused until checkout, access, an upgrade and an end-of-term downgrade have been verified. Preserve legacy passes and receipts.
+- Test that Founders renew at the original annual price after the launch closes. Define what happens to the locked rate on a requested tier change or rejoining after cancellation. Keep standard enrollment paused until checkout, access, an upgrade and an end-of-term downgrade have been verified. Preserve legacy passes and receipts.
 - Validate the single manual product before considering expansion. Obtain the exact supplier variant, approved photo, regular retail price, retail product URL, and proof of how the member discount applies. Check the full handoff as a member.
 
 #### Earlier hosted Whop checkout test

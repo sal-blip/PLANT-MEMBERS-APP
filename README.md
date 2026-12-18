@@ -3,7 +3,7 @@
 [Start with the S3 Update Plan](S3-UPDATE-PLAN.md) for the latest release, open tests and deferred work. Overskill hosts the apps. This branch tracks the decisions and verification results.
 
 - [Q1 launch and membership pricing](Q1-RELEASE-PLAN.md) covers the two previews, access rules and remaining server work.
-- [Membership and billing](membership/README.md) covers benefits, pricing, roles, the member ID design and offline tests. Silver Founders is a live subscription in the Club preview.
+- [Membership and billing](membership/README.md) covers benefits, pricing, roles, the member ID design and offline tests. All four Founders offers use live billing in the Club preview.
 - [Business structure](S3-BUSINESS-STRUCTURE.md) maps ClickFunnels and Overskill sites to the visitor journey.
 - [House Plant Answers publishing plan](HOUSE-PLANT-ANSWERS-DOMAIN-PLAN.md) covers the article template, membership offer, guides and publishing rules.
 - [Domain checks](HOUSE-PLANT-DOMAIN-CHECKS.md) records the production checks and earlier migration baseline.
