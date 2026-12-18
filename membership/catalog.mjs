@@ -9,7 +9,7 @@ export function worksheet(){
     const term={year:'Annual',month:'Monthly',lifetime:'Lifetime (once)'}[o.term]
     lines.push(['House Plant Club '+o.tier,o.key,o.offer==='founders'?'Founders':'New members after launch',
       term,(o.cents/100).toFixed(2),o.renewalCents==null?'None':(o.renewalCents/100).toFixed(2),
-      variable(o.key),o.offer==='founders'?'Preview only (live payment)':'Closed'].join(','))
+      variable(o.key),o.offer==='founders'?'Live on Club and preview':'Closed'].join(','))
   }
   return lines.join('\n')+'\n'
 }

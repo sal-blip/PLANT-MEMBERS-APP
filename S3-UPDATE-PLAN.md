@@ -10,7 +10,7 @@ See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and
 
 - Free Plant Drop leads into the limited Club Launch Pad. Keep saved tickets in Plant Drop. The welcome tour, Plant Answers, Rewards, Library, Shop Discounts, settings and Founders comparison are in preview. The full experience stays available to authorized staff.
 - Before release, prove the same account works in both apps. Enforce access in managed server endpoints and table policies, test revoked sessions and direct links, and provision the tester role only after approval. Preview routing alone cannot protect the data.
-- [Membership preparation](membership/README.md) records benefits, locked Founders annual rates, plan verification and the member ID design. All Club plans have equal Plant Drop access. The Club preview accepts real payments for all four Founders offers. Standard pricing stays closed.
+- [Membership preparation](membership/README.md) records benefits, locked Founders annual rates, plan verification and the member ID design. All Club plans have equal Plant Drop access. The Club website and preview accept real payments for all four Founders offers. Standard pricing stays closed.
 - Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No payment was submitted. Real awards, live entries and emails were untouched. Remember ClickFunnels onboarding for both signup sources.
 
 ### Membership reviews and checkout
@@ -19,7 +19,7 @@ See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and
 
 [Club membership preview](https://preview-erblbx.overskill.app/members/membership) · [Billing handoff](membership/README.md#founders-checkout--december-18-2026)
 
-Overskill verified preview `1016975`. The public site still needs an editor release. Overskill’s deploy API rejected the request because it could not find the dist bundle. Use the verified Club preview before publishing. Avoid creating another product. The Q1 menu stays limited to preview. Free Plant Drop was untouched.
+Overskill verified preview `1016975`. Overskill deployed [Membership](https://app.houseplantclub.com/members/membership) in production build `1016982` after the API reported a missing dist bundle. The editor release supersedes that error. All four production checkout sessions returned the expected plan, USD amount and Club return URL. No payment was submitted. The Q1 menu stays limited to preview. Free Plant Drop was untouched.
 
 A verified free account shows **Bronze · Free member** and **Upgrade to Silver · $7/year**. The page checks the signed-in account automatically, refreshes on focus and checks again before checkout. Each paid card keeps an action visible. Verified free members can proceed to checkout. Current members see billing or a link to request a change. Account IDs are compared as strings. Failed membership checks offer a retry. Existing pass holders, active subscribers and members awaiting verification are protected against another purchase.
 

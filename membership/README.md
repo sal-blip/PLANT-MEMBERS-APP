@@ -60,7 +60,7 @@ Run `node membership/verify.mjs` from the repo root with Node 24 for offline che
 
 ### Founders checkout · December 18, 2026
 
-The public site still needs an editor release. Overskill’s deploy API rejected the request because it could not find the dist bundle. Use the verified Club preview before publishing. Avoid creating another product.
+Overskill deployed [Membership](https://app.houseplantclub.com/members/membership) in production build `1016982` after the API reported a missing dist bundle. The editor release supersedes that error. All four production checkout sessions returned the expected plan, USD amount and Club return URL. No payment was submitted.
 
 [Open Membership in preview](https://preview-erblbx.overskill.app/members/membership). These are real billing plans. A signed-in free member sees **Bronze · Free member**, a Silver upgrade and a button on each paid card. Review the terms before continuing. Never submit a payment during a dry run. New members can start signup on a public card and return to their chosen plan.
 

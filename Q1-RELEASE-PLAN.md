@@ -1,6 +1,6 @@
 # Free Plant Drop and House Plant Club · Q1 rollout
 
-December 18, 2026 · Engineering preview only · Club `1016975` · Free Plant Drop `1016353`
+December 18, 2026 · Q1 navigation in preview · Membership live · Club preview `1016975` · Free Plant Drop `1016353`
 
 Free Plant Drop opens first. House Plant Club has one member app with a smaller Q1 experience. The wider Club opens later, with Q2 as a target. Release access and pricing are independent.
 
@@ -77,10 +77,10 @@ Verified the deployed Launch Pad link and comparison at 375, 1024 and 1152 px wi
 
 ### Club checkout
 
-The public site still needs an editor release. Overskill’s deploy API rejected the request because it could not find the dist bundle. Use the verified Club preview before publishing. Avoid creating another product.
+Overskill deployed [Membership](https://app.houseplantclub.com/members/membership) in production build `1016982` after the API reported a missing dist bundle. The editor release supersedes that error. All four production checkout sessions returned the expected plan, USD amount and Club return URL. No payment was submitted.
 
 - Sign in as a free member and open [Membership](https://preview-erblbx.overskill.app/members/membership). Review the amount, recurrence and proposed benefits on each paid tier. Returning to the plan list does not start a transaction.
-- **All four Founders offers can charge real money in preview.** The checkout uses Overskill Native Payments. It shows the offer and any applicable tax and requires a matching active entitlement on return. All other new offers stay closed.
+- **All four Founders offers can charge real money in production and preview.** The checkout uses Overskill Native Payments. It shows the offer and any applicable tax and requires a matching active entitlement on return. All other new offers stay closed.
 - [Payment setup and testing](membership/README.md) records verified IDs, shared catalog visibility, simulated tests and outstanding server work. No payment was submitted. Confirm tax status, benefit delivery, duplicate protection and a real grant before public enrollment.
 
 ## Club pricing
@@ -95,7 +95,7 @@ Provision the remaining paid prices through **Overskill Native Payments** in Hou
 | Platinum | $47 every year | $47 monthly or $470 annually |
 | Diamond | $297 once | $1,497 once for new buyers |
 
-Only Founders offers are enabled in the preview. Silver, Gold and Platinum Founders are billed once annually at the original rate, never monthly. No later increase applies to these subscriptions. Diamond never renews.
+Only Founders offers are enabled in production and preview. Silver, Gold and Platinum Founders are billed once annually at the original rate, never monthly. No later increase applies to these subscriptions. Diamond never renews.
 
 - **Provisioning.** Record each approved Club offer in a server-owned mapping keyed by app, environment, Overskill product plan ID and provider plan ID. Store tier, Founders or standard offer, term, currency, price in cents, benefits and renewal terms. Use a free membership record for Bronze. Keep existing passes separately until their benefit mapping is approved.
 - **Reading.** The preview reads the Overskill SDK entitlement list and checks the existing pass through `/api/funnel/sync-tier`. The display mapping in `src/lib/clubRelease.ts` contains the verified identifiers for Silver, Gold, Platinum and Diamond Founders. Match both `product_plan_id` and `plan_id`. Require active access, valid term and unexpired period for subscriptions. Preserve access through the end of a paid period after scheduled cancellation. Pause new checkout and flag overlapping grants for reconciliation. Never infer a plan from a price, guide purchase or badge.
