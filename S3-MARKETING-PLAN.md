@@ -1,6 +1,22 @@
 # S3 sales experience and rollout plan
 
-**Planning only.** This is the proposed standard for the current House Plant Club build and future offers. No new AI service, payment changes or production release are part of this pass.
+**Preview pass 1 · December 18, 2026.** Membership, checkout review and both Launch Pad layouts are in verified Club preview `1017060`. Production stays on `1016982`. [Open Membership](https://preview-erblbx.overskill.app/members/membership) · [Open Q1 Launch Pad](https://preview-erblbx.overskill.app/dashboard?view=early)
+
+**Preview checkout uses real billing.** Stop before submitting payment. This pass changed Club presentation and account checks. It created no plans and changed no prices, processor settings, server grants or drawing rules.
+
+### What changed
+
+- Membership shows a verified Bronze member the locked annual rate and a comparison against future annual pricing. Silver is the default when no tier was selected. The sign-in path preserves a selected offer. Bronze stays free. Planned PDFs, discounts, videos and software are separated from available Plant Answers and guide previews.
+- The Club review dialog shows the amount, payment frequency, renewal or lifetime terms, tax notice and the cancellation path for new subscriptions. Billing support handles changes between paid plans. Receipt help goes through Club support. A pending payment offers a status check. A confirmed plan links to Plant Answers.
+- The same Launch Pad card appears in the early and full layouts. An eligible Bronze member can compare plans. A paid member gets a Plant Answers shortcut. Existing pass holders and people with pending or failed checks get account guidance. Free Plant Drop, public answer pages, guide checkout and welcome emails were left unchanged.
+
+### Verification and open work
+
+- TypeScript and the local build passed. Browser simulations used the served preview assets, intercepted API calls and simulated accounts and payment forms. Covered 320, 375 and 1152 pixel views, four offers, menu handoff, selected-tier return, keyboard focus, wrong price or app, existing passes, duplicate protection, failed verification and delayed grants.
+- An editor simulation with an available session kept checkout in the frame. With cross-site storage denied, the existing sign-in flow failed before checkout. Verify the real editor and a direct signed-in browser separately.
+- Tax verification, provider totals, real receipts, benefit delivery, cancellation, cross-device concurrency and Diamond scope still need confirmation. No paid transaction was submitted. The price lock is the verified offer. Keep tier-specific promises marked as planned until tested.
+- No new analytics were added. The conversion measurement section below is a proposal. Verify real delivery before expanding promotion or publishing this pass.
+
 
 **Goal.** Help a grower solve the problem that brought them here, then make the most useful next step easy to understand and buy. Measure success by customers who receive and use what they bought.
 

@@ -13,9 +13,9 @@ See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and
 - [Membership preparation](membership/README.md) records benefits, locked Founders annual rates, plan verification and the member ID design. All Club plans have equal Plant Drop access. The Club website and preview accept real payments for all four Founders offers. Standard pricing stays closed.
 - Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No payment was submitted. Real awards, live entries and emails were untouched. Remember ClickFunnels onboarding for both signup sources.
 
-### Next development pass
+### Sales experience in preview
 
-[Sales experience and rollout plan](S3-MARKETING-PLAN.md) · Start with the Bronze-to-Silver decision and payment review. Confirm benefit delivery before expanding promotion. This is a planning pass only.
+[Sales experience and rollout plan](S3-MARKETING-PLAN.md) · Club preview `1017060` contains the Membership comparison, checkout review and account-aware Launch Pad changes. Production remains on `1016982`. Billing is real in preview. Confirm tax settings and delivery before broader promotion.
 
 ### Membership reviews and checkout
 

@@ -83,6 +83,10 @@ A support request starts an email draft. Automatic paid-to-paid changes and pror
 
 The [December Whop activity review](../S3-UPDATE-PLAN.md#whop-payment-review) found no transactions tied to these four offers.
 
+### Club sales preview
+
+[Preview `1017060`](../S3-MARKETING-PLAN.md) updates the member decision, checkout review and Launch Pad. The public release above remains the production baseline. The four live price bindings and the seven closed future prices are unchanged.
+
 ### Remaining platform work
 
 1. Confirm the connected team and Club app `erBlBx` using `whoami` and `list_apps`. Inspect Payments and `list_app_products`. Check whether writes can safely stage inactive products, whether an initial product automatically creates a price, and whether one product supports two lifetime prices. Do not add an accidental one-time price to a subscription. Keep guides, historical passes and Free Plant Drop untouched.
