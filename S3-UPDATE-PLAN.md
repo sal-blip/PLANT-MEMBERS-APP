@@ -19,7 +19,7 @@ See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and
 
 The [Club preview](https://preview-erblbx.overskill.app/members/membership) now lets free members review each paid plan before payment. Admins can check the app catalog from the same screen. The deployed app reports Whop with no active subscription offerings. Enrollment stays closed. The [billing checklist](membership/README.md#checkout-preview-and-activation-checklist) covers connecting the Payments workspace, approved IDs, server enforcement, verified account tests and the remaining benefit decisions. The [pricing worksheet](membership/prices.csv) separates the 11 intended prices.
 
-**Native billing progress** — Added the [server access check](membership/README.md#native-access-checks) and tested it offline with all 11 offers. The preview blocks another checkout when Club grants conflict. The next step requires an OAuth connection to the correct Overskill workspace to inspect and stage the native prices. No products, subscriptions or paid roles were created.
+**Native billing progress** — Added the [server access check](membership/README.md#native-access-checks) and tested it offline with all 11 offers. The preview blocks another checkout when Club grants conflict. The [Silver setup attempt](membership/README.md#silver-founders-provisioning-attempt--december-18-2026) stopped because the builder reported immediate live billing. Inspect the catalog and confirm live plan creation before retrying. No products, subscriptions or paid roles were created.
 
 ## December 15, 2026 · End of day
 

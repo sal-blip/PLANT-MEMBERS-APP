@@ -62,9 +62,15 @@ Run `node membership/verify.mjs` from the repo root with Node 24 for offline che
 
 An app admin can expand **Admin · Membership setup** and select **Check Overskill products**. This calls the existing read-only product list. A legacy pass with a familiar price doesn't establish that a subscription exists. This list does not verify renewals or grant benefits.
 
+### Silver Founders provisioning attempt · December 18, 2026
+
+Overskill builder job `20697362c720a000dcc008a7` reported that it could not inspect the existing catalog and that a new native plan would be live and chargeable immediately. It stopped before creating a plan or checkout route. The job status says completed, which only means the request finished. The app file comparison showed no changes. Preview remained on `1016534`. The balance dropped from 2,305 to 1,787 credits.
+
+Do not repeat the same builder request. Check Dashboard → Monetize → Products or the official connector's `list_app_products` for an existing Silver annual membership. Distinguish the older $7 one-time toolkit. If no match exists, get explicit approval for a live, chargeable $7 USD annual subscription with locked renewals before creation. Keep website enrollment closed and production unchanged. The $0 editor test only exercises the first eligible plan, so identify its target before testing.
+
 ### Platform status
 
-The Club preview and production shells both report `PAYMENT_BACKEND=whop` and `SUBSCRIPTION_PLANS_OFFERED=false`. These values describe the deployed app. They cannot establish whether the merchant onboarding is complete, whether drafts exist or whether payouts work. The connected REST tools support app files and records. The [OAuth connector](https://www.overskill.com/connect) documents separate billing tools. No AI credits, product writes, billing changes or member changes were used for this pass.
+The Club preview and production shells both report `PAYMENT_BACKEND=whop` and `SUBSCRIPTION_PLANS_OFFERED=false`. These values describe the deployed app. They cannot establish whether the merchant onboarding is complete, whether drafts exist or whether payouts work. The connected REST tools support app files and records. The [OAuth connector](https://www.overskill.com/connect) documents separate billing tools. The initial plan reviews and access checks used no builder credits.
 
 1. Confirm the connected team and Club app `erBlBx` using `whoami` and `list_apps`. Inspect Payments and `list_app_products`. Check whether writes can safely stage inactive products, whether an initial product automatically creates a price, and whether one product supports two lifetime prices. Do not add an accidental one-time price to a subscription. Keep guides, historical passes and Free Plant Drop untouched.
 2. Use [prices.csv](prices.csv) as a human worksheet for four proposed products. Use `create_app_product` and `create_app_plan` only for missing, supported prices in an isolated setup. If Diamond requires separate products, verify lifetime access for each. Only approved Founders offers should open at launch. Keep standard offers closed until the later sales window. Confirm benefits, especially Diamond, before taking payment.
