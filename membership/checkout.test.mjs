@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import {draft} from './mapping.mjs'
 import {checkOffer} from './checkout.mjs'
 const catalog=draft.offerings.map((offer,i)=>({...offer,planId:'plan_fixture'+i,productPlanId:i+1,
-  currency:'USD',purpose:'club-membership',environment:'preview',app:draft.clubApp,active:true,
+  currency:'USD',billingSystem:'overskill-native',purpose:'club-membership',environment:'preview',app:draft.clubApp,active:true,
   provider:'whop',access:true,kind:offer.term==='lifetime'?'lifetime':'subscription'}))
 const state={app:draft.clubApp,member:'42',complete:true,existingPass:false,pending:false,previousMembership:false,grants:[]}
 const rt={environment:'preview',app:draft.clubApp,bindings:catalog,readCatalog:()=>catalog,
-  readBillingAccount:()=>state,principal:()=>({id:'42'}),enrollment:{phase:'founders',approved:catalog.map(p=>p.key)}}
+  getEntitlements:()=>[],readBillingAccount:()=>state,principal:()=>({id:'42'}),enrollment:{phase:'founders',approved:catalog.map(p=>p.key)}}
 async function check(status,overrides={},body={key:'silver-founders'}){
   const res=await checkOffer(new Request('https://club.example.test/api/club/checkout',{
     method:'POST',headers:{authorization:'Bearer fake','content-type':'application/json'},body:JSON.stringify(body)
@@ -29,6 +29,12 @@ await check(403,{app:draft.dropApp})
 await check(403,{enrollment:undefined})
 await check(403,{bindings:[]})
 await check(401,{principal:()=>null})
+await check(503,{getEntitlements:()=>{throw Error()}})
+await check(503,{getEntitlements:()=>null})
+await check(503,{getEntitlements:()=>Array(50).fill({})})
+await check(409,{getEntitlements:()=>[{plan_id:catalog[0].planId}]})
+await check(409,{getEntitlements:()=>[{product_plan_id:catalog[1].productPlanId}]})
+await check(200,{getEntitlements:()=>[{plan_id:'guide',product_plan_id:888}]})
 await check(400,{},{key:'silver-founders',member:'42'})
 for(const patch of [{member:'43'},{complete:false},{grants:Array(50).fill({})}])
   await check(503,{readBillingAccount:()=>({...state,...patch})})
@@ -38,6 +44,9 @@ await check(200,{readBillingAccount:()=>({...state,grants:[{plan_id:'guide',prod
 for(const patch of [{active:false},{kind:'one_time'},{access:false},{provider:'other'}])
   await check(403,{readCatalog:()=>catalog.map(p=>({...p,...patch}))})
 await check(503,{readCatalog:()=>catalog.map(p=>({...p,cents:1}))})
+for(const billingSystem of ['whop-direct',undefined]){
+  await check(503,{readCatalog:()=>catalog.map(p=>({...p,billingSystem}))})
+}
 console.log('PASS checkout contract for all eleven prices, phase isolation, legacy pass, account mismatch, pending and existing purchases')
 const {compile,worksheet}=await import('./catalog.mjs')
 const output=compile({catalog,bindings:catalog})

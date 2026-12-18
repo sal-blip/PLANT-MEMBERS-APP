@@ -33,7 +33,7 @@ const catalog=d.offerings.map((p,i)=>{
       assert.equal(p.cents,p.term==='month'?month:year)
     }
   }
-  return {...p,planId:'test-'+i,productPlanId:i+1,app:d.clubApp,environment:'preview',currency:'USD',purpose:'club-membership'}
+  return {...p,planId:'test-'+i,productPlanId:i+1,app:d.clubApp,environment:'preview',currency:'USD',billingSystem:'overskill-native',purpose:'club-membership'}
 })
 assert.equal(mapPlans(catalog,catalog).length,11)
 assert.throws(()=>mapPlans([...catalog,catalog[0]],catalog))

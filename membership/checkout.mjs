@@ -27,13 +27,17 @@ export async function checkOffer(request,rt){
     const plan=catalog.find(p=>p.planId===link.planId)
     if(plan.active!==true || plan.provider!=='whop' || plan.access!==true ||
        plan.kind!==(item.term==='lifetime'?'lifetime':'subscription'))return reply(403)
+    // Read current native grants from this signed request even if the
+    // billing history is a little behind a purchase in another tab.
+    const grants=await rt.getEntitlements(request,rt.env)
+    if(!Array.isArray(grants) || grants.length>=50)return reply(503)
     const state=await rt.readBillingAccount(account.id)
     // Require an authoritative answer for this same account, including historical passes,
     // recent transactions and pending checkout attempts. Do not silently reprice a Founder.
     if(state?.app!==rt.app || state.member!==account.id || state.complete!==true ||
        !Array.isArray(state.grants) || state.grants.length>=50)return reply(503)
     if(state.existingPass!==false || state.pending!==false || state.previousMembership!==false ||
-       state.grants.some(g=>links.some(p=>p.planId===g.plan_id || p.productPlanId===g.product_plan_id)))return reply(409)
+       [...grants,...state.grants].some(g=>links.some(p=>p.planId===g.plan_id || p.productPlanId===g.product_plan_id)))return reply(409)
     return reply(200,{ready:true,member:account.id,key:item.key,currency:draft.currency,
       cents:item.cents,renewalCents:item.renewalCents,term:item.term,plan:link.planId,productPlan:link.productPlanId})
   }catch{return reply(503)}

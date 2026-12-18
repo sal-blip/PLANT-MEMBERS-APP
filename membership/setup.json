@@ -1,5 +1,6 @@
 {
-  "version": 2,
+  "version": 3,
+  "billingSystem": "overskill-native",
   "environment": "preview",
   "mode": "draft",
   "currency": "USD",

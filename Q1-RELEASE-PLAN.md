@@ -1,6 +1,6 @@
 # Free Plant Drop and House Plant Club · Q1 rollout
 
-December 18, 2026 · Engineering preview only · Club `1016480` · Free Plant Drop `1016353`
+December 18, 2026 · Engineering preview only · Club `1016534` · Free Plant Drop `1016353`
 
 Free Plant Drop opens first. House Plant Club has one member app with a smaller Q1 experience. The wider Club opens later, with Q2 as a target. Release access and pricing are independent.
 
@@ -81,6 +81,7 @@ Verified the deployed Launch Pad link and comparison at 375, 1024 and 1152 px wi
 - App admins can open **Admin · Membership setup** to read the Overskill product list. The public runtime reports Whop and no subscription offering. Only verified bindings count toward the 11 prices.
 - The preview has no linked prices. The embedded checkout and account-specific return path were exercised with a simulated Silver offer in a separate local build. No one was signed up or charged. The hosted review and admin panel tests used simulated accounts and responses.
 - [Payment setup and testing](membership/README.md#checkout-preview-and-activation-checklist) includes the server requirements and the limits of the current connector. The managed server, live payment processing and membership benefits still need integration.
+- The Club preview now pauses checkout on conflicting grants. The [native access checks](membership/README.md#native-access-checks) passed local tests. The managed worker and Payments catalog remain unconfigured.
 
 ## Connect real pricing later
 

@@ -35,6 +35,16 @@ Overskill can use Whop to process a payment behind the scenes. The Club server m
 
 [Overskill’s explanation of app access and product sales](https://www.overskill.com/help/articles/selling-access-to-your-app-vs-selling-products-through-your-app)
 
+### Native access checks
+
+The server adapter [native.mjs](native.mjs) is ready for preview integration. It uses Overskill's [current entitlements](https://www.overskill.com/help/articles/checking-paid-access-in-your-app-s-server-code) for the signed request. Overskill manages subscription events. No separate list of paying members is needed. Keep the current access check separate from purchase history.
+
+- The trusted catalog adapter sets `billingSystem: "overskill-native"` only on rows verified through the Club's native Payments catalog. A provider value of `whop` alone is insufficient. Ignore client-supplied catalog metadata.
+- Run `requireNativeMembership(request, runtime, feature, handler)` inside the existing server endpoint after account, ownership and release checks. Supply verified `principal`, `readCatalog`, `getEntitlements`, the worker environment, approved bindings and a server-owned map from feature key to allowed tier names. The feature must come from the endpoint. Missing features are denied. No new paid benefits were enabled.
+- Keep retired Founders IDs in the lookup for continuing subscribers. A scheduled cancellation preserves access until period end. Resolving two active plans, partial ID matches or a potentially incomplete 50-grant list requires reconciliation before checkout. The UI offers no new sale in that state.
+- The Club preview and this adapter use the same plan check in [nativeAccess.ts](nativeAccess.ts). Only the server can authorize protected work. The adapter and checkout handler have passed offline tests and still need installation on the managed worker. No native product IDs have been bound.
+- Run `node membership/native.test.mjs` on Node 24. Tests use simulated entitlements and no network.
+
 ### Provisioning checklist
 
 1. Start with [setup.json](setup.json). The preview draft contains 11 separate paid prices in USD cents and zero live bindings. Silver, Gold and Platinum each have a dedicated Founders annual price and two standard prices. Diamond has two distinct lifetime prices. Bronze requires no billing plan.

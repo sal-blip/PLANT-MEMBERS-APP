@@ -1,7 +1,7 @@
-// Dry run only. The inputs must come from an operator-approved, server-read catalogue.
-// No network calls. Never infer a plan or a role from a label, amount, or user input.
-import {readFileSync} from 'node:fs'
-export const draft = JSON.parse(readFileSync(new URL('setup.json',import.meta.url),'utf8'))
+// Only accept operator-approved bindings and the trusted native Club catalog.
+// A direct store listing may use the same payment processor and amount.
+import setup from './setup.json' with {type:'json'}
+export const draft = setup
 
 export function mapPlans(bindings, catalog) {
   const usedKeys = new Set(), usedPlans = new Set(), usedProducts = new Set()
@@ -14,6 +14,7 @@ export function mapPlans(bindings, catalog) {
        usedPlans.has(planId) || usedProducts.has(productPlanId) || usedKeys.has(key) ||
        rows.length!==1 || plan.planId!==planId || plan.productPlanId!==productPlanId ||
        plan.environment!==draft.environment || plan.app!==draft.clubApp || plan.currency!==draft.currency ||
+       draft.billingSystem!=='overskill-native' || plan.billingSystem!==draft.billingSystem ||
        plan.purpose!=='club-membership' || plan.tier!==offer.tier ||
        plan.offer!==offer.offer || plan.introductory!=null ||
        (offer.offer==='founders' && offer.tier!=='Diamond' &&
