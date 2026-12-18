@@ -61,19 +61,19 @@ These are presentation rules in the Club preview. **Do not publish as an access 
 4. **Verify and release.** Try each row in the table with real test accounts. Confirm the public answer URLs and guide links still work. Only after the server tests pass, enable the production Club host for Q1 and review the release before publishing. Keep the full experience available to authorized testers. Retire the limited welcome and sales emphasis when the wider launch is approved.
 5. **Remember ClickFunnels.** Later, send one welcome sequence per verified identity regardless of which app they joined first. Decide the brand, consent rules and timing before enabling email. The in-app tour is separate.
 
-## Overskill setup for later
+## Overskill configuration
 
 - **Roles.** Manage existing assignments under Users. The Club has admin, moderator and member roles. Drop has admin. Confirm a dedicated tester role and its permissions in the builder before granting it. Check the active server session with `getAuthContext`. Never use a profile label as authority.
-- **Plans.** The [hosted Overskill connector](https://www.overskill.com/SKILL.md) documents `list_app_products`, `create_app_product` and `create_app_plan`. These require a connected workspace with the relevant permissions. The current API key’s file tools do not expose those operations. Use the authorized connector or dashboard, then bind approved IDs and verify entitlements on the server. No role or billing changes were made.
+- **Plans.** The [hosted Overskill connector](https://www.overskill.com/SKILL.md) documents `list_app_products`, `create_app_product` and `create_app_plan`. These require a connected workspace with the relevant permissions. The current API key’s file tools do not expose those operations. The four Founders offers were created through Overskill Native Payments. Reuse the [recorded identifiers](membership/founders-preview.json). The seven standard prices remain inactive. No staff roles were changed.
 - **Founders renewal.** Preserve the original annual price on every renewal. Each Founders subscription requires its own annual plan ID. End sales to new members without repricing existing subscriptions.
 
-## Membership preparation
+## Membership and pricing
 
 [Membership setup and tests](membership/README.md) · [Compare plans in Club preview](https://preview-erblbx.overskill.app/members/membership)
 
 Plant Drop entrants share one free experience. Club members share ordinary permissions across all tiers. Each app retains its local user ID. A shared member ID can link the two only after verifying the same account. The offline schema and tests do not change actual accounts or enable shared sign-in.
 
-Verified the deployed Launch Pad link and comparison at 375, 1024 and 1152 px with a simulated member. The comparison uses `src/lib/clubMembership.ts`. The draft contains three locked Founders annual prices, six standard subscription prices for new members after launch and two one-time Diamond prices. The service and app have no active billing bindings.
+Verified the deployed Launch Pad link and comparison at 375, 1024 and 1152 px with a simulated member. The comparison uses `src/lib/clubMembership.ts`. The draft contains three locked Founders annual prices, six standard subscription prices for new members after launch and two one-time Diamond prices. The four Founders offers are connected in the Club. The offline service template keeps enrollment disabled.
 
 ### Club checkout
 
@@ -98,9 +98,9 @@ Provision the remaining paid prices through **Overskill Native Payments** in Hou
 Only Founders offers are enabled in production and preview. Silver, Gold and Platinum Founders are billed once annually at the original rate, never monthly. No later increase applies to these subscriptions. Diamond never renews.
 
 - **Provisioning.** Record each approved Club offer in a server-owned mapping keyed by app, environment, Overskill product plan ID and provider plan ID. Store tier, Founders or standard offer, term, currency, price in cents, benefits and renewal terms. Use a free membership record for Bronze. Keep existing passes separately until their benefit mapping is approved.
-- **Reading.** The preview reads the Overskill SDK entitlement list and checks the existing pass through `/api/funnel/sync-tier`. The display mapping in `src/lib/clubRelease.ts` contains the verified identifiers for Silver, Gold, Platinum and Diamond Founders. Match both `product_plan_id` and `plan_id`. Require active access, valid term and unexpired period for subscriptions. Preserve access through the end of a paid period after scheduled cancellation. Pause new checkout and flag overlapping grants for reconciliation. Never infer a plan from a price, guide purchase or badge.
+- **Reading.** The Club reads the Overskill SDK entitlement list and checks the existing pass through `/api/funnel/sync-tier`. The display mapping in `src/lib/clubRelease.ts` contains the verified identifiers for Silver, Gold, Platinum and Diamond Founders. Match both `product_plan_id` and `plan_id`. Require active access, valid term and unexpired period for subscriptions. Preserve access through the end of a paid period after scheduled cancellation. Pause new checkout and flag overlapping grants for reconciliation. Never infer a plan from a price, guide purchase or badge.
 - **Purchasing.** Resolve the offer on the server for the signed-in member. Show the exact total, renewal and effective date before checkout. After a verified payment, reconcile the provider record and Overskill membership. Process each event once and re-read current state on delayed, duplicate or reversed events. The client’s success screen cannot grant access. Re-check access on every paid operation.
-- **Changes.** Confirm upgrades only after successful payment. Schedule downgrades at term end. Test cancellation, refunds, payment failures, duplicate events, guide purchases, existing passes and account switching with isolated test data. Keep automated plan grants and payments off until approved.
+- **Changes.** Confirm upgrades only after successful payment. Schedule downgrades at term end. Test cancellation, refunds, payment failures, duplicate events, guide purchases, existing passes and account switching with isolated test data. Paid-to-paid changes currently go through support. Automated switching is pending.
 
 ## Developer handoff
 

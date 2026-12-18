@@ -1,6 +1,6 @@
 # S3 Update Plan
 
-## December 18, 2026 · Q1 preview
+## December 18, 2026 · Club memberships live, Q1 navigation in preview
 
 [Rollout and plan connections](Q1-RELEASE-PLAN.md) · [Club member view](https://preview-erblbx.overskill.app/dashboard?view=early) · [Free Plant Drop](https://preview-erybvr.overskill.app/)
 
@@ -23,7 +23,33 @@ Overskill verified preview `1016975`. Overskill deployed [Membership](https://ap
 
 A verified free account shows **Bronze · Free member** and **Upgrade to Silver · $7/year**. The page checks the signed-in account automatically, refreshes on focus and checks again before checkout. Each paid card keeps an action visible. Verified free members can proceed to checkout. Current members see billing or a link to request a change. Account IDs are compared as strings. Failed membership checks offer a retry. Existing pass holders, active subscribers and members awaiting verification are protected against another purchase.
 
-All four native checkout sessions returned matching IDs and prices. Simulations tested the payment return and member state. Verify actual grants, tax status, benefit delivery and cross-device duplicate prevention. No payments were submitted. No tiers or roles were assigned manually.
+Mobile and desktop simulations covered payment return, membership status and retry. No tiers or roles were assigned manually. The live provider check stopped before payment.
+
+### Whop payment review
+
+**One successful charge across 148 records.** The connected Whop account returned 148 one-time hosted checkout records created from December 4, 2026 at 21:00 UTC through December 18, 2026 at 21:00 UTC. None matched the four new Club membership products. The activity predates the membership rollout.
+
+| Outcome | Plant Mail Trial | Digital guides | Total |
+| --- | ---: | ---: | ---: |
+| Blocked by Whop for high fraud risk | 106 | 0 | 106 |
+| Failed | 23 | 0 | 23 |
+| Incomplete | 13 | 0 | 13 |
+| Successful, $0 | 0 | 5 | 5 |
+| Successful, positive charge | 1 | 0 | 1 |
+| **All records** | **143** | **5** | **148** |
+
+The December 6 Plant Mail Trial charge was **$5.27** including $0.30 tax. Whop reported $4.25 after fees and no refund or dispute at review time. Payout settlement was not verified.
+
+The pattern is consistent with automated card testing. Whop scored 105 of the 106 blocked attempts at 92 and one at 100. The 143 trial records used 143 distinct email addresses and 143 IP addresses, with only six user-agent strings. These signals cannot establish who made an attempt or whether the successful charge was fraudulent.
+
+Whop recorded its own hosted checkout and no referral metadata. No trial email matched the nine distinct addresses available in Club profiles. The Club’s funnel order table was empty. Plant Mail Trial appeared in the older catalog but was absent from both current Club feeds at review time. The original traffic source remains unknown.
+
+### Next session
+
+- [ ] Check whether Plant Mail Trial is still promoted. Consider pausing the offer if unused. Review fraud controls with Whop and monitor the December 6 charge for a refund or dispute. No settings changed and no support message was sent.
+- [ ] Resolve the tax verification flags on all four products. Verify the first real payment, receipt, correct account access and benefit delivery. Test cancellation, refunds and simultaneous purchase attempts across devices.
+- [ ] Confirm Diamond coverage, verify the editor with a real signed-in account and define paid-to-paid changes. Support currently handles plan switches.
+- [ ] Resume shared sign-in and server-side access checks before enabling the broader Q1 rollout. The Club-visit ticket and ClickFunnels welcome emails remain deferred.
 
 ## December 15, 2026 · End of day
 
