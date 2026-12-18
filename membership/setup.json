@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "environment": "preview",
   "mode": "draft",
   "currency": "USD",
@@ -87,6 +87,18 @@
       "extraRoles": [],
       "release": "q1",
       "enrollment": false,
+      "key": "silver-founders",
+      "term": "year",
+      "offer": "founders",
+      "cents": 700,
+      "renewalCents": 700
+    },
+    {
+      "tier": "Silver",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
       "key": "silver-month",
       "term": "month",
       "offer": "standard",
@@ -103,14 +115,19 @@
       "term": "year",
       "offer": "standard",
       "cents": 7000,
-      "renewalCents": 7000,
-      "introductory": {
-        "offer": "founders",
-        "firstInvoiceCents": 700,
-        "discountPercent": 90,
-        "invoices": 1,
-        "approved": false
-      }
+      "renewalCents": 7000
+    },
+    {
+      "tier": "Gold",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "gold-founders",
+      "term": "year",
+      "offer": "founders",
+      "cents": 2700,
+      "renewalCents": 2700
     },
     {
       "tier": "Gold",
@@ -134,14 +151,19 @@
       "term": "year",
       "offer": "standard",
       "cents": 27000,
-      "renewalCents": 27000,
-      "introductory": {
-        "offer": "founders",
-        "firstInvoiceCents": 2700,
-        "discountPercent": 90,
-        "invoices": 1,
-        "approved": false
-      }
+      "renewalCents": 27000
+    },
+    {
+      "tier": "Platinum",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "platinum-founders",
+      "term": "year",
+      "offer": "founders",
+      "cents": 4700,
+      "renewalCents": 4700
     },
     {
       "tier": "Platinum",
@@ -165,14 +187,7 @@
       "term": "year",
       "offer": "standard",
       "cents": 47000,
-      "renewalCents": 47000,
-      "introductory": {
-        "offer": "founders",
-        "firstInvoiceCents": 4700,
-        "discountPercent": 90,
-        "invoices": 1,
-        "approved": false
-      }
+      "renewalCents": 47000
     },
     {
       "tier": "Diamond",

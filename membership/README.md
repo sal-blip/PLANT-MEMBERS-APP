@@ -6,13 +6,15 @@ This is a draft for setup. Enrollment stays closed. The Club preview shows the c
 
 All ordinary Free Plant Drop entrants use the same free experience regardless of Club tier. No Club purchase is required. No membership level adds tickets. Existing staff keep their administrative powers.
 
-| Club tier | Planned benefits | Founders | Standard |
+| Club tier | Planned benefits | Founders | New members after launch |
 | --- | --- | --- | --- |
 | Bronze | Q1 Launch Pad, Plant Answers, guide previews, Rewards, Shop Discounts and the link back to Plant Drop | Free | Free |
-| Silver | Bronze plus Plant Answers PDF, Gnat Resource Kit Plus and eligible guide discounts | $7 for year one | $70/year or $7/month |
-| Gold | Silver plus monthly expert videos and Gnat Assassin | $27 for year one | $270/year or $27/month |
-| Platinum | Gold plus more frequent expert videos and expanded software | $47 for year one | $470/year or $47/month |
+| Silver | Bronze plus Plant Answers PDF, Gnat Resource Kit Plus and eligible guide discounts | $7 every year | $70/year or $7/month |
+| Gold | Silver plus monthly expert videos and Gnat Assassin | $27 every year | $270/year or $27/month |
+| Platinum | Gold plus more frequent expert videos and expanded software | $47 every year | $470/year or $47/month |
 | Diamond | Lifetime membership. Exact coverage pending | $297 once | $1,497 once for later buyers |
+
+Silver, Gold and Platinum Founders keep their original annual rate on every renewal. They pay once a year and never monthly. This saves $63, $243 and $423 per year respectively compared with the corresponding standard annual price. Only new members who join after the Founders launch choose between standard monthly and annual prices.
 
 Before enrollment, confirm delivery of both Silver resources, eligible discounts, the Gold schedule and software access, the distinct Platinum package and Diamond coverage. Do not assume lifetime access includes every future paid product. Guides remain separate purchases unless specifically included.
 
@@ -25,10 +27,10 @@ Before enrollment, confirm delivery of both Silver resources, eligible discounts
 
 ## Billing setup
 
-1. Start with [setup.json](setup.json). It contains the Club preview catalogue, eight proposed paid prices in USD cents, a separate free account policy and zero live bindings. Use six recurring prices plus two distinct lifetime prices. Keep the standard Diamond price unavailable during the launch offer.
+1. Start with [setup.json](setup.json). The preview draft contains 11 separate paid prices in USD cents and zero live bindings. Silver, Gold and Platinum each have a dedicated Founders annual price and two standard prices. Diamond has two distinct lifetime prices. Bronze requires no billing plan.
 2. Verify the correct Overskill team and Club app. Inspect existing products and reuse exact matches only. Preserve old passes and all guide purchases separately. Use the Payments dashboard or [authenticated connector](https://www.overskill.com/SKILL.md) to set up products and plans after authorization. Confirm whether inactive staging is available before writing anything.
-3. Proposed renewal setup for Silver, Gold and Platinum is the standard annual plan with a 90% [one-time discount](https://www.overskill.com/help/articles/setting-up-vat-inclusive-pricing-discount-codes-for-your-paid-app) restricted to those annual plans and eligible Founders. Confirm eligibility, one redemption per member, expiry, tax handling, renewal date and exact first and second charges before activating it. If the provider cannot enforce these conditions, keep the offer disabled. Never create a permanently recurring $7, $27 or $47 annual subscription.
-4. Show initial cost and renewal terms before payment. Obtain approval for annual renewal as the default before configuring checkout. A later move to monthly requires the member’s choice. Diamond has no renewal. Preserve eligibility separately from paid status and confirm the first-invoice discount from the seller record. An annual plan ID alone does not prove Founder status.
+3. Use dedicated recurring annual plans at $7, $27 and $47 for Founders. Verify that the initial and renewal amounts match indefinitely. Never implement these prices with a temporary discount. When launch ends, close new enrollment on these IDs while retaining existing subscriptions at the original prices. Open the standard monthly, annual and lifetime plans only to new buyers after launch.
+4. Show the initial cost, billing interval, renewal amount and date before payment. Keep Founder status through renewals. Never move a Founder to standard pricing automatically. Confirm the policy for voluntary tier changes or returning after cancellation before allowing either path to change a locked rate. Both Diamond offers are single payments without renewal.
 5. Bind each approved Club product plan ID and provider plan ID on the server with [mapping.mjs](mapping.mjs) using a trusted normalized catalogue. Validate the verified purchase against the signed-in account and app. Require an active, unexpired grant of the right kind and interval. Preserve paid access through scheduled cancellation. Reconcile conflicting grants and fail closed if verification is unavailable. Confirm upgrades after payment and schedule downgrades at term end.
 6. Test a guide-only purchase, incorrect amount or currency, wrong app, duplicate events, refunds, failed payment, expiry and account switching. Check renewals and lifetime grants with the provider before launch. Server enforcement is still pending.
 

@@ -15,6 +15,9 @@ export function mapPlans(bindings, catalog) {
        rows.length!==1 || plan.planId!==planId || plan.productPlanId!==productPlanId ||
        plan.environment!==draft.environment || plan.app!==draft.clubApp || plan.currency!==draft.currency ||
        plan.purpose!=='club-membership' || plan.tier!==offer.tier ||
+       plan.offer!==offer.offer || plan.introductory!=null ||
+       (offer.offer==='founders' && offer.tier!=='Diamond' &&
+         (plan.term!=='year' || plan.renewalCents!==plan.cents)) ||
        plan.term!==offer.term || plan.cents!==offer.cents || plan.renewalCents!==offer.renewalCents)
        throw Error('Unverified Club pricing configuration')
     usedPlans.add(planId);usedProducts.add(productPlanId);usedKeys.add(key)

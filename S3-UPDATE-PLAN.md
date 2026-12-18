@@ -10,7 +10,7 @@ See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and
 
 - Free Plant Drop leads into the limited Club Launch Pad. Keep saved tickets in Plant Drop. The welcome tour, Plant Answers, Rewards, Library, Shop Discounts, settings and Founders comparison are in preview. The full experience stays available to authorized staff.
 - Before release, prove the same account works in both apps. Enforce access in managed server endpoints and table policies, test revoked sessions and direct links, and provision the tester role only after approval. Preview routing alone cannot protect the data.
-- [Membership preparation](membership/README.md) records benefits, proposed first-invoice pricing, plan verification and the member ID design. All Club plans have equal Plant Drop access. The preview keeps checkout closed.
+- [Membership preparation](membership/README.md) records benefits, locked Founders annual rates, plan verification and the member ID design. All Club plans have equal Plant Drop access. The preview keeps checkout closed.
 - Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No new charges, plans, real awards, live entries or emails have been enabled. Remember ClickFunnels onboarding for both signup sources.
 
 ## December 15, 2026 · End of day
@@ -39,7 +39,7 @@ The December 15 production build includes account preferences. The Q1 preview ad
 ## Membership, Welcome Tour, and Roadmap
 
 - Add **Membership** to the main menu. Link to it from the public homepage, Roadmap, and Founders Preview. Show the signed-in member’s verified plan, existing pass, and billing management where supported. Compare all five tiers and distinguish available benefits from planned benefits.
-- Bronze is free. Founders pricing covers the first full year at $7 for Silver, $27 for Gold, and $47 for Platinum. Diamond is $297 lifetime. From the start of Year 2, monthly and annual prices are $7/$70, $27/$270, and $47/$470 respectively. Diamond is $1,497 lifetime. Keep new paid enrollment paused while benefits and billing are configured. When paid plan changes are ready, show the cost and effective date before confirmation. Apply upgrades after confirmed payment and downgrades when the current paid term ends.
+- Bronze is free. Silver, Gold and Platinum Founders pay $7, $27 and $47 respectively once every year. They keep those annual rates indefinitely. After launch, only new members choose standard monthly or annual plans at $7/$70, $27/$270 and $47/$470 respectively. Diamond costs $297 once for Founders and $1,497 once for later buyers. Keep paid enrollment paused. Show cost and effective date before changes. Apply upgrades after confirmed payment and downgrades at the end of the paid term.
 - Replace the first-visit photo check with a Welcome Tour after sign-in. Introduce Community, learning tools and Launch Pad, then point to the first challenge when available. Include daily Rewards when the feature is active. The tour uses zero Overskill AI calls.
 - Use Roadmap for member progress and quarterly milestones. Move the pricing comparison to Membership. Add a countdown when the next deliverable and its date are confirmed.
 - Keep Plant Weather first. Show current conditions, temperature, and the Indoor/Patio selector and care tip on the main card. Put the detailed humidity, wind, and air quality graphics in More, with overnight low, rain window, and gust forecast.
@@ -116,7 +116,7 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 
 - Use one published Plant Answer and one matching guide for the future checkout test. Verify that the member can preview it, pay through Whop in an S3 pop-up, and reopen the owned guide after signing back in. Check canceled and failed payments and the ownership state after a refund.
 - Define and finish one instantly usable Silver benefit. Start by checking what already exists for the Plant Answers PDF and Gnat Resource Kit Plus. Confirm recurring Silver savings, Gold’s software and monthly expert schedule, Platinum’s distinct benefit, and the scope of Diamond lifetime coverage.
-- Confirm how existing Founders transition to Year 2 prices, including renewal consent and effective dates. Keep new enrollment paused until checkout, access, an upgrade, and an end-of-term downgrade have been verified. Preserve legacy passes and receipts.
+- Test that Founders renew at the original annual price after the launch closes. Define what happens to the locked rate on a requested tier change or rejoining after cancellation. Keep new enrollment paused until checkout, access, an upgrade and an end-of-term downgrade have been verified. Preserve legacy passes and receipts.
 - Validate the single manual product before considering expansion. Obtain the exact supplier variant, approved photo, regular retail price, retail product URL, and proof of how the member discount applies. Check the full handoff as a member.
 
 #### Earlier hosted Whop checkout test

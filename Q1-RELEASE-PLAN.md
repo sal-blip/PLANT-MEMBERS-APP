@@ -1,6 +1,6 @@
 # Free Plant Drop and House Plant Club · Q1 rollout
 
-December 18, 2026 · Engineering preview only · Club `1016408` · Free Plant Drop `1016353`
+December 18, 2026 · Engineering preview only · Club `1016429` · Free Plant Drop `1016353`
 
 Free Plant Drop opens first. House Plant Club has one member app with a smaller Q1 experience. The wider Club opens later, with Q2 as a target. Release access and pricing are independent.
 
@@ -65,7 +65,7 @@ These are presentation rules in the Club preview. **Do not publish as an access 
 
 - **Roles.** Manage existing assignments under Users. The Club has admin, moderator and member roles. Drop has admin. Confirm a dedicated tester role and its permissions in the builder before granting it. Check the active server session with `getAuthContext`. Never use a profile label as authority.
 - **Plans.** The [hosted Overskill connector](https://www.overskill.com/SKILL.md) documents `list_app_products`, `create_app_product` and `create_app_plan`. These require a connected workspace with the relevant permissions. The current API key’s file tools do not expose those operations. Use the authorized connector or dashboard, then bind approved IDs and verify entitlements on the server. No role or billing changes were made.
-- **Launch pricing to test.** A 90% discount on just the first annual invoice would give the agreed first-year prices. Confirm the [discount settings](https://www.overskill.com/help/articles/setting-up-vat-inclusive-pricing-discount-codes-for-your-paid-app) can restrict the discount to these plans, this cohort and a single billing period. Test the stated renewal before enrollment. Use separate lifetime offers for Diamond.
+- **Founders renewal.** Preserve the original annual price on every renewal. Each Founders subscription requires its own annual plan ID. End sales to new members without repricing existing subscriptions.
 
 ## Membership preparation
 
@@ -73,19 +73,19 @@ These are presentation rules in the Club preview. **Do not publish as an access 
 
 Plant Drop entrants share one free experience. Club members share ordinary permissions across all tiers. Each app retains its local user ID. A shared member ID can link the two only after verifying the same account. The offline schema and tests do not change actual accounts or enable shared sign-in.
 
-Verified the deployed Club comparison at 375 px and 1152 px using a simulated member. The comparison uses `src/lib/clubMembership.ts`. The draft contains eight billing prices. The first three Founders discounts would apply to standard annual prices, with separate monthly options later. Diamond has two one-time prices. The service and app have no active bindings.
+Verified the deployed Launch Pad link and comparison at 375, 1024 and 1152 px with a simulated member. The comparison uses `src/lib/clubMembership.ts`. The draft contains three locked Founders annual prices, six standard subscription prices for new members after launch and two one-time Diamond prices. The service and app have no active billing bindings.
 
 ## Connect real pricing later
 
-| Club tier | Founders launch | Standard offer |
+| Club tier | Founders | New members after launch |
 | --- | --- | --- |
 | Bronze | Free | Free |
-| Silver | $7 for year one | $7 monthly or $70 annually |
-| Gold | $27 for year one | $27 monthly or $270 annually |
-| Platinum | $47 for year one | $47 monthly or $470 annually |
+| Silver | $7 every year | $7 monthly or $70 annually |
+| Gold | $27 every year | $27 monthly or $270 annually |
+| Platinum | $47 every year | $47 monthly or $470 annually |
 | Diamond | $297 once | $1,497 once for new buyers |
 
-Paid enrollment remains closed. Diamond never renews. The three annual offers transition at the start of year two. Decide the renewal cadence and confirm that the provider supports the introductory term and disclosed renewal price before selling. Never assume an annual plan at the introductory price will increase automatically.
+Paid enrollment remains closed. Silver, Gold and Platinum Founders are billed once annually at the original rate, never monthly. No later increase applies to these subscriptions. Diamond never renews.
 
 - **Provisioning.** Record each approved Club offer in a server-owned mapping keyed by app, environment, Overskill product plan ID and provider plan ID. Store tier, Founders or standard offer, term, currency, price in cents, benefits and renewal terms. Use a free membership record for Bronze. Keep existing passes separately until their benefit mapping is approved.
 - **Reading.** The preview reads the Overskill SDK entitlement list and checks the existing pass through `/api/funnel/sync-tier`. The display mapping in `src/lib/clubRelease.ts` is intentionally empty until real IDs are approved. Match both `product_plan_id` and `plan_id`. Require active access, valid term and unexpired period for subscriptions. Preserve access through the end of a paid period after scheduled cancellation. Resolve overlapping valid plans to the highest tier for display and flag overlaps for reconciliation. Never infer a plan from a price, guide purchase or badge.
