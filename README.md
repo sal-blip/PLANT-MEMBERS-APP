@@ -2,6 +2,7 @@
 
 [Start with the S3 Update Plan](S3-UPDATE-PLAN.md) for the latest release, open tests and deferred work. Overskill hosts the apps. This branch tracks the decisions and verification results.
 
+- [S3 marketing plan](S3-MARKETING-PLAN.md) sets the sales standard and starts with Membership and checkout.
 - [Whop payment review](S3-UPDATE-PLAN.md#whop-payment-review) separates attempted checkouts from successful charges and records the fraud follow-up.
 - [Q1 launch and membership pricing](Q1-RELEASE-PLAN.md) covers the two previews, access rules and remaining server work.
 - [Membership and billing](membership/README.md) covers benefits, pricing, roles, the member ID design and offline tests. All four Founders offers use live billing on the Club website and preview.
