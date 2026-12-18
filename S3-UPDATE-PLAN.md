@@ -1,5 +1,15 @@
 # S3 Update Plan
 
+## December 18, 2026 · Q1 preview
+
+[Rollout and plan connections](Q1-RELEASE-PLAN.md) · [Club member view](https://preview-erblbx.overskill.app/dashboard?view=early) · [Free Plant Drop](https://preview-erybvr.overskill.app/)
+
+Overskill verified Club preview `1016279` and Free Plant Drop preview `1016262`. Production remains unchanged. The Q1 scope below takes precedence over the full Club backlog for the initial launch.
+
+- Free Plant Drop leads into the limited Club Launch Pad. Keep saved tickets in Plant Drop. The welcome tour, Plant Answers, Rewards, Library, Shop Discounts, settings and Founders comparison are in preview. The full experience stays available to authorized staff.
+- Before release, prove the same account works in both apps. Enforce access in managed server endpoints and table policies, test revoked sessions and direct links, and provision the tester role only after approval. Preview routing alone cannot protect the data.
+- Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No new charges, plans, points, tickets or emails have been enabled. Remember ClickFunnels onboarding for both signup sources.
+
 ## December 15, 2026 · End of day
 
 **Live.** Overskill recorded production deployment `1004802` at 20:45 UTC after verified preview `1004787`. All 41 [public answers](https://my.houseplantanswers.com/answers) include the Club invitation script once. All 40 older Club article links we checked redirected to the correct answer with the Facebook referral intact. [Verification details](HOUSE-PLANT-DOMAIN-CHECKS.md) · [Website roles](S3-BUSINESS-STRUCTURE.md)
@@ -15,7 +25,7 @@
 
 ## Account preferences · House Plant Club
 
-The live Club app serves the same bundle as preview, including account preferences. Real cross-device behavior still needs verification.
+The December 15 production build includes account preferences. The Q1 preview adds its own tour completion state. Real cross-device behavior still needs verification.
 
 - Save signed-in preferences automatically in the member’s private database record. Keep this behavior consistent across the app with no sync switch. Every admin has five personal shortcut slots. Save and confirm the one slot edited, refresh other tabs, and reload on return to the app.
 - Use the same account record for theme, Plant Weather location and Indoor/Patio choice, Welcome Tour completion, Plant Drop minimization for the current drawing, dismissed notices, activity counts, viewed Sprouts, learning activity, and the latest plant report reference. Resume the Gnat Care Plan from its existing protocol record.

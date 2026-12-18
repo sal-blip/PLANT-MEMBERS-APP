@@ -1,6 +1,6 @@
 # S3 business structure and global website hierarchy
 
-Working notes · December 15, 2026 · Sal and Jonny
+Working notes · December 18, 2026 · Sal and Jonny
 
 **The public HousePlantClub page leads to the member app.** Visitors learn about the club on [www.houseplantclub.com](https://www.houseplantclub.com/) and follow its invitation to [app.houseplantclub.com](https://app.houseplantclub.com/) to join or sign in. FreePlantDrop has its own public entry point on Overskill. Joining the club is optional for entrants.
 
@@ -21,7 +21,7 @@ The [December 15 domain checks](HOUSE-PLANT-DOMAIN-CHECKS.md) confirm the public
 
 - **Corporate inquiry** — Visitors find Jonnyponics’ email and contact information on the corporate page. People interested in membership can follow the club link.
 - **Plant care question** — Share the canonical link on `my.houseplantanswers.com/answers/{slug}`. Older Club links redirect there. The planned ClickFunnels preview page should link directly to the same article. The signup invitation follows the advice and opens the free Welcome Tour after signup.
-- **Free drawing** — Facebook visitors go directly to the FreePlantDrop app, enter for free and return to My Collection for saved tickets. After entry, offer an optional link to the public HousePlantClub page.
+- **Free drawing** — Facebook visitors go directly to the FreePlantDrop app, enter for free and return to My Collection for saved tickets. The [Q1 preview](Q1-RELEASE-PLAN.md) offers an optional link directly to the Club app at `/join?src=plant_drop`. The app checks its own session before opening Launch Pad. Verify shared sign-in before launch.
 - **Returning member** — Launch Pad shows the featured plant and countdown. The drawing details page leads to the FreePlantDrop app, which holds the entry records.
 - **Shopping** — The proposed affiliate pilot features one curated plant. Shoppers use a tracked member code at House Plant Shop, which handles checkout, shipping, returns and monthly sales reporting. Entry stays free and independent of purchases.
 
