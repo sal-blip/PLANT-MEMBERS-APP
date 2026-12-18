@@ -4,11 +4,13 @@
 
 [Rollout and plan connections](Q1-RELEASE-PLAN.md) · [Club member view](https://preview-erblbx.overskill.app/dashboard?view=early) · [Free Plant Drop](https://preview-erybvr.overskill.app/)
 
-Overskill verified Club preview `1016279` and Free Plant Drop preview `1016262`. Production remains unchanged. The Q1 scope below takes precedence over the full Club backlog for the initial launch.
+See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and test limits. Production remains unchanged. The Q1 scope below takes precedence over the full Club backlog for the initial launch.
+
+- [Try the sample drawing](https://preview-erybvr.overskill.app/?entryTest=1). Each activity can earn its own free ticket. The current test offers five. A Club visit is a proposed additional way to earn once the two apps can verify the same visitor. Launch Pad points and drawing tickets are separate.
 
 - Free Plant Drop leads into the limited Club Launch Pad. Keep saved tickets in Plant Drop. The welcome tour, Plant Answers, Rewards, Library, Shop Discounts, settings and Founders comparison are in preview. The full experience stays available to authorized staff.
 - Before release, prove the same account works in both apps. Enforce access in managed server endpoints and table policies, test revoked sessions and direct links, and provision the tester role only after approval. Preview routing alone cannot protect the data.
-- Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No new charges, plans, points, tickets or emails have been enabled. Remember ClickFunnels onboarding for both signup sources.
+- Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No new charges, plans, real awards, live entries or emails have been enabled. Remember ClickFunnels onboarding for both signup sources.
 
 ## December 15, 2026 · End of day
 
@@ -160,7 +162,7 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 [Team handoff](https://docs.google.com/document/d/1kLe_5-mPvbGXtXWicmALbCVAO-fNaPgVi_gaipBlNso/edit?usp=drivesdk) · Scope based on Sal’s pasted summary and Andy’s prior reply. Keep production unchanged until Andy confirms terms and one tracked retail checkout passes.
 
 - **Free giveaway.** Facebook → [Plant Drop preview](https://preview-erybvr.overskill.app/) → sign in to Plant Drop and enter with a phone number → My Collection. House Plant Club signup is optional. For Club members, Launch Pad → [drawing details](https://preview-erblbx.overskill.app/plant-drop) → Plant Drop. The preview environments link to each other. The remix remains the ticket authority. Jonny’s earlier Daily Plant Drop app has separate records.
-- **Entry rules.** Up to four free entries per drawing. After the first claim, two more unlock six hours apart. The quiz and sharing use the same fourth slot. No voucher or purchase. Verify the rules and the ticket service on an authorized test drawing, including after a sign-in, tab switch, conflicting claim and a second device.
+- **Entry rules updated December 18.** The original shared fourth slot remains in the live system. In the test drawing, members get one initial ticket, two timed returns six hours apart, one for completing the quiz and one for sharing. All share channels count together. The number follows the available activities. No voucher or purchase is required. Verify sign-in, cross-device results and simultaneous claims before replacing the live rules.
 - **Proposed trial.** Four weekly drawings over 30 days. S3 runs the drawings. Confirm House Plant Shop’s prize supply and shipping commitment, participating plants, dates and winner handoff with Andy. In [Plant Drop admin](https://preview-erybvr.overskill.app/admin) expand Weekly pilot to check a possible starting date. This calculator never creates drawings. Check existing daily jobs, reminders and winner reveal settings before scheduling. No trial was activated.
 - **Artwork.** Use a transparent PNG photo for the weekly floating plant. If Overskill supplies a separate cutout_image_url column, the admin editor offers a second URL. A regular photo can appear in details while the card uses its fallback illustration.
 - **Shopping.** [Shop Discounts](https://preview-erblbx.overskill.app/members/shop-discounts) features one manual sample, Golden Pothos. The quiz adds two recommendations for learning. Keep a separate free entry form. The retailer handles payment, shipping, returns and monthly reporting. No S3 cart, wholesale order submission, payment setup or voucher.
@@ -170,9 +172,9 @@ Confirm the first deliverable date, paid benefit availability, billing setup, th
 
 #### Plant Drop quiz preview
 
-- **Find the quiz on Plant Drop and in the fourth-entry card.** “Which plant is for me?” asks about light, care routine, available space, and pet preferences. Guests can see the results, and answers can carry through Plant Drop sign-in in the same tab. [Plant Drop quiz preview](https://preview-erybvr.overskill.app/#plant-match)
+- **Find the quiz in the test drawing.** “Which plant is for me?” asks about light, care routine, available space and pets. [Try it after signing in](https://preview-erybvr.overskill.app/?entryTest=1#plant-match). The regular public quiz can also recommend plants without an entry.
 - **Show three sample plants.** Results feature a sample Plant of the Day and two distinct recommendations with reasons. Only the hand-picked featured product can receive an approved retail link in this pilot. The free prize uses the existing winner flow.
-- **Use one free bonus slot.** An eligible entrant who finishes the quiz can claim the existing fourth entry automatically. Sharing unlocks a manual claim to the same server-backed slot. Retakes and repeat visits reuse the same ticket. Quiz answers are stored in the current browser tab for the session.
+- **Keep the quiz separate from sharing.** Complete the quiz after entering to request the quiz ticket. Pick a sharing option and claim the sharing ticket separately. Repeating either activity cannot earn a second ticket for it. The sample quiz keeps answers in memory. Check My Collection for server-confirmed test tickets.
 - **Verify the pilot before publishing.** Simulated mobile and desktop checks covered both ways to claim, retries, and sign-in. Verify the claim against a real preview drawing and reflect the quiz bonus in the published drawing rules. After retail links are active, compare tracked sales with Andy’s report.
 
 ### 4. Close the Rewards loop

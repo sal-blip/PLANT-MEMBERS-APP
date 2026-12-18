@@ -1,6 +1,6 @@
 # Free Plant Drop and House Plant Club · Q1 rollout
 
-December 18, 2026 · Engineering preview only · Club `1016279` · Free Plant Drop `1016262`
+December 18, 2026 · Engineering preview only · Club `1016378` · Free Plant Drop `1016353`
 
 Free Plant Drop opens first. House Plant Club has one member app with a smaller Q1 experience. The wider Club opens later, with Q2 as a target. Release access and pricing are independent.
 
@@ -10,7 +10,36 @@ Free Plant Drop opens first. House Plant Club has one member app with a smaller 
 - [Review Launch Pad as a Q1 member](https://preview-erblbx.overskill.app/dashboard?view=early). Authorized staff can choose **Exit member preview**. A normal member cannot elevate their access by changing the URL. The review tour does not mark the staff member’s tour complete. Use test accounts because the two environments share member data.
 - First visit includes a four-step welcome specific to Q1. Finishing or skipping it saves the preference independently of the main tour. Members can replay it.
 - Main menu includes Launch Pad, Plant Answers and Rewards. Membership, settings, theme and sign-out sit below. Launch Pad links to the Plant Care Library, Shop Discounts, the gear guide, membership comparison and the existing drawing and entries. Community posting, games, challenges and full classes stay outside the limited member routes.
-- Rewards shows the existing balance if available and a planned state otherwise. The visit does not award points or tickets. Keep the current quiz or share rule for the same fourth ticket. Decide whether a future Club visit replaces an action or earns a separate reward before implementing it.
+- The [test drawing](https://preview-erybvr.overskill.app/?entryTest=1) is available without an open giveaway. Sign in with a test account. **My Collection** in the sample shows test tickets separately from drawing history. Nothing from the test counts toward prizes.
+- The Club invitation carries the drawing reference through sign-in. Use **Return to Plant Drop** to get back to the sample. The Club visit does not issue a ticket yet.
+
+## What earns an entry
+
+The old four-ticket rule came from the original set of activities. Each enabled activity now counts independently in preview. The current test offers five.
+
+| Activity | When it counts |
+| --- | --- |
+| Enter | Once at the start. The sample skips the phone field. |
+| First return | Claim six hours or more after entry. |
+| Second return | Claim six hours or more after the first return. |
+| Plant quiz | Complete all four questions after entry. |
+| Share | Choose Facebook, text, email or copy, then claim. All channels share one ticket. This records intent only. External delivery cannot be verified. |
+| Visit the Club | Pending. The invitation works independently of the drawing. |
+
+**Preview storage.** Free Plant Drop uses GET and POST `/api/preview/entries` with a separate test table keyed by team, member, drawing and activity. The sample ID is `preview-sample`. The server reports the same six method names for now. The screens exclude the unavailable Club claim and derive the total from available activities. Per-drawing method selection in Admin is still open. Test claims never enter the winner pool.
+
+**Club verification.** Overskill blocks a handler from calling another Overskill app host. The preview server rejects Club claims. An offline prototype signs a short-lived receipt bound to the verified platform account, drawing and time. Plant Drop verifies it locally with a public key and records the visit once. Before connecting it, confirm both apps provide the same stable platform identifier, that the managed runtime supports signing and private key storage, and that key rotation and membership checks work. Never trust a return link alone.
+
+**Before live use.** Start the new rules with a fresh drawing. Earlier quiz and share awards used the same field and cannot be distinguished reliably. Preserve existing awards and finish active drawings under their posted rules. The preview treats a previous combined award as a share when overlaying an open draw for testing. Do not use that assumption to migrate real tickets. Verify a claim race, two accounts, two devices, closure during a claim, a changed draw ID, published rules, totals and the winner selection process in isolation before changing live behavior.
+
+**Verification limits.** Simulated Facebook, text, email and copy actions requested a single sharing ticket each in independent test sessions. No messages were sent. Simulated 375 px and 1152 px browser tests earned all five tickets, reloaded, followed the menu to My Collection, made a Club round trip, rejected mismatched data and handled a reduced activity list. Local SQLite tests covered duplicate entries, wrong accounts, closed drawings and expired visit receipts. Overskill’s checks only cover the served preview HTML. This workspace could not reach the hosted Drop domain directly. A signed-in hosted test remains open.
+
+## Club rewards test
+
+- For a regular signed-in Q1 member, the Club checks `GET /api/rewards` before requesting a daily point from `POST /api/rewards/check-in`. The Eastern calendar day determines eligibility. The Rewards screen advances the member’s own read marker through `POST /api/rewards/seen`. Staff reviewing the member experience skip automatic check-ins. These points have no cash value and do not convert into tickets.
+- Preview records are separate from member data. The builder reports a single conditional insert for the daily award. It could not add a database uniqueness constraint. Verify simultaneous check-ins across tabs and devices with a signed-in test account. Confirm one new point per Eastern day, no duplicate history, correct badge clearing and account isolation. Add a unique constraint before relying on real awards.
+- The preview also contains unused visit proof routes. The UI makes no proof requests. Plant Drop cannot call the verifier from its server. The signed receipt alternative has only run locally. Confirm the server supplies a verified platform identity in both apps before proceeding.
+- Signed-out requests to the Club balance, check-in, read marker and proof issuance returned 401. The hosted results do not prove a signed-in award. The deployed Club bundle preserved the drawing reference through the sign-in redirect in a simulated guest test. The local browser test confirmed one daily request across a reload. No emails, user changes or production release were requested from the builder.
 
 ## Who sees what
 
@@ -31,6 +60,12 @@ These are presentation rules in the Club preview. **Do not publish as an access 
 3. **Reconcile accounts.** The review found eight registrations including one revoked account and thirteen profiles across nine user IDs. Re-check the current roster before granting anything. Identify duplicates, staff and test accounts. Preserve ticket ownership, saved Library items and legacy passes. Record the approved early cohort’s Founder eligibility separately from billing. No automatic upgrades or deletions.
 4. **Verify and release.** Try each row in the table with real test accounts. Confirm the public answer URLs and guide links still work. Only after the server tests pass, enable the production Club host for Q1 and review the release before publishing. Keep the full experience available to authorized testers. Retire the limited welcome and sales emphasis when the wider launch is approved.
 5. **Remember ClickFunnels.** Later, send one welcome sequence per verified identity regardless of which app they joined first. Decide the brand, consent rules and timing before enabling email. The in-app tour is separate.
+
+## Overskill setup for later
+
+- **Roles.** Manage existing assignments under Users. The Club has admin, moderator and member roles. Drop has admin. Confirm a dedicated tester role and its permissions in the builder before granting it. Check the active server session with `getAuthContext`. Never use a profile label as authority.
+- **Plans.** The [hosted Overskill connector](https://www.overskill.com/SKILL.md) documents `list_app_products`, `create_app_product` and `create_app_plan`. These require a connected workspace with the relevant permissions. The current API key’s file tools do not expose those operations. Use the authorized connector or dashboard, then bind approved IDs and verify entitlements on the server. No role or billing changes were made.
+- **Launch pricing to test.** A 90% discount on just the first annual invoice would give the agreed first-year prices. Confirm the [discount settings](https://www.overskill.com/help/articles/setting-up-vat-inclusive-pricing-discount-codes-for-your-paid-app) can restrict the discount to these plans, this cohort and a single billing period. Test the stated renewal before enrollment. Use separate lifetime offers for Diamond.
 
 ## Connect real pricing later
 
