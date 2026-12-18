@@ -10,6 +10,7 @@ See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and
 
 - Free Plant Drop leads into the limited Club Launch Pad. Keep saved tickets in Plant Drop. The welcome tour, Plant Answers, Rewards, Library, Shop Discounts, settings and Founders comparison are in preview. The full experience stays available to authorized staff.
 - Before release, prove the same account works in both apps. Enforce access in managed server endpoints and table policies, test revoked sessions and direct links, and provision the tester role only after approval. Preview routing alone cannot protect the data.
+- [Membership preparation](membership/README.md) records benefits, proposed first-invoice pricing, plan verification and the member ID design. All Club plans have equal Plant Drop access. The preview keeps checkout closed.
 - Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No new charges, plans, real awards, live entries or emails have been enabled. Remember ClickFunnels onboarding for both signup sources.
 
 ## December 15, 2026 · End of day

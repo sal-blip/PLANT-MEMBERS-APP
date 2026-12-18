@@ -1,6 +1,6 @@
 # Free Plant Drop and House Plant Club · Q1 rollout
 
-December 18, 2026 · Engineering preview only · Club `1016378` · Free Plant Drop `1016353`
+December 18, 2026 · Engineering preview only · Club `1016408` · Free Plant Drop `1016353`
 
 Free Plant Drop opens first. House Plant Club has one member app with a smaller Q1 experience. The wider Club opens later, with Q2 as a target. Release access and pricing are independent.
 
@@ -66,6 +66,14 @@ These are presentation rules in the Club preview. **Do not publish as an access 
 - **Roles.** Manage existing assignments under Users. The Club has admin, moderator and member roles. Drop has admin. Confirm a dedicated tester role and its permissions in the builder before granting it. Check the active server session with `getAuthContext`. Never use a profile label as authority.
 - **Plans.** The [hosted Overskill connector](https://www.overskill.com/SKILL.md) documents `list_app_products`, `create_app_product` and `create_app_plan`. These require a connected workspace with the relevant permissions. The current API key’s file tools do not expose those operations. Use the authorized connector or dashboard, then bind approved IDs and verify entitlements on the server. No role or billing changes were made.
 - **Launch pricing to test.** A 90% discount on just the first annual invoice would give the agreed first-year prices. Confirm the [discount settings](https://www.overskill.com/help/articles/setting-up-vat-inclusive-pricing-discount-codes-for-your-paid-app) can restrict the discount to these plans, this cohort and a single billing period. Test the stated renewal before enrollment. Use separate lifetime offers for Diamond.
+
+## Membership preparation
+
+[Membership setup and tests](membership/README.md) · [Compare plans in Club preview](https://preview-erblbx.overskill.app/members/membership)
+
+Plant Drop entrants share one free experience. Club members share ordinary permissions across all tiers. Each app retains its local user ID. A shared member ID can link the two only after verifying the same account. The offline schema and tests do not change actual accounts or enable shared sign-in.
+
+Verified the deployed Club comparison at 375 px and 1152 px using a simulated member. The comparison uses `src/lib/clubMembership.ts`. The draft contains eight billing prices. The first three Founders discounts would apply to standard annual prices, with separate monthly options later. Diamond has two one-time prices. The service and app have no active bindings.
 
 ## Connect real pricing later
 

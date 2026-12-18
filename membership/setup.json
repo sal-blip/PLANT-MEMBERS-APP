@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "environment": "preview",
+  "mode": "draft",
+  "currency": "USD",
+  "clubApp": "erBlBx",
+  "dropApp": "eRyBVr",
+  "drop": {
+    "entrantAccess": "free",
+    "membershipRequired": false,
+    "extraRoles": [],
+    "adjustTicketsByTier": false
+  },
+  "freeClub": {
+    "tier": "Bronze",
+    "memberRole": "member",
+    "extraRoles": [],
+    "release": "q1",
+    "paymentRequired": false
+  },
+  "tiers": [
+    {
+      "name": "Bronze",
+      "kind": "free",
+      "summary": "Start with a question about your plant.",
+      "benefits": [
+        "Browse Plant Answers and preview care guides",
+        "Track daily points in Rewards",
+        "Explore Shop Discounts and Free Plant Drop"
+      ]
+    },
+    {
+      "name": "Silver",
+      "kind": "recurring",
+      "founders": 700,
+      "month": 700,
+      "year": 7000,
+      "summary": "Keep practical resources close at hand.",
+      "benefits": [
+        "Everything in Bronze",
+        "Plant Answers PDF and Gnat Resource Kit Plus",
+        "Discounts on eligible guides"
+      ]
+    },
+    {
+      "name": "Gold",
+      "kind": "recurring",
+      "founders": 2700,
+      "month": 2700,
+      "year": 27000,
+      "summary": "Get expert guidance for everyday plant problems.",
+      "benefits": [
+        "Everything in Silver",
+        "Monthly expert videos",
+        "Gnat Assassin software"
+      ]
+    },
+    {
+      "name": "Platinum",
+      "kind": "recurring",
+      "founders": 4700,
+      "month": 4700,
+      "year": 47000,
+      "summary": "Go further with more expert sessions and tools.",
+      "benefits": [
+        "Everything in Gold",
+        "More frequent expert videos",
+        "Expanded plant care software"
+      ]
+    },
+    {
+      "name": "Diamond",
+      "kind": "lifetime",
+      "founders": 29700,
+      "later": 149700,
+      "summary": "Pay once for lifetime membership.",
+      "benefits": [
+        "No renewal payments",
+        "We’ll list the included benefits before enrollment opens."
+      ]
+    }
+  ],
+  "offerings": [
+    {
+      "tier": "Silver",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "silver-month",
+      "term": "month",
+      "offer": "standard",
+      "cents": 700,
+      "renewalCents": 700
+    },
+    {
+      "tier": "Silver",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "silver-year",
+      "term": "year",
+      "offer": "standard",
+      "cents": 7000,
+      "renewalCents": 7000,
+      "introductory": {
+        "offer": "founders",
+        "firstInvoiceCents": 700,
+        "discountPercent": 90,
+        "invoices": 1,
+        "approved": false
+      }
+    },
+    {
+      "tier": "Gold",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "gold-month",
+      "term": "month",
+      "offer": "standard",
+      "cents": 2700,
+      "renewalCents": 2700
+    },
+    {
+      "tier": "Gold",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "gold-year",
+      "term": "year",
+      "offer": "standard",
+      "cents": 27000,
+      "renewalCents": 27000,
+      "introductory": {
+        "offer": "founders",
+        "firstInvoiceCents": 2700,
+        "discountPercent": 90,
+        "invoices": 1,
+        "approved": false
+      }
+    },
+    {
+      "tier": "Platinum",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "platinum-month",
+      "term": "month",
+      "offer": "standard",
+      "cents": 4700,
+      "renewalCents": 4700
+    },
+    {
+      "tier": "Platinum",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "platinum-year",
+      "term": "year",
+      "offer": "standard",
+      "cents": 47000,
+      "renewalCents": 47000,
+      "introductory": {
+        "offer": "founders",
+        "firstInvoiceCents": 4700,
+        "discountPercent": 90,
+        "invoices": 1,
+        "approved": false
+      }
+    },
+    {
+      "tier": "Diamond",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "diamond-founders",
+      "term": "lifetime",
+      "offer": "founders",
+      "cents": 29700,
+      "renewalCents": null
+    },
+    {
+      "tier": "Diamond",
+      "memberRole": "member",
+      "extraRoles": [],
+      "release": "q1",
+      "enrollment": false,
+      "key": "diamond-standard",
+      "term": "lifetime",
+      "offer": "standard",
+      "cents": 149700,
+      "renewalCents": null
+    }
+  ],
+  "bindings": []
+}
