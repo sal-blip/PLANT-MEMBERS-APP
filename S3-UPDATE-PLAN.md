@@ -1,5 +1,15 @@
 # S3 Update Plan
 
+## December 19, 2026 · Installed Club checkout and updates
+
+**Verified preview `1017805`** · Production `1017692` still needs the editor Publish step. The deploy API rejected the verified preview with a missing bundle error.
+
+- The new sales layout reached production in build `1017692`. A member using the original Overskill installation could see updated tier cards and still get “Payment for this plan is unavailable.” The checkout host check excluded that installation.
+- The fix adds the exact HTTPS address `plantcare-members-community.overskill.app` alongside `app.houseplantclub.com`. Login, embedded payment and the status check stay on the same origin. No token transfer, billing change, new plans or domain migration.
+- An installed app running the new code prompts on a detected service worker replacement, including shortly after startup. The browser tab refresh guard remains. First install stays quiet. A closed app can open directly on a new build. A previous build still controls its own first update.
+- All four original-host checkout sessions returned the expected native plan, price and same-origin return URL without submitting payment. Browser simulations covered both addresses, mobile payment return, desktop, plan activation, invalid prices, existing pass and subscription, unavailable checks, rejected foreign returns, unrelated hosts and update behavior. No real purchase or physical phone test.
+- For a release check, confirm the published service worker and page reference the tested bundle on both addresses. On an existing installation open Membership as Bronze and review Silver. Stop before payment. Confirm an existing subscriber sees billing controls. Tax verification and real fulfillment testing remain open.
+
 ## December 18, 2026 · Club memberships live, Q1 navigation in preview
 
 [Rollout and plan connections](Q1-RELEASE-PLAN.md) · [Club member view](https://preview-erblbx.overskill.app/dashboard?view=early) · [Free Plant Drop](https://preview-erybvr.overskill.app/)
@@ -13,9 +23,9 @@ See the [Q1 rollout notes](Q1-RELEASE-PLAN.md) for the latest preview builds and
 - [Membership preparation](membership/README.md) records benefits, locked Founders annual rates, plan verification and the member ID design. All Club plans have equal Plant Drop access. The Club website and preview accept real payments for all four Founders offers. Standard pricing stays closed.
 - Keep Founder eligibility, staff roles and plan IDs separate. Reconcile the roster before any grants. No payment was submitted. Real awards, live entries and emails were untouched. Remember ClickFunnels onboarding for both signup sources.
 
-### Sales experience in preview
+### Sales experience
 
-[Sales experience and rollout plan](S3-MARKETING-PLAN.md) · Club preview `1017060` contains the Membership comparison, checkout review and account-aware Launch Pad changes. Production remains on `1016982`. Billing is real in preview. Confirm tax settings and delivery before broader promotion.
+[Sales experience and rollout plan](S3-MARKETING-PLAN.md) · Club preview `1017060` contains the Membership comparison, checkout review and account-aware Launch Pad changes. The editor published these changes in production `1017692`. Billing is real in preview. Confirm tax settings and delivery before broader promotion.
 
 ### Membership reviews and checkout
 

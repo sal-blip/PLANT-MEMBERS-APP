@@ -85,7 +85,7 @@ The [December Whop activity review](../S3-UPDATE-PLAN.md#whop-payment-review) fo
 
 ### Club sales preview
 
-[Preview `1017060`](../S3-MARKETING-PLAN.md) updates the member decision, checkout review and Launch Pad. The public release above remains the production baseline. The four live price bindings and the seven closed future prices are unchanged.
+[Preview `1017060`](../S3-MARKETING-PLAN.md) updates the member decision, checkout review and Launch Pad. The editor published that preview in production `1017692`. See the [installed app checkout fix](../S3-UPDATE-PLAN.md) for the latest verification status. The four live price bindings and the seven closed future prices are unchanged.
 
 ### Remaining platform work
 

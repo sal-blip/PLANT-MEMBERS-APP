@@ -1,6 +1,6 @@
 # Free Plant Drop and House Plant Club · Q1 rollout
 
-December 18, 2026 · Q1 navigation in preview · Membership live · [Club preview `1017060`](S3-MARKETING-PLAN.md) · Free Plant Drop `1016353`
+December 19, 2026 · Q1 navigation in preview · Membership live · [Club preview `1017805`](S3-UPDATE-PLAN.md) · Free Plant Drop `1016353`
 
 Free Plant Drop opens first. House Plant Club has one member app with a smaller Q1 experience. The wider Club opens later, with Q2 as a target. Release access and pricing are independent.
 

@@ -1,6 +1,6 @@
 # S3 sales experience and rollout plan
 
-**Preview pass 1 · December 18, 2026.** Membership, checkout review and both Launch Pad layouts are in verified Club preview `1017060`. Production stays on `1016982`. [Open Membership](https://preview-erblbx.overskill.app/members/membership) · [Open Q1 Launch Pad](https://preview-erblbx.overskill.app/dashboard?view=early)
+**Preview pass 1 · December 18, 2026.** Membership, checkout review and both Launch Pad layouts are in verified Club preview `1017060`. The editor subsequently published this layout in production `1017692`. See the [installed app follow-up](S3-UPDATE-PLAN.md). [Open Membership](https://preview-erblbx.overskill.app/members/membership) · [Open Q1 Launch Pad](https://preview-erblbx.overskill.app/dashboard?view=early)
 
 **Preview checkout uses real billing.** Stop before submitting payment. This pass changed Club presentation and account checks. It created no plans and changed no prices, processor settings, server grants or drawing rules.
 
