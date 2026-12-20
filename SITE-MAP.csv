@@ -1,0 +1,253 @@
+Site,Current URL or pattern,Sources,HTTP or type,Label or title idea,Optional path or address,Recommendation,Notes
+Club site,https://www.houseplantclub.com/,XML,200,House Plant Club,,Fix first,"Homepage says noindex. Add self-canonical, one main heading and direct app signup."
+Club site,https://www.houseplantclub.com/mystery-plant,XML + CF,200,Mystery Plant,,Review,"Keep for active offers only. Check the free app claim, headings and canonical."
+Club site,https://www.houseplantclub.com/victory-ecom-theme-product-page,XML + CF,200,Gnat Kit,,Review,Replace theme path only after confirming the current product or shop. See ClickFunnels.
+Club site,https://www.houseplantclub.com/victory-ecom-theme-store-front,XML + CF,200,Gnat Shop,,Review,Replace theme path only after confirming the current product or shop. See ClickFunnels.
+Club site,https://www.houseplantclub.com/eliminate-fungus-gnats-today,XML + CF,200,Fungus Gnats,/fungus-gnats,Review,"If current, use /fungus-gnats and redirect the old campaign URL. Add a canonical."
+Club site,https://www.houseplantclub.com/blog,XML,200,Blog,,Keep URL,Use a self-canonical and one main heading. Link useful posts to related answers.
+Club site,https://www.houseplantclub.com/blog/uncategorized,XML,200,Uncategorized,,Review,Thin category in the initial HTML. Exclude from XML and noindex if empty. Enrich if active.
+Club site,https://www.houseplantclub.com/collections/household-supplies,XML,200,Household Supplies,,Review,Thin category in the initial HTML. Exclude from XML and noindex if empty. Enrich if active.
+Club site,https://www.houseplantclub.com/collections/home-garden,XML,200,Home & Garden,,Review,Thin category in the initial HTML. Exclude from XML and noindex if empty. Enrich if active.
+Club site,https://www.houseplantclub.com/collections/lawn-garden,XML,200,Lawn & Garden,,Review,Thin category in the initial HTML. Exclude from XML and noindex if empty. Enrich if active.
+Club site,https://www.houseplantclub.com/collections/gnat-assassin,XML,200,Gnat Assassin,,Review,Thin category in the initial HTML. Exclude from XML and noindex if empty. Enrich if active.
+Club site,https://www.houseplantclub.com/collections/decor,XML,200,Decor,,Review,Thin category in the initial HTML. Exclude from XML and noindex if empty. Enrich if active.
+Club site,https://www.houseplantclub.com/collections/plants,XML,200,Plants,,Review,Thin category in the initial HTML. Exclude from XML and noindex if empty. Enrich if active.
+Club app,https://app.houseplantclub.com/,XML + route,200,House Plant Club,,Keep URL,Link to the Club app from www. Differentiate signup from the public homepage.
+Club app,https://app.houseplantclub.com/membership,XML + route,200,Membership,,Keep URL,Evergreen comparison. Use unique SEO copy.
+Club app,https://app.houseplantclub.com/shop,XML + route,200,Shop,,Keep URL,Verify Whop links and recurring-product wording. Distinguish the shop from the guide directory.
+Club app,https://app.houseplantclub.com/gear,XML + route,200,Gear Guide,,Keep URL,Keep distinct from Shop. Add a unique title.
+Club app,https://app.houseplantclub.com/roadmap,XML + route,200,Roadmap,,Keep URL,Describe genuine availability. Give the roadmap its own title.
+Club app,https://app.houseplantclub.com/plant-care-library,XML,200,Plant Care Library,/guides,Keep URL,Keep until a coordinated /guides change. Link to this index from the Club.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_jisvCOxNjSloX,XML,200,Philodendron Spider Mite Plan,https://app.houseplantclub.com/guides/philodendron-mite-plan,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_A18lqwEJdKzHc,XML,200,Spider Mite Recovery for Philodendrons,https://app.houseplantclub.com/guides/philodendron-mite-recovery,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_MxN3ym9gRGp0g,XML,200,Oxalis Dormancy,https://app.houseplantclub.com/guides/oxalis-dormancy,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_w85IJrJKwFYMH,XML,200,Water-Saving Plant Care,https://app.houseplantclub.com/guides/save-water,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_DyNAXGZtfRNMe,XML,200,Christmas Cactus Buds,https://app.houseplantclub.com/guides/christmas-cactus-buds,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_pKkmZHxx8leF2,XML,200,Amaryllis Gift Care Kit,https://app.houseplantclub.com/guides/amaryllis-gift-kit,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_bwQ0TGJNcbpI2,XML,200,Watering Amaryllis,https://app.houseplantclub.com/guides/amaryllis-watering,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_5knLApAAOmVV3,XML,200,Amaryllis Care Pro,https://app.houseplantclub.com/guides/amaryllis-care,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_DU1Ho46qEVGxw,XML,200,Root Cuttings in Soil,https://app.houseplantclub.com/guides/root-cuttings,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_kECiyhdSlhJUS,XML,200,Hydro Cue Essentials,https://app.houseplantclub.com/guides/hydro-cue,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_sfs8nTU6hU27m,XML,200,Bromeliad Care Pro,,Review,Resolve two Bromeliad Care Pro listings first.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_UKo1HVu8lTwtE,XML,200,Bromeliad Care Pro,,Review,Resolve two Bromeliad Care Pro listings first.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_mzfuzUYr36ZP2,XML,200,Alocasia Polly Kit,https://app.houseplantclub.com/guides/alocasia-polly,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_KzgKTD9yzeDaE,XML,200,Propagation Playbook,https://app.houseplantclub.com/guides/propagation-playbook,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_CzUskfmckgzZV,XML,200,Pest & Disease Field Guide,https://app.houseplantclub.com/guides/pests-and-disease,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_XVm17TFhXc7io,XML,200,Easy Hydroponics,https://app.houseplantclub.com/guides/easy-hydroponics,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_2zYAxnoJkm2Ys,XML,200,Plant Kits for Kids,https://app.houseplantclub.com/guides/kids-plant-kits,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_r0mjiYWg9anXn,XML,200,Free Plant Care Starter Kit,https://app.houseplantclub.com/guides/starter-kit,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_RdzNB996tcf6e,XML,200,Pothos Care,https://app.houseplantclub.com/guides/pothos-care,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_5ZQEPrSFLiGMo,XML,200,Choosing a Kokedama,https://app.houseplantclub.com/guides/kokedama,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_k4OvzJqjqFzfP,XML,200,Aloe Pup Prodigy,https://app.houseplantclub.com/guides/aloe-pups,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_FrQHDvoHEfr8n,XML,200,Plant Mastery,https://app.houseplantclub.com/guides/plant-mastery,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_mmRyRJSIE0rvj,XML,200,Monstera Moss Pole,https://app.houseplantclub.com/guides/monstera-moss-pole,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_rcGQkYtMFBzLP,XML,200,HydraPlant,https://app.houseplantclub.com/guides/hydraplant,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_yghWm4iT6MNbF,XML,200,Plant Harmony,https://app.houseplantclub.com/guides/plant-harmony,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_rvh83xccNk93J,XML,200,Houseplant Propagation Kit,https://app.houseplantclub.com/guides/propagation-kit,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_77ZNzutrehrIt,XML,200,Potting Spider Plant Babies,https://app.houseplantclub.com/guides/spider-plant-babies,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_5iLyI3RfjS9IZ,XML,200,Plant Revival Pro,https://app.houseplantclub.com/guides/plant-revival,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_YfoQmY1LUqs2s,XML,200,Tropical Plant Care Kit,https://app.houseplantclub.com/guides/tropical-plant-care,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_sulpvwbwmY6R9,XML,200,New Leaves on Apartment Plants,https://app.houseplantclub.com/guides/apartment-plant-growth,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_exBEh97HNYJRi,XML,200,RootCare Essentials,https://app.houseplantclub.com/guides/root-care,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_keFmGaHMHhGm3,XML,200,Houseplant Care Course,https://app.houseplantclub.com/guides/houseplant-care,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_QHz5vsMJWdXuK,XML,200,Houseplant Checklists,https://app.houseplantclub.com/guides/plant-checklists,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Club app,https://app.houseplantclub.com/plant-care-library/prod_IRMVtnL3nmGOp,XML,200,Complete Plant Mastery,https://app.houseplantclub.com/guides/complete-plant-mastery,Shorten later,See Guides for the proposed 1-to-1 path. Keep the product ID internally.
+Drop app,https://app.freeplantdrop.com/,XML + route,200,Free Plant Drop,,Fix first,Replace the hoodie metadata. Use distinct plant titles and social cards.
+Drop app,https://app.freeplantdrop.com/buy,XML + route,200,Plant Quiz,/#plant-match,Remove from XML,The app jumps to /#plant-match. Link there directly. Keep the old link working.
+Drop app,https://app.freeplantdrop.com/winners,XML + route,200,Winners,,Fix first,Replace the hoodie metadata. Use distinct plant titles and social cards.
+Answers,https://my.houseplantanswers.com/answers,XML,200,Plant Answers,,Keep URL,Keep article links direct. Check the public image path against crawler rules.
+Answers,https://my.houseplantanswers.com/answers/helping-a-wilting-monstera-with-yellow-leaves-recover,XML,200,Why is my Monstera wilting and turning yellow?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/helping-a-leggy-dieffenbachia-with-yellowing-leaves,XML,200,"How do I help a leggy, yellowing Dieffenbachia?",,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/identifying-a-beautiful-foxtail-orchid-blooming-outdoors,XML,200,How do I identify a foxtail orchid?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/should-i-cut-the-long-bare-vines-on-my-hoya,XML,200,Should I prune bare Hoya vines?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/why-does-my-raven-zz-lose-an-old-leaf-when-new-growth-appears,XML,200,Why does my Raven ZZ lose old leaves?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/aubrey-ficus-please-help-her-leaves-are-starting-to-yellow-those-are-h,XML,200,Why is my Ficus turning yellow?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/minor-retail-stress-on-money-trees-in-store-displays,XML,200,How can I spot stress in a store-bought money tree?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/any-begonia-advice-keep-buying-this-type-of-begonia-and-i-really-would,XML,200,How do I keep a Rex begonia healthy?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/how-to-revive-an-aloe-with-weak-drooping-leaves,XML,200,How can I revive drooping aloe leaves?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/encouraging-thanksgiving-cactus-to-bloom,XML,200,How do I get a Thanksgiving cactus to bloom?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/using-bti-and-diatomaceous-earth-for-fungus-gnats-safe-dosage-tips,XML,200,Can I use BTI and diatomaceous earth for gnats?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/identifying-and-caring-for-your-thanksgiving-cactus-in-bloom,XML,200,Is this a Thanksgiving cactus?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/identifying-your-gifted-pothos-and-tradescantia-plants,XML,200,How can I identify pothos and Tradescantia?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/understanding-yellow-edges-on-your-snake-plant,XML,200,Why are my snake plant’s edges yellow?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/whats-wrong-any-ideas-what-is-wrong-with-his-guy-i-dont-see-any-signs-,XML,200,Why is my Philodendron yellow between the veins?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/isnt-it-beautiful-it-looks-just-like-a-butterfly-but-what-is-the-name-,XML,200,Is my butterfly-shaped plant a purple shamrock?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/why-are-my-peace-lily-leaves-turning-black-at-the-edges,XML,200,Why are my peace lily’s leaf edges black?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/identifying-and-treating-unknown-plant-issues,XML,200,What clues help identify a plant problem?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/brown-spots-and-leaf-drop-on-fiddle-leaf-fig,XML,200,Why is my fiddle leaf fig spotted and losing leaves?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/caring-for-a-desert-rose-with-discolored-lower-leaves,XML,200,Why are my desert rose’s lower leaves changing color?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/why-is-my-hoya-blooming-again-in-the-fall,XML,200,Why is my Hoya blooming again in fall?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/why-are-the-purple-flowers-on-my-pink-quill-drying-up,XML,200,Why are my pink quill flowers drying up?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/how-to-transition-outdoor-plants-indoors-for-winter,XML,200,How do I bring plants indoors for winter?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/why-are-my-alocasias-leaves-turning-yellow-after-transplant,XML,200,Why is my Alocasia yellow after transplanting?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/is-drooping-normal-for-chinese-money-plant,XML,200,Is it normal for a Chinese money plant to droop?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/how-to-encourage-fuller-growth-and-leaf-splits-on-a-leggy-monstera-del,XML,200,How do I help a leggy Monstera grow fuller?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/should-i-add-pebbles-on-top-of-succulent-soil,XML,200,Should I put pebbles on succulent soil?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/do-orchid-flowers-come-back-after-they-fall-off,XML,200,Will my orchid bloom again?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/how-to-care-for-a-tall-leggy-aloe-vera-and-root-its-trailing-stem,XML,200,How can I root a leggy aloe stem?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/why-are-my-dieffenbachias-lower-leaves-yellowing-and-drooping,XML,200,Why do lower Dieffenbachia leaves droop and yellow?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/caring-for-your-healthy-blooming-kalanchoe-flaming-katy,XML,200,How do I care for blooming kalanchoe?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/when-to-pot-alocasia-colocasia-corms-with-roots,XML,200,When should I pot rooted Alocasia or Colocasia corms?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/basic-care-tips-for-your-new-kalanchoe-plant,XML,200,How do I care for a new kalanchoe?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/how-to-care-for-majestic-palms-with-brown-leaf-tips-indoors,XML,200,Why does my majesty palm have brown tips?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/when-your-monstera-outgrows-its-spot-tips-for-relocating-and-lighting,XML,200,Where should I move an overgrown Monstera?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/spots-on-alocasia-leaf-and-possible-root-rot-in-leca-setup,XML,200,Are Alocasia leaf spots in LECA a sign of root rot?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/why-are-my-african-violets-lower-leaves-lighter-and-why-do-flowers-dro,XML,200,Why is my African violet losing flowers?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/how-to-help-a-drooping-monstera-after-repotting,XML,200,Why is my Monstera drooping after repotting?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/are-my-philodendrons-leggy-or-just-growing,XML,200,Is my Philodendron getting leggy?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/optimizing-monstera-care-for-winter-in-low-light-nyc-conditions,XML,200,How much light does Monstera need in winter?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/transitioning-your-thriving-outdoor-spider-plant-indoors,XML,200,How do I move a spider plant indoors?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/can-barrel-cacti-recover-from-overwatering-damage,XML,200,Can an overwatered barrel cactus recover?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/why-is-my-alocasia-pollys-leaf-collapsing-and-curling,XML,200,Why is my Alocasia Polly leaf curling?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/is-my-tiny-spider-plant-baby-ready-to-propagate-yet,XML,200,Is my spider plant baby ready to propagate?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers,https://my.houseplantanswers.com/answers/why-are-my-banana-plants-leaves-yellow-with-black-spots-on-the-trunk,XML,200,Why are my banana leaves yellow with a spotted stem?,,Keep URL,Edit search title and description. See Answers for suggested headings.
+Answers site,https://www.houseplantanswers.com/,XML,302,House Plant Answers,,Fix first,Serve a useful homepage at / and move preview content there. Remove the temporary redirect from the sitemap.
+Answers site,https://www.houseplantanswers.com/houseplant-answers-preview,XML,200,House Plant Answers,/,Move later,"Once the root serves this page directly, 301 the preview path to /. Remove stale development copy."
+Club app,https://app.houseplantclub.com/login,Route,200,Sign In,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/callback,Route,200,Sign-In Return,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/access-denied,Route,200,Access Denied,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/logged-out,Route,200,Signed Out,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/checkout/complete,Route,200,Payment Confirmation,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/challenge/plant-check-in,Route,200,7-Day Check-In,/check-in,Review,Consider indexing if public and evergreen. Verify Q1 access first.
+Club app,https://app.houseplantclub.com/plant-drop,Route,200,Free Plant Drop,,Review,Keep the Club details page. Point onward to the branded Drop app and preserve tickets.
+Club app,https://app.houseplantclub.com/plant-answers,Route,301,Plant Answers,,301,Keep a direct redirect to the matching Answers URL. Preserve src and UTM tags.
+Club app,https://app.houseplantclub.com/plant-answers/:id,Route,Pattern,Answer,,301,Keep a direct redirect to the matching Answers URL. Preserve src and UTM tags.
+Club app,https://app.houseplantclub.com/black-friday,Route,200,Club Welcome,,Review,Retain while links are in use. Only consolidate to /founders if the offers match.
+Club app,https://app.houseplantclub.com/Black-friday,Route,200,Club Welcome,,Review,Retain while links are in use. Only consolidate to /founders if the offers match.
+Club app,https://app.houseplantclub.com/bf,Route,200,Club Welcome,,Review,Retain while links are in use. Only consolidate to /founders if the offers match.
+Club app,https://app.houseplantclub.com/join,Route,200,Join Free,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/funnel/toolkit-offer,Route,200,Toolkit,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/funnel/upgrade-vip,Route,200,VIP Upgrade,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/funnel/downsell-standard,Route,200,Standard Plan,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/funnel/upgrade-lifetime,Route,200,Lifetime Upgrade,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/funnel/welcome-founder,Route,200,Founder Welcome,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/funnel/checkout,Route,200,Checkout,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/founders,Route,200,Founders,,Review,Use server-rendered offer metadata for Facebook. Choose organic discovery or campaign-only.
+Club app,https://app.houseplantclub.com/founders/membership,Route,200,My Founder Pass,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/digest,Route,200,Field Notes,,Review,Review public consent and freshness before indexing member content.
+Club app,https://app.houseplantclub.com/community,Route,200,Community,,Noindex,Preserve its authenticated destination and any deep link. Avoid a redirect loop.
+Club app,https://app.houseplantclub.com/community/*,Route,Pattern,Community,,Noindex,Preserve its authenticated destination and any deep link. Avoid a redirect loop.
+Club app,https://app.houseplantclub.com/messages/*,Route,Pattern,Messages,,Noindex,Preserve its authenticated destination and any deep link. Avoid a redirect loop.
+Club app,https://app.houseplantclub.com/messages,Route,200,Messages,,Noindex,Preserve its authenticated destination and any deep link. Avoid a redirect loop.
+Club app,https://app.houseplantclub.com/community-feed,Route,200,Community,,Noindex,Preserve its authenticated destination and any deep link. Avoid a redirect loop.
+Club app,https://app.houseplantclub.com/dashboard,Route,200,Launch Pad,/launch,Noindex,"Keep existing route until auth, deep links and saved positions pass. Optional short entry link only."
+Club app,https://app.houseplantclub.com/members/membership,Route,200,My Plan,/my-plan,Noindex,"Keep existing route until auth, deep links and saved positions pass. Optional short entry link only."
+Club app,https://app.houseplantclub.com/members/rewards,Route,200,Rewards,/rewards,Noindex,"Keep existing route until auth, deep links and saved positions pass. Optional short entry link only."
+Club app,https://app.houseplantclub.com/plant-helper,Route,200,Plant Help,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/plant-helper/:caseId,Route,Pattern,My Plant Case,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/games,Route,200,Games,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/games/plantigotchi,Route,200,Plantigotchi,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/shop-discounts,Route,200,Deals,/deals,Noindex,"Keep existing route until auth, deep links and saved positions pass. Optional short entry link only."
+Club app,https://app.houseplantclub.com/members/sal,Route,200,Sal,,Noindex,Only a heading in the router. Confirm the owner needs this page before displaying it.
+Club app,https://app.houseplantclub.com/members/success-path,Route,200,Activities,/activities,Noindex,"Keep existing route until auth, deep links and saved positions pass. Optional short entry link only."
+Club app,https://app.houseplantclub.com/members/bti,Route,200,Gnat Care,/gnat-care,Noindex,"Keep existing route until auth, deep links and saved positions pass. Optional short entry link only."
+Club app,https://app.houseplantclub.com/members/courses,Route,200,Plant Care Library,/my-library,Noindex,"Keep existing route until auth, deep links and saved positions pass. Optional short entry link only."
+Club app,https://app.houseplantclub.com/members/courses/:slug,Route,Pattern,Course,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/coaching,Route,200,AI Coach,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/software,Route,200,Tools,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/p/:slug,Route,Pattern,Member Page,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/admin,Route,200,Admin,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Club app,https://app.houseplantclub.com/members/admin/members/:userId,Route,Pattern,Manage Member,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Club app,https://app.houseplantclub.com/members/admin/plant-answers,Route,200,Manage Answers,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Club app,https://app.houseplantclub.com/members/team,Route,200,Team,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community,Route,200,Community,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/field-notes,Route,200,Field Notes,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/answers,Route,200,Plant Answers,/my-answers,Noindex,"Keep existing route until auth, deep links and saved positions pass. Optional short entry link only."
+Club app,https://app.houseplantclub.com/members/community/answers/:id,Route,Pattern,Answer,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/new,Route,200,New Post,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/post/:id,Route,Pattern,Post,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/private-post/:id,Route,Pattern,Private Post,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/space/:slug,Route,Pattern,Space,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/members,Route,200,Members,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Club app,https://app.houseplantclub.com/members/community/members/:id,Route,Pattern,Member Profile,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/bookmarks,Route,200,Saved Posts,,Noindex,Preserve its authenticated destination and any deep link. Avoid a redirect loop.
+Club app,https://app.houseplantclub.com/members/community/leaderboard,Route,200,Community,,Noindex,Preserve its authenticated destination and any deep link. Avoid a redirect loop.
+Club app,https://app.houseplantclub.com/members/community/guidelines,Route,200,Guidelines,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/collections,Route,200,Collections,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/collections/:id,Route,Pattern,Collection,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/messages,Route,200,Messages,/messages,Noindex,Existing /messages alias. Keep one direction only.
+Club app,https://app.houseplantclub.com/members/community/messages/:id,Route,Pattern,Conversation,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/members/community/moderation,Route,200,Moderation,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Club app,https://app.houseplantclub.com/members/community/admin,Route,200,Community Admin,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Club app,https://app.houseplantclub.com/members/community/admin/*,Route,Pattern,Community Admin,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Club app,https://app.houseplantclub.com/members/community/spaces,Route,200,Manage Spaces,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Club app,https://app.houseplantclub.com/members/*,Route,Pattern,Member Section,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/onboarding,Route,200,Welcome,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Club app,https://app.houseplantclub.com/settings,Route,200,Settings,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/profile,Route,200,Profile,,Noindex,Keep the route and server checks. Change the label first.
+Club app,https://app.houseplantclub.com/release-check,Route,200,Release Check,,Restrict,Internal test route. Exclude from search and limit to staff.
+Club app,https://app.houseplantclub.com/partners,Route,200,Partners,,Noindex until active,Only promote an enabled program with a useful public introduction.
+Club app,https://app.houseplantclub.com/partners/admin,Route,200,Manage Partners,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Club app,https://app.houseplantclub.com/*,Route,Pattern,Page Not Found,,404 + noindex,Unknown test URL served a 200 shell. Return 404 for genuinely missing pages.
+Drop app,https://app.freeplantdrop.com/login,Route,200,Sign In,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Drop app,https://app.freeplantdrop.com/callback,Route,200,Sign-In Return,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Drop app,https://app.freeplantdrop.com/access-denied,Route,200,Access Denied,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Drop app,https://app.freeplantdrop.com/logged-out,Route,200,Signed Out,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Drop app,https://app.freeplantdrop.com/checkout/complete,Route,200,Payment Confirmation,,Noindex,"Preserve authentication, offer, payment and return parameters. Keep out of XML."
+Drop app,https://app.freeplantdrop.com/dashboard,Route,200,My Tickets,/tickets,Noindex,"Keep existing route until auth, deep links and saved positions pass. Optional short entry link only."
+Drop app,https://app.freeplantdrop.com/admin,Route,200,Admin,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Drop app,https://app.freeplantdrop.com/admin/notifications,Route,200,Notifications,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Drop app,https://app.freeplantdrop.com/admin/crm,Route,200,Contacts,,Noindex,Verify server permissions. Keep admin bookmarks and tab redirects intact.
+Drop app,https://app.freeplantdrop.com/settings,Route,200,Settings,,Noindex,Keep the route and server checks. Change the label first.
+Drop app,https://app.freeplantdrop.com/profile,Route,200,Profile,,Noindex,Keep the route and server checks. Change the label first.
+Drop app,https://app.freeplantdrop.com/*,Route,Pattern,Page Not Found,,404 + noindex,Unknown test URL served a 200 shell. Return 404 for genuinely missing pages.
+ClickFunnels,https://www.houseplantclub.com/example-blog-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-blogs-category-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-blogs-post-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-blogs-search-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-checkout-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-collection-list-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-collection-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-coming-soon-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-courses-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-courses-lesson-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-course-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-courses-section-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-courses-sections-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/customer-center-template,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-home-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-member-login-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-not-found-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-store-template-page,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/customer-center--c55f1,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/customer-center--52a51,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/customer-center--bdc4e,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/customer-center--6c720,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/customer-center--a83ad,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/customer-center--3c250,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/customer-center--ab122,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/example-not-found-template-page--141c9,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/victory-ecom-theme-customer-center,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/victory-ecom-theme-member-login,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-customer-center,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-member-login,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-blog-home,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-blog-category,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-blogs-post,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-blog-search--a0a1f,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-checkout--0d8eb,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-collection-list--58786,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-collection,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-coming-soon-page--36899,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-course--65fc6,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-lesson-page--fb965,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-course-home--d34ea,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-module-lessons--e81b8,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-course-modules--c96be,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-customer-center,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-home-page,CF,200,Gnat Kit,,Review,Compare old product and store variants. Select one live offer before using /gnat-kit or /gnat-shop.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-member-login--564da,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/hero-theme-page-not-found--f7219,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-product--5fedc,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-store-front,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-order-confirmation,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/ecomm-theme-product,CF,200,Internal template,,Keep excluded,Keep excluded. Check dependencies before changing any platform URL.
+ClickFunnels,https://www.houseplantclub.com/privacy-policy,CF,200,Privacy,,Keep excluded,Keep the policy link stable.
+ClickFunnels,https://www.houseplantclub.com/houseplant-answers-preview--ded6c,CF,200,HousePlant Answers,,Review,Exclude or consolidate the review URL after confirming the branded destination. Keep the live campaign working.
+ClickFunnels,https://www.houseplantclub.com/grow-show-preview--64339,CF,200,Grow Show,,Review,Exclude or consolidate the review URL after confirming the branded destination. Keep the live campaign working.
+ClickFunnels,https://www.houseplantclub.com/plant-bingo-preview--5c5f5,CF,200,Plant.Bingo,,Review,Exclude or consolidate the review URL after confirming the branded destination. Keep the live campaign working.
+ClickFunnels,https://www.houseplantclub.com/free-plant-drop-preview--7aafc,CF,200,Free Plant Drop,,Review,Exclude or consolidate the review URL after confirming the branded destination. Keep the live campaign working.
+ClickFunnels,https://www.houseplantclub.com/gnat-assassin-preview--1878c,CF,200,Gnat Assassin,,Review,Exclude or consolidate the review URL after confirming the branded destination. Keep the live campaign working.
+ClickFunnels,https://www.houseplantclub.com/jonnyponics-preview--955bf,CF,200,JonNYponics,,Review,Exclude or consolidate the review URL after confirming the branded destination. Keep the live campaign working.
+ClickFunnels,https://www.houseplantclub.com/plantonio-home-preview--416bf,CF,200,Plantonio,,Review,Exclude or consolidate the review URL after confirming the branded destination. Keep the live campaign working.
+ClickFunnels,https://www.houseplantclub.com/houseplant-club-home,CF,302,Club home,,Keep excluded,Keep the root. Verify homepage indexing and canonical after publication.
