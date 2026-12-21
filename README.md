@@ -7,6 +7,8 @@
 
 ## Release notes
 
+- [Icon and navigation follow-up](ICONS-AND-MENU.md) covers the separate platform icon, home screen refresh and Club menu fixes.
+
 - [Production check, December 21](RELEASE-CHECK.md) covers the published apps, preview controls and open verification steps.
 
 - [Connected launch and pilot checks](CONNECTED-LAUNCH.md) covers preregistration, membership delivery, the Gold offer, Plant Pager, practice Bingo and reporting.

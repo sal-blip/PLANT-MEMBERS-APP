@@ -1,5 +1,7 @@
 # Free Plant Drop branding · December 21, 2026
 
+[Latest install icon procedure and menu checks](ICONS-AND-MENU.md)
+
 Free Plant Drop and HousePlant Club share the green and gold house logo. Each keeps its own name, domain, installed app and social card. This pass covers Overskill project `eRyBVr` for [app.freeplantdrop.com](https://app.freeplantdrop.com/). It made no changes to the live site, giveaway rules, entries, member accounts or other domains.
 
 ## Review preview 1028130

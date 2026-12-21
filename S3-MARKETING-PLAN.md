@@ -1,5 +1,7 @@
 # S3 sales experience and rollout plan
 
+**December 21, 2026 · Full Launch Pad.** Keep the Founders card and the eligible upgrade list. Put Shop Discounts and the dismissible community invitation between them. Leave the early-access layout separate. See the [navigation and release notes](ICONS-AND-MENU.md).
+
 **December 21 update** · [Reviewed public pages](CLUB-PUBLIC-PREVIEW.md). Lead with useful free care advice. Position Silver and Gold as the primary paid offers. Disclose that Platinum and Diamond bill at purchase and extra benefits are expected in Q3–Q4 2027, subject to change.
 
 **Preview pass 1 · December 18, 2026.** Membership, checkout review and both Launch Pad layouts are in verified Club preview `1017060`. The editor subsequently published this layout in production `1017692`. See the [installed app follow-up](S3-UPDATE-PLAN.md). [Open Membership](https://preview-erblbx.overskill.app/members/membership) · [Open Q1 Launch Pad](https://preview-erblbx.overskill.app/dashboard?view=early)
