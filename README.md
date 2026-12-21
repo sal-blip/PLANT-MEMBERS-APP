@@ -1,6 +1,9 @@
 # House Plant Club project notes
 
-**Planned Overskill rename.** Sal will rename the production Club app to `HousePlant Club`. Both `S3 - HousePlantClub` and `HousePlant Club` refer to [the same project](S3-BUSINESS-STRUCTURE.md#public-sites-and-app-domains), ID `erBlBx`.
+**Planned Overskill renames.** Sal will rename the [two existing apps](S3-BUSINESS-STRUCTURE.md#public-sites-and-app-domains) in Overskill.
+
+- `S3 - HousePlantClub` → **HousePlant Club** (ID `erBlBx`)
+- `S3 - FreePlantDrop`, also called `S3 Plant Drop` → **Free Plant Drop** (ID `eRyBVr`)
 
 - [Club public pages](CLUB-PUBLIC-PREVIEW.md) covers the free Bronze invitation, field notes and Founders offer timing.
 
