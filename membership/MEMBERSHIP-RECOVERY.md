@@ -1,12 +1,12 @@
 # Recover a paid Club membership
 
-December 21, 2026 · HousePlant Club · Overskill preview only
+December 21, 2026 · HousePlant Club · [Published and checked](../RELEASE-CHECK.md)
 
 **Status of the December 19 Silver purchase.** The provider shows a successful $7 transaction with $0 refunded and an active subscription at $7 every 365 days. The provider product, variant, native plan and Club app identifiers match. The checkout email did not match any of the 12 registered Club logins, the 11 funnel profiles or the comparable member profile emails. A matching ClickFunnels billing contact had no visible Silver or Founders tag. The Club sync ledger did not identify this buyer. This leaves the buyer's signed-in Club access **unconfirmed**. A different checkout email is possible. An unrelated account should never be upgraded on a timing or name match.
 
 ## Buyer path
 
-1. Review [the preview](https://preview-erblbx.overskill.app/founders/membership#recover). After publishing, use [the production membership page](https://app.houseplantclub.com/founders/membership#recover) in the original Club account. The member can also open My Plan and select **Already paid? Find my membership**.
+1. Use [the production membership page](https://app.houseplantclub.com/founders/membership#recover) in the original Club account. The member can also open My Plan and select **Already paid? Find my membership**.
 2. If the Club already displays the correct Silver pass, skip recovery. Otherwise confirm the displayed login, enter the checkout email from the receipt and request a one-time code. The buyer enters it in the Club. Do not send codes, login links, payment credentials or checkout tokens to support.
 3. The platform decides whether it can verify the purchase. Wait for a current Silver subscription and annual renewal details. Check again on a second device. Do not buy again. If another login owns the receipt, or access remains pending, contact support for an ownership review.
 
@@ -23,4 +23,4 @@ Verify in a controlled buyer session. The recovery button can request an actual 
 
 ## Verification record
 
-Overskill verified preview 1028324. The deployed app files matched the four changed source files. Mobile and desktop tests against the hosted JavaScript bundle used simulated accounts, payments, email challenges and access records. They covered correct and incorrect codes, successful claim, transient retry, receipt denial, a successful response without an entitlement, account mismatch and all four plan reviews. The production hostname test also used mocked services. No buyer email, payment, account change, live contact update or production release was performed.
+Overskill verified preview 1028324. The deployed app files matched the four changed source files. Mobile and desktop tests against the hosted JavaScript bundle used simulated accounts, payments, email challenges and access records. They covered correct and incorrect codes, successful claim, transient retry, receipt denial, a successful response without an entitlement, account mismatch and all four plan reviews. The production hostname test also used mocked services. Those preview tests sent no buyer email, payment, account change or live contact update. The owner subsequently published. Tests on the production code still used simulated accounts and payment responses.

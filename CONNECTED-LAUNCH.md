@@ -1,16 +1,16 @@
 # HousePlant Club and Free Plant Drop pilot
 
-December 21, 2026 · Preview changes only. Hold paid promotion until receipt, account, access and contact status agree. No public drawing date is confirmed.
+December 21, 2026 · Both apps are [published](RELEASE-CHECK.md). The pilot checks below include simulated exercises. Hold paid promotion until receipt, account, access and contact status agree. The published Drop page showed an open drawing during verification. Confirm its status before promotion.
 
 ## Two ways to join
 
-- **Free path.** Facebook and Plant Room Reset visitors go to [Free Plant Drop](https://preview-erybvr.overskill.app/?src=plant_room_reset). Between drawings, pre-registration means creating a free account. The app confirms the session and gives a care tip. Return during an open drawing and enter separately. Check My Tickets for proof. No purchase is necessary. Paying never improves the odds. A free account does not authorize marketing.
-- **Membership path.** A visitor can read [Plant Answers](https://my.houseplantanswers.com/), try care samples and join [HousePlant Club](https://preview-erblbx.overskill.app/) free. Bronze includes answer access, saving guides and browsing offers. Individual guides may cost extra. A Club visit is distinct from a paid upgrade or a drawing entry. Cross-app sign-in still needs a real two-domain test.
-- **Returning members.** [Launch Pad](https://preview-erblbx.overskill.app/dashboard) offers a voluntary Plant Pager with an immediate care tip, rotating weekly by Eastern weekday. Pause at any time. The practice Plant Answers Bingo board saves with the account and offers an optional result to copy. No push alerts, tickets, prizes, sales messages or live Bingo schedule. The independent live event needs its own approved link, host and rules.
+- **Free path.** Facebook and Plant Room Reset visitors go to [Free Plant Drop](https://app.freeplantdrop.com/?src=plant_room_reset). Between drawings, pre-registration means creating a free account. The app confirms the session and gives a care tip. Return during an open drawing and enter separately. Check My Tickets for proof. No purchase is necessary. Paying never improves the odds. A free account does not authorize marketing.
+- **Membership path.** A visitor can read [Plant Answers](https://my.houseplantanswers.com/), try care samples and join [HousePlant Club](https://app.houseplantclub.com/) free. Bronze includes answer access, saving guides and browsing offers. Individual guides may cost extra. A Club visit is distinct from a paid upgrade or a drawing entry. Cross-app sign-in still needs a real two-domain test.
+- **Returning members.** [Launch Pad](https://app.houseplantclub.com/dashboard) offers a voluntary Plant Pager with an immediate care tip, rotating weekly by Eastern weekday. Pause at any time. The practice Plant Answers Bingo board saves with the account and offers an optional result to copy. No push alerts, tickets, prizes, sales messages or live Bingo schedule. The independent live event needs its own approved link, host and rules.
 
 ## Paid offer
 
-[Compare plans](https://preview-erblbx.overskill.app/membership) or [review Gold](https://preview-erblbx.overskill.app/founders?offer=gold#order-review). Annual Founders rates stay locked during continuous enrollment. Payment begins at purchase. Show free resources separately from planned paid resources. Keep guide purchases outside the membership catalog.
+[Compare plans](https://app.houseplantclub.com/membership) or [review Gold](https://app.houseplantclub.com/founders?offer=gold#order-review). Annual Founders rates stay locked during continuous enrollment. Payment begins at purchase. Show free resources separately from planned paid resources. Keep guide purchases outside the membership catalog.
 
 | Plan | Price in USD | What the buyer should understand |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ December 21, 2026 · Preview changes only. Hold paid promotion until receipt, ac
 | Platinum | $47 a year | Additional experiences are tentatively expected in Q3–Q4 2027. |
 | Diamond | $297 once | Lifetime membership with no renewal. Additional experiences tentatively expected in Q3–Q4 2027. Confirm exact coverage before promising it. |
 
-[Silver recovery follow-up](membership/MEMBERSHIP-RECOVERY.md) adds a verified checkout claim and a signed-in recovery flow in preview. Verify the real buyer before closing the first two checks below.
+[Silver recovery follow-up](membership/MEMBERSHIP-RECOVERY.md) adds a verified checkout claim and a signed-in recovery flow in production. Verify the real buyer before closing the first two checks below.
 
 ## Release checks
 
@@ -53,4 +53,4 @@ See the [pilot report instructions](pilot/README.md) and [billing safeguards](me
 | Free Plant Drop · eRyBVr · 1028242 | Overskill verification and source comparison. Local phone/desktop tests covered guest signup links, account confirmation, five simulated ticket methods, a Club round trip, reload and variable method counts. | This workspace received a network 403 for the hosted preview. Check it directly on a phone. No real entries or prizes were created. |
 | Pilot checks | Four offline tests covered deduplication, Eastern calendar dates, consent, missing evidence, wrong accounts, guide exclusion and refund review. Existing billing policy tests passed. | Validate ingestion, reconcile real member IDs and use a controlled test inbox before enabling automation. |
 
-**Team handoff.** The free signup path and combined Gold offer are in preview. Use the existing Silver receipt for the next access check. Resolve the identity and tag gap first, agree on the first deliverable and drawing rules, then test a private drawing and isolated email audience. The five holiday broadcasts stay as scheduled. No public signup campaign, paid promotion or launch date is implied by this build.
+**Team handoff.** The free signup path and combined Gold offer are live. Use the existing Silver receipt for the next access check. Resolve the identity and tag gap first, agree on the first deliverable and drawing rules, then test a private drawing and isolated email audience. The five holiday broadcasts stay as scheduled. No public signup campaign, paid promotion or launch date is implied by this build.

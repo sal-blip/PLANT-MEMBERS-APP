@@ -2,7 +2,7 @@
 
 ## December 21, 2026 · Membership recovery
 
-[Receipt and email verification](membership/MEMBERSHIP-RECOVERY.md) is in Club preview. The active Silver buyer still needs to verify the correct login. Confirm the native grant and CRM status without a repeat charge.
+[Receipt and email verification](membership/MEMBERSHIP-RECOVERY.md) is live. See the [production checks for both apps](RELEASE-CHECK.md). The active Silver buyer still needs to verify the correct login. Confirm the native grant and CRM status without a repeat charge.
 
 ## December 21, 2026 · Connected launch
 
@@ -14,7 +14,7 @@
 
 ## December 21, 2026 · Search and sharing previews
 
-[Review the two SEO builds](S3-SEO-Release.md) before using Publish. The Club preview includes 41 Club URLs and 47 Answers URLs across two maps. Free Plant Drop has two public URLs. The 40 old Facebook links, 33 old guide product links and the original article addresses remain usable. Check the older photo host, the live sharing defaults, and the platform’s handling of public and private pages at release. ClickFunnels stays deferred.
+See the [original SEO builds](S3-SEO-Release.md) and [live results](RELEASE-CHECK.md). The Club preview includes 41 Club URLs and 47 Answers URLs across two maps. Free Plant Drop has two public URLs. The 40 old Facebook links, 33 old guide product links and the original article addresses remain usable. Check the older photo host, the live sharing defaults, and the platform’s handling of public and private pages at release. ClickFunnels stays deferred.
 
 ## December 21, 2026 · Site review implementation
 

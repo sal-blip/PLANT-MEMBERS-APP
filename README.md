@@ -7,6 +7,8 @@
 
 ## Release notes
 
+- [Production check, December 21](RELEASE-CHECK.md) covers the published apps, preview controls and open verification steps.
+
 - [Connected launch and pilot checks](CONNECTED-LAUNCH.md) covers preregistration, membership delivery, the Gold offer, Plant Pager, practice Bingo and reporting.
 
 - [Free Plant Drop branding](FREE-PLANT-DROP-BRANDING.md) documents the shared house logo and the separate giveaway artwork.

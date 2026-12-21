@@ -2,7 +2,7 @@
 
 **All four paid Founders offers are live in Overskill Payments.** Review the [test limits](#founders-checkout--december-18-2026) before proceeding.
 
-[Membership recovery](MEMBERSHIP-RECOVERY.md) covers missing Silver access, receipt verification and new purchases in preview.
+[Membership recovery](MEMBERSHIP-RECOVERY.md) covers missing Silver access, receipt verification and new purchases on the published Club site.
 
 ## Member experience
 
