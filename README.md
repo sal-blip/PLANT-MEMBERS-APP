@@ -7,6 +7,8 @@
 
 ## Release notes
 
+- [Connected launch and pilot checks](CONNECTED-LAUNCH.md) covers preregistration, membership delivery, the Gold offer, Plant Pager, practice Bingo and reporting.
+
 - [Free Plant Drop branding](FREE-PLANT-DROP-BRANDING.md) documents the shared house logo and the separate giveaway artwork.
 - [HousePlant Club branding](CLUB-BRANDING.md) covers the new logo, installation icons, social card and release checks.
 - [Club public pages](CLUB-PUBLIC-PREVIEW.md) covers the free Bronze invitation, field notes and Founders offer timing.

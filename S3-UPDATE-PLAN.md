@@ -1,5 +1,9 @@
 # S3 Update Plan
 
+## December 21, 2026 · Connected launch
+
+[Start with the pilot checklist](CONNECTED-LAUNCH.md). Resolve the existing Silver account and CRM evidence before promoting paid access. Free registration, drawing entry and marketing consent are separate actions.
+
 ## December 21, 2026 · Club visitor experience
 
 [Public page preview and checks](CLUB-PUBLIC-PREVIEW.md) · Prioritize free Bronze for guests, then Silver and Gold. Platinum and Diamond remain purchasable with additional benefits tentatively scheduled for Q3–Q4 2027. This supersedes the earlier Gold and Diamond promotional emphasis.

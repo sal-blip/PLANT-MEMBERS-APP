@@ -10,7 +10,7 @@ All ordinary Free Plant Drop entrants use the same free experience regardless of
 | --- | --- | --- | --- |
 | Bronze | Q1 Launch Pad, Plant Answers, guide previews, Rewards, Shop Discounts and the link back to Plant Drop | Free | Free |
 | Silver | Bronze plus Plant Answers PDF, Gnat Resource Kit Plus and eligible guide discounts | $7 every year | $70/year or $7/month |
-| Gold | Silver plus monthly expert videos and Gnat Assassin | $27 every year | $270/year or $27/month |
+| Gold | Everything in Silver plus live sessions with Jonny and Antonio, monthly expert-led plant care videos and Gnat Assassin software access | $27 every year | $270/year or $27/month |
 | Platinum | Gold plus more frequent expert videos and expanded software | $47 every year | $470/year or $47/month |
 | Diamond | Lifetime membership. Exact coverage pending | $297 once | $1,497 once for later buyers |
 
