@@ -6,7 +6,7 @@ Working notes · December 18, 2026 · Sal and Jonny
 
 ## Public sites and app domains
 
-**December 21, 2026 · Planned display name change.** Sal plans to rename `S3 - HousePlantClub` to `HousePlantClub` in Overskill. For future releases, identify the existing Club app by ID `erBlBx` and production domain `app.houseplantclub.com`. Check any scripts that match the old name exactly. The rename does not call for changes to domains or to the separate FreePlantDrop project.
+**December 21, 2026 · Planned display name change.** Sal plans to rename `S3 - HousePlantClub` to `HousePlant Club` in Overskill. For future releases, identify the existing Club app by ID `erBlBx` and production domain `app.houseplantclub.com`. Check any scripts that match the old name exactly. The rename does not call for changes to domains or to the separate FreePlantDrop project.
 
 | Site | Host | Purpose |
 | --- | --- | --- |
