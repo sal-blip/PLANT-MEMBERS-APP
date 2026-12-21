@@ -1,10 +1,14 @@
-# House Plant Club project notes
+# HousePlant Club project notes
 
-**Planned Overskill renames.** Sal will rename the [two existing apps](S3-BUSINESS-STRUCTURE.md#public-sites-and-app-domains) in Overskill.
+**Current Overskill names.** Both [existing apps](S3-BUSINESS-STRUCTURE.md#public-sites-and-app-domains) were renamed. Use their project IDs when matching older notes.
 
 - `S3 - HousePlantClub` → **HousePlant Club** (ID `erBlBx`)
 - `S3 - FreePlantDrop`, also called `S3 Plant Drop` → **Free Plant Drop** (ID `eRyBVr`)
 
+## Release notes
+
+- [Free Plant Drop branding](FREE-PLANT-DROP-BRANDING.md) documents the shared house logo and the separate giveaway artwork.
+- [HousePlant Club branding](CLUB-BRANDING.md) covers the new logo, installation icons, social card and release checks.
 - [Club public pages](CLUB-PUBLIC-PREVIEW.md) covers the free Bronze invitation, field notes and Founders offer timing.
 
 [Start with the S3 Update Plan](S3-UPDATE-PLAN.md) for the latest release, open tests and deferred work. Overskill hosts the apps. This branch tracks the decisions and verification results.

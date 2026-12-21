@@ -6,9 +6,9 @@ Working notes · December 18, 2026 · Sal and Jonny
 
 ## Public sites and app domains
 
-**December 21, 2026 · Planned display name changes.** Sal plans to rename both existing apps in Overskill. For future releases, match each project by its ID and production domain. Check scripts that match the old names exactly.
+**December 21, 2026 · Display names confirmed.** Both updated names are visible in Overskill. For future releases, match each project by its ID and production domain. Check scripts that match the old names exactly.
 
-| Previous name | Planned name | Overskill ID | Production domain |
+| Previous name | Current name | Overskill ID | Production domain |
 | --- | --- | --- | --- |
 | S3 - HousePlantClub | HousePlant Club | `erBlBx` | `app.houseplantclub.com` |
 | S3 - FreePlantDrop (S3 Plant Drop) | Free Plant Drop | `eRyBVr` | `app.freeplantdrop.com` |
@@ -18,9 +18,9 @@ Working notes · December 18, 2026 · Sal and Jonny
 | [www.jonnyponics.com](https://www.jonnyponics.com/) | ClickFunnels | Corporate home. Lead with business information, email and contact details. Give the club a brief introduction and a secondary link. |
 | [www.houseplantclub.com](https://www.houseplantclub.com/) | ClickFunnels | Public membership page. Explain the benefits and direct visitors to the HousePlantClub app. |
 | [www.houseplantanswers.com](https://www.houseplantanswers.com/) | ClickFunnels | Planned public funnel with selected previews linking to the canonical Answers pages. |
-| [my.houseplantanswers.com/answers](https://my.houseplantanswers.com/answers) | Overskill | Public directory and full answers under `/answers/{slug}`. Shares the **S3 - HousePlantClub** project with the member app. |
-| [app.houseplantclub.com](https://app.houseplantclub.com/) | Overskill | **S3 - HousePlantClub**. Member home for Launch Pad, Community, the Plant Care Library and member offers. |
-| [app.freeplantdrop.com](https://app.freeplantdrop.com/) | Overskill | **S3 - FreePlantDrop**. Public starting point for the giveaway, featured plant, quiz, free entry and saved tickets. |
+| [my.houseplantanswers.com/answers](https://my.houseplantanswers.com/answers) | Overskill | Public directory and full answers under `/answers/{slug}`. Shares the **HousePlant Club** project with the member app. |
+| [app.houseplantclub.com](https://app.houseplantclub.com/) | Overskill | **HousePlant Club**. Member home for Launch Pad, Community, the Plant Care Library and member offers. |
+| [app.freeplantdrop.com](https://app.freeplantdrop.com/) | Overskill | **Free Plant Drop**. Public starting point for the giveaway, featured plant, quiz, free entry and saved tickets. |
 
 The [December 15 domain checks](HOUSE-PLANT-DOMAIN-CHECKS.md) confirm the public Answers directory and Club app. Verify the ClickFunnels pages, FreePlantDrop domain and earlier aliases separately.
 
