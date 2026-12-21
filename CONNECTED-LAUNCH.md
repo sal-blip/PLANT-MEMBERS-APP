@@ -20,6 +20,8 @@ December 21, 2026 · Preview changes only. Hold paid promotion until receipt, ac
 | Platinum | $47 a year | Additional experiences are tentatively expected in Q3–Q4 2027. |
 | Diamond | $297 once | Lifetime membership with no renewal. Additional experiences tentatively expected in Q3–Q4 2027. Confirm exact coverage before promising it. |
 
+[Silver recovery follow-up](membership/MEMBERSHIP-RECOVERY.md) adds a verified checkout claim and a signed-in recovery flow in preview. Verify the real buyer before closing the first two checks below.
+
 ## Release checks
 
 | Surface | Evidence | Next proof required before rollout |

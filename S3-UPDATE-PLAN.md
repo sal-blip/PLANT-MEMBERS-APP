@@ -1,5 +1,9 @@
 # S3 Update Plan
 
+## December 21, 2026 · Membership recovery
+
+[Receipt and email verification](membership/MEMBERSHIP-RECOVERY.md) is in Club preview. The active Silver buyer still needs to verify the correct login. Confirm the native grant and CRM status without a repeat charge.
+
 ## December 21, 2026 · Connected launch
 
 [Start with the pilot checklist](CONNECTED-LAUNCH.md). Resolve the existing Silver account and CRM evidence before promoting paid access. Free registration, drawing entry and marketing consent are separate actions.
