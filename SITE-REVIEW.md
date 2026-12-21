@@ -13,10 +13,10 @@ December 20, 2026 UTC · Read-only production review · [Page inventory and prop
 | House Plant Club | [www.houseplantclub.com](https://www.houseplantclub.com/) | Public brand and free signup invitation. Restore indexing after checking this is the intended homepage. |
 | Join Free | [app.houseplantclub.com/join](https://app.houseplantclub.com/join) | Keep the signup handoff and its tracking parameters. Add a direct CTA from the Club website. |
 | Membership and Founders | [Membership](https://app.houseplantclub.com/membership) · [Founders](https://app.houseplantclub.com/founders) | Use Membership for evergreen plan comparisons and Founders for campaigns. Keep the post-purchase account page separate. |
-| Launch Pad and My Plan | [Launch Pad](https://app.houseplantclub.com/dashboard) · [My Plan](https://app.houseplantclub.com/members/membership) | Change labels first. Optional short entry links are `/launch` and `/my-plan`. |
+| Launch Pad and My Plan | [Launch Pad](https://app.houseplantclub.com/dashboard) · [My Plan](https://app.houseplantclub.com/members/membership) | Change labels first. Approved short entry links are `/launch` and `/my-plan`. |
 | Plant Care Library | [Public guides](https://app.houseplantclub.com/plant-care-library) · [My Library](https://app.houseplantclub.com/members/courses?view=mine) | Consider `/guides` and `/guides/amaryllis-gift-kit` for public discovery. Keep saved items and purchases tied to the original IDs. |
 | Free Plant Drop | [Today's drawing](https://app.freeplantdrop.com/) · [Winners](https://app.freeplantdrop.com/winners) | Use the same address each week. Keep [entry](https://app.freeplantdrop.com/#enter-section) and [quiz](https://app.freeplantdrop.com/#plant-match) as sections. |
-| My Tickets | [app.freeplantdrop.com/dashboard](https://app.freeplantdrop.com/dashboard) | Replace “My Entries” and “My collection” with one label. Keep the collection wall inside. Consider `/tickets` as an optional short link. |
+| My Tickets | [app.freeplantdrop.com/dashboard](https://app.freeplantdrop.com/dashboard) | Replace “My Entries” and “My collection” with one label. Keep the collection wall inside. Add `/tickets` as a short link. |
 | House Plant Answers | [Directory](https://my.houseplantanswers.com/answers) | One canonical public article per question. Use the www site for discovery and link directly to those articles. |
 
 ## Fix first
@@ -45,11 +45,11 @@ December 20, 2026 UTC · Read-only production review · [Page inventory and prop
 | House Plant Club, public | **Membership** | [Compare all plans](https://app.houseplantclub.com/membership) |
 | House Plant Club, member home | **Launch Pad** | [Member home](https://app.houseplantclub.com/dashboard) |
 
-This decision covers the menu and button labels. Keep existing URLs, saved links and sign-in destinations working. Decide on short URLs separately.
+This decision covers the menu and button labels. Keep existing URLs, saved links and sign-in destinations working. See item 09 for approved short links.
 
 ## 09 — Short URLs
 
-**Decision pending** · Should we add these short links while keeping the existing destinations working?
+**Approved for repair** · Add all three short links. Keep existing bookmarks and shared links working. Test signed-in and signed-out visits, query parameters and payment returns before rollout.
 
 | Short link | Existing destination |
 | --- | --- |
@@ -65,7 +65,7 @@ These are planning decisions. No live changes were made in this review.
 - **Founders redesign** — Work on the message first, then the joining path, then visuals. Lead with the free drawing opportunity and deals for Facebook visitors. Explain free Bronze signup, Plant Answers and the library. Highlight Gold and Diamond while keeping all tiers comparable. Keep entry free and independent of paid upgrades. Test each offer, checkout, upsell and return path.
 - **Shop and guides** — Separate Club memberships from digital guides, clarify billing and keep checkout embedded where supported. Use readable public guide links for current and future products. Keep product IDs internally. The two Bromeliad Care Pro listings have different prices ($9.97 and free). Resolve the intended offer before consolidating them.
 - **Plant Answers** — Improve existing titles and snippets without breaking shared links. Generate short permanent slugs, canonical URLs, search and sharing metadata, approved public images or branded fallbacks, and sitemap entries for new answers.
-- **Member navigation** — Approved under item 08. Short links are a separate decision under item 09.
+- **Member navigation** — Approved under item 08. The three short links in item 09 are also approved for repair.
 - **ClickFunnels** — Defer the homepage, review copies, old template links and other ClickFunnels-specific work for about two weeks. Confirm the editor requirements before preparing empty sections.
 
 ## Evidence and rollout
