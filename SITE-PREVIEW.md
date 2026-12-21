@@ -1,5 +1,7 @@
 # House Plant Club and Free Plant Drop | December 21 preview
 
+**Follow-up** · [Server SEO preview and release checks](S3-SEO-Release.md) covers the two subsequent paid requests. The initial browser-only report below predates the managed endpoint changes.
+
 **Ready for review. Hold publication.** The revised [Founders sales page](https://preview-erblbx.overskill.app/founders) opens with “Win a plant. Help it thrive.” The [Membership comparison](https://preview-erblbx.overskill.app/membership) and [member account](https://preview-erblbx.overskill.app/founders/membership) are separate pages. No production release, customer transaction, plan changes, drawing entries or paid AI jobs were submitted.
 
 ## What to review

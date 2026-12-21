@@ -1,5 +1,7 @@
 # House Plant Club and Free Plant Drop URL review
 
+[December 21 server SEO results and publication checks](S3-SEO-Release.md) supersede the original repair status below.
+
 December 20, 2026 UTC · Read-only production review · [Page inventory and proposed names](SITE-MAP.csv)
 
 **Fix search visibility and visitor links first.** Give members short menu labels now. Keep working article URLs, account routes and payment returns stable. The production inventory below is the December 20 baseline. [December 21 preview results](SITE-PREVIEW.md) cover the new links and remaining server work.
