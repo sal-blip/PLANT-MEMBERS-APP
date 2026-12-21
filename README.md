@@ -1,5 +1,7 @@
 # House Plant Club project notes
 
+**Planned Overskill rename.** Sal will remove the `S3 - ` prefix from the production Club app. Both `S3 - HousePlantClub` and `HousePlantClub` refer to [the same project](S3-BUSINESS-STRUCTURE.md#public-sites-and-app-domains), ID `erBlBx`.
+
 - [Club public pages](CLUB-PUBLIC-PREVIEW.md) covers the free Bronze invitation, field notes and Founders offer timing.
 
 [Start with the S3 Update Plan](S3-UPDATE-PLAN.md) for the latest release, open tests and deferred work. Overskill hosts the apps. This branch tracks the decisions and verification results.
