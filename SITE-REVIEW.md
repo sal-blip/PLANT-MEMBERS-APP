@@ -4,6 +4,8 @@ December 20, 2026 UTC · Read-only production review · [Page inventory and prop
 
 **Fix search visibility and visitor links first.** Give members short menu labels now. Keep working article URLs, account routes and payment returns stable. None of the proposed paths below have been deployed by this review.
 
+[Current discussion · 08 — Member navigation](#08--member-navigation)
+
 ## What visitors should see
 
 | Destination | Preferred address | Decision |
@@ -31,6 +33,19 @@ December 20, 2026 UTC · Read-only production review · [Page inventory and prop
 - **Answers** — The www root redirects temporarily to `/houseplant-answers-preview`, and both appear in XML. Serve the approved introduction directly at the root before redirecting the preview path back to it. Remove stale “in development” copy. Link six answer cards directly to the canonical articles. The my-host root serves Club metadata before JavaScript. Prefer a server redirect to `/answers` if hosting permits. Preserve every published article slug even when correcting its heading. For future articles use plant plus symptom, for example `/answers/snake-plant-yellow-edges`. Store it once and reject collisions.
 - **Photos** — 18 article social images use the Answers host under `/api/`, which its crawler file blocks. Another 17 reference a legacy image host. Ten use the shared brand image. Test crawlers with a dedicated public image URL for approved photos. Keep private API paths restricted. Of 78 unique social images across the sitemap pages, 20 returned image content and 58 were blocked by this network. Blocked images are unverified.
 - **Guides** — All 34 guide paths use Whop IDs. Separate the readable URL from the immutable product ID. Two Bromeliad Care Pro products have different IDs and very similar copy. Confirm the differences before naming, merging or redirecting either. The Product markup lacks offers, reviews and aggregate ratings. Only add accurate, visible data when available. Never infer a price or rating.
+
+## 08 — Member navigation
+
+**Decision pending · Repair, omit or defer** · Matches item 08 on the workbook’s Start tab.
+
+| Where | Proposed wording | What opens |
+| --- | --- | --- |
+| Free Plant Drop | **My Tickets** replaces “My Entries” and “My collection” | [Tickets, past drawings and collection wall](https://app.freeplantdrop.com/dashboard) |
+| House Plant Club, signed in | **My Plan** | [Current membership and upgrade options](https://app.houseplantclub.com/members/membership) |
+| House Plant Club, public | **Membership** | [Compare all plans](https://app.houseplantclub.com/membership) |
+| House Plant Club, member home | **Launch Pad** | [Member home](https://app.houseplantclub.com/dashboard) |
+
+This decision covers the menu and button labels. Keep existing URLs, saved links and sign-in destinations working. Decide on short URLs separately.
 
 ## Evidence and rollout
 
