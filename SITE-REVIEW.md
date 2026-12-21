@@ -2,9 +2,9 @@
 
 December 20, 2026 UTC · Read-only production review · [Page inventory and proposed names](SITE-MAP.csv)
 
-**Fix search visibility and visitor links first.** Give members short menu labels now. Keep working article URLs, account routes and payment returns stable. None of the proposed paths below have been deployed by this review.
+**Fix search visibility and visitor links first.** Give members short menu labels now. Keep working article URLs, account routes and payment returns stable. The production inventory below is the December 20 baseline. [December 21 preview results](SITE-PREVIEW.md) cover the new links and remaining server work.
 
-[Current discussion · 08 — Member navigation](#08--member-navigation)
+[Open the Founders preview](https://preview-erblbx.overskill.app/founders) · [08 — Member navigation](#08--member-navigation)
 
 ## What visitors should see
 
@@ -59,7 +59,7 @@ This decision covers the menu and button labels. Keep existing URLs, saved links
 
 ## Repair decisions
 
-These are planning decisions. No live changes were made in this review.
+These are the approved repair decisions. The preview changes have not been published to production.
 
 - **Repair for January** — Free Plant Drop search and sharing metadata, current branded app links, private page indexing controls, and distinct titles, descriptions and share images for Club pages.
 - **Founders redesign** — Work on the message first, then the joining path, then visuals. Lead with the free drawing opportunity and deals for Facebook visitors. Explain free Bronze signup, Plant Answers and the library. Highlight Gold and Diamond while keeping all tiers comparable. Keep entry free and independent of paid upgrades. Test each offer, checkout, upsell and return path.

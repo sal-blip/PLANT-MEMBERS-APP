@@ -1,5 +1,11 @@
 # S3 Update Plan
 
+## December 21, 2026 · Site review implementation
+
+[Open the Founders preview](https://preview-erblbx.overskill.app/founders) · [Preview results and remaining release checks](SITE-PREVIEW.md)
+
+The Club and Free Plant Drop previews include the first round of URL, navigation, discovery and offer repairs. Keep the managed server work, external image tests and real-account checks open. Previous publish instructions below are historical. Production was unchanged during this pass.
+
 ## December 19, 2026 · Installed Club checkout and updates
 
 **Verified preview `1017805`** · Production `1017692` still needs the editor Publish step. The deploy API rejected the verified preview with a missing bundle error.
