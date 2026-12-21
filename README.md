@@ -1,5 +1,7 @@
 # House Plant Club project notes
 
+- [Club public pages](CLUB-PUBLIC-PREVIEW.md) covers the free Bronze invitation, field notes and Founders offer timing.
+
 [Start with the S3 Update Plan](S3-UPDATE-PLAN.md) for the latest release, open tests and deferred work. Overskill hosts the apps. This branch tracks the decisions and verification results.
 
 - [Search and sharing release checks](S3-SEO-Release.md) records the two December 21 SEO previews and remaining publication checks.

@@ -1,5 +1,9 @@
 # S3 Update Plan
 
+## December 21, 2026 · Club visitor experience
+
+[Public page preview and checks](CLUB-PUBLIC-PREVIEW.md) · Prioritize free Bronze for guests, then Silver and Gold. Platinum and Diamond remain purchasable with additional benefits tentatively scheduled for Q3–Q4 2027. This supersedes the earlier Gold and Diamond promotional emphasis.
+
 ## December 21, 2026 · Search and sharing previews
 
 [Review the two SEO builds](S3-SEO-Release.md) before using Publish. The Club preview includes 41 Club URLs and 47 Answers URLs across two maps. Free Plant Drop has two public URLs. The 40 old Facebook links, 33 old guide product links and the original article addresses remain usable. Check the older photo host, the live sharing defaults, and the platform’s handling of public and private pages at release. ClickFunnels stays deferred.
