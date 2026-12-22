@@ -1,5 +1,9 @@
 # S3 Update Plan
 
+## December 22, 2026 · Launch Pad performance
+
+[Preview checks and screenshots](LOADING-REVIEW.md) · HousePlant Club preview 1028819 reserves card space, softens loading and reduces duplicate reads. Pending an installed-phone check and publication. [Earlier Jonny pass recap](JONNY-PASS.md).
+
 ## December 21, 2026 · Membership recovery
 
 [Receipt and email verification](membership/MEMBERSHIP-RECOVERY.md) is live. See the [production checks for both apps](RELEASE-CHECK.md). The active Silver buyer still needs to verify the correct login. Confirm the native grant and CRM status without a repeat charge.

@@ -7,6 +7,9 @@
 
 ## Release notes
 
+- [HousePlant Club loading review](LOADING-REVIEW.md) includes phone screenshots, route checks and the Overskill preview results.
+- [Jonny pass recap](JONNY-PASS.md) lists the Club and Free Plant Drop changes and outstanding checks.
+
 - [Icon and navigation follow-up](ICONS-AND-MENU.md) covers the separate platform icon, home screen refresh and Club menu fixes.
 
 - [Production check, December 21](RELEASE-CHECK.md) covers the published apps, preview controls and open verification steps.
