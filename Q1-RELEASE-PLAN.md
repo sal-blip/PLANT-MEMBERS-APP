@@ -36,6 +36,8 @@ The old four-ticket rule came from the original set of activities. Each enabled 
 
 ## Club rewards test
 
+[December 22 preview and integration handoff](rewards/README.md) · Preview 1030697 displays the revised points schedule. The v1 test service described below still records a single unit per daily visit.
+
 - For a regular signed-in Q1 member, the Club checks `GET /api/rewards` before requesting a daily point from `POST /api/rewards/check-in`. The Eastern calendar day determines eligibility. The Rewards screen advances the member’s own read marker through `POST /api/rewards/seen`. Staff reviewing the member experience skip automatic check-ins. These points have no cash value and do not convert into tickets.
 - Preview records are separate from member data. The builder reports a single conditional insert for the daily award. It could not add a database uniqueness constraint. Verify simultaneous check-ins across tabs and devices with a signed-in test account. Confirm one new point per Eastern day, no duplicate history, correct badge clearing and account isolation. Add a unique constraint before relying on real awards.
 - The preview also contains unused visit proof routes. The UI makes no proof requests. Plant Drop cannot call the verifier from its server. The signed receipt alternative has only run locally. Confirm the server supplies a verified platform identity in both apps before proceeding.
@@ -45,21 +47,18 @@ The old four-ticket rule came from the original set of activities. Each enabled 
 
 [Club Rewards preview](https://preview-erblbx.overskill.app/members/rewards) · [Free Plant Drop](https://app.freeplantdrop.com/) · [Winner Wall](https://app.freeplantdrop.com/winners)
 
-The first two proposed rewards are a bonus Plant Drop ticket from free activity points and one eligible plant care guide per month at no additional charge. The other ideas are printable care checklists, premium guide discounts and membership credit. The Club labels these as upcoming. The links open Plant Drop or the library without spending points. No exchange rates, streak bonuses, ticket limits for redemption or monthly reset rules have been approved.
+One daily check-in earns **10 Plant Points**, plus **30 extra points every seventh consecutive Eastern calendar day**. Day seven earns 40, bringing a full week to 100. A missed day restarts the streak and leaves the balance intact. The working assumption is repeating seven-day blocks. Four complete weeks yield 400 points. Thirty consecutive days yield 420 points.
 
-Overskill verified Club preview 1030690. Mobile and desktop simulations using the served bundle checked the wallet, history, links and absence of spending controls. The phone test also covered retry after a failed wallet load. Production and drawing rules remain unchanged.
+**One bonus Free Plant Drop ticket costs 100 points from free activities.** The other initial reward is one eligible plant care guide per month at no additional charge. Its point cost remains open. Printable checklists, premium guide discounts and membership credit are later ideas. Spending is disabled and existing drawings remain unchanged.
 
-#### How long would it take?
+#### Purchase rewards and service connections
 
-The following examples start with zero points and one check-in point per Eastern day, without streak awards. These are planning examples only. The app displays no prices.
+The proposed purchase award is **100 points per verified paid order** in the app or on the Whop store. Keep these points available only for guides and perks. No paid activity should improve drawing odds. Confirm treatment of automatic renewals, partial refunds, disputes, past orders, guide eligibility, calendar boundaries and drawing limits before launch.
 
-| Check-ins per week | Points after 4 weeks | Days to earn 5 points, approximately | Days to earn 15 points, approximately |
-| --- | ---: | ---: | ---: |
-| 3 | 12 | 12 | 35 |
-| 5 | 20 | 7 | 21 |
-| 7 | 28 | 5 | 15 |
-
-At five visits a week, a 5-point ticket and a 15-point guide would fit into four weeks together. Someone visiting three times a week would fall short of the guide even without spending on tickets. Test a 12-point guide as an alternative. Confirm guide costs, available titles, monthly period and drawing rules before choosing rates. Model any seven-day or thirty-day streak bonuses separately.
+- The preview reads signed-in server check-ins from Overskill. The original v1 service records one test unit per Eastern day. The app projects 10/30 from a complete v1 test history. It keeps the original test balance if history is incomplete, duplicated or inconsistent. The server may limit history to 50 rows. Before going live, calculate awards and spending on the server using the full ledger with enforced uniqueness. Never authorize spending from the displayed balance.
+- Overskill manages Club membership plans. Whop processes checkout. Guides may sell directly on Whop. The built-in AI credit wallet is separate. The Overskill workspace webhook list and the Whop account webhook list for the Amaryllis Gift Kit were empty at review. This does not rule out internal platform listeners. The available Overskill reference lists app and access events. Access alone does not verify payment.
+- A private Overskill service should verify payment and refund notifications with the processor and recheck missed events. Resolve the verified order to a single Club member before credit. Hold unlinked purchases for verified account recovery. Use a single payment key across direct and in-app reports, with no double award from reopening a receipt. Keep earning language in checkout marked as future until verified end to end.
+- [Offline examples](rewards/) cover timing, duplicates, reversals and separate purchase credits. Run `node --test rewards/*.test.mjs` with Node 24. The local ledger expects normalized, already verified server snapshots. It cannot receive webhooks, change live points or grant tickets.
 
 #### Drawing behavior and safeguards
 

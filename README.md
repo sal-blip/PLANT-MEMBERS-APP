@@ -7,6 +7,8 @@
 
 ## Release notes
 
+- [Plant Points and checkout handoff](rewards/README.md) covers the verified preview, proposed rewards and deferred payment connection.
+
 - [Free Plant Drop loading review](FREE-PLANT-DROP-LOADING.md) covers the drawing page, preregistration, My Tickets and Winners.
 
 - [HousePlant Club loading review](LOADING-REVIEW.md) includes phone screenshots, route checks and the Overskill preview results.

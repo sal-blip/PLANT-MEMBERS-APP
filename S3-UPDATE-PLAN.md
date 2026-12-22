@@ -1,5 +1,9 @@
 # S3 Update Plan
 
+## December 22, 2026 · Plant Points
+
+[Checkout handoff and tests](rewards/README.md) · Club preview 1030697 shows 10 points per check-in plus 30 on day seven. A full week earns the proposed cost of one bonus ticket. Purchase points remain separate. Live credits and redemptions are deferred.
+
 ## December 22, 2026 · Free Plant Drop performance
 
 [Loading review and screenshots](FREE-PLANT-DROP-LOADING.md) · Preview only. Check the giveaway photo, preregistration and My Tickets on an installed phone before publishing.
