@@ -7,7 +7,8 @@
 
 ## Release notes
 
-- [Plant Points and checkout handoff](rewards/README.md) covers the verified preview, proposed rewards and deferred payment connection.
+- [Plant Points and checkout handoff](rewards/README.md) covers server check-ins, the publish checklist and pending payment verification.
+- [Plant Helper](plant-helper/README.md) covers the Back and mobile layout repairs, preview admin controls and the separate token accounting prototype.
 
 - [Free Plant Drop loading review](FREE-PLANT-DROP-LOADING.md) covers the drawing page, preregistration, My Tickets and Winners.
 

@@ -94,6 +94,7 @@ export default function Rewards() {
         <section className="garden-tile rounded-2xl border bg-card p-5" aria-label="Plant Points balance">
           <p className="flex items-center gap-2 text-primary"><Sprout className="h-5 w-5" /> Plant Points</p>
           <p className="mt-1 font-display text-4xl font-bold">{wallet.balance.toLocaleString()}</p>
+          {wallet.version===2 && <p className="mt-2 text-sm text-muted-foreground">{wallet.ticket_eligible} from free activities · {wallet.purchase_points} from purchases</p>}
           {wallet.daily_earned && <p className="mt-2 text-sm text-muted-foreground">You checked in today.</p>}
           {wallet.action_waiting && <p className="mt-2 text-sm font-semibold text-primary">You have a reward update to review.</p>}
         </section>
