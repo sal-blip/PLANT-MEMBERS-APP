@@ -41,6 +41,34 @@ The old four-ticket rule came from the original set of activities. Each enabled 
 - The preview also contains unused visit proof routes. The UI makes no proof requests. Plant Drop cannot call the verifier from its server. The signed receipt alternative has only run locally. Confirm the server supplies a verified platform identity in both apps before proceeding.
 - Signed-out requests to the Club balance, check-in, read marker and proof issuance returned 401. The hosted results do not prove a signed-in award. The deployed Club bundle preserved the drawing reference through the sign-in redirect in a simulated guest test. The local browser test confirmed one daily request across a reload. No emails, user changes or production release were requested from the builder.
 
+### Proposed Plant Point redemptions
+
+[Club Rewards preview](https://preview-erblbx.overskill.app/members/rewards) · [Free Plant Drop](https://app.freeplantdrop.com/) · [Winner Wall](https://app.freeplantdrop.com/winners)
+
+The first two proposed rewards are a bonus Plant Drop ticket from free activity points and one eligible plant care guide per month at no additional charge. The other ideas are printable care checklists, premium guide discounts and membership credit. The Club labels these as upcoming. The links open Plant Drop or the library without spending points. No exchange rates, streak bonuses, ticket limits for redemption or monthly reset rules have been approved.
+
+Overskill verified Club preview 1030690. Mobile and desktop simulations using the served bundle checked the wallet, history, links and absence of spending controls. The phone test also covered retry after a failed wallet load. Production and drawing rules remain unchanged.
+
+#### How long would it take?
+
+The following examples start with zero points and one check-in point per Eastern day, without streak awards. These are planning examples only. The app displays no prices.
+
+| Check-ins per week | Points after 4 weeks | Days to earn 5 points, approximately | Days to earn 15 points, approximately |
+| --- | ---: | ---: | ---: |
+| 3 | 12 | 12 | 35 |
+| 5 | 20 | 7 | 21 |
+| 7 | 28 | 5 | 15 |
+
+At five visits a week, a 5-point ticket and a 15-point guide would fit into four weeks together. Someone visiting three times a week would fall short of the guide even without spending on tickets. Test a 12-point guide as an alternative. Confirm guide costs, available titles, monthly period and drawing rules before choosing rates. Model any seven-day or thirty-day streak bonuses separately.
+
+#### Drawing behavior and safeguards
+
+The published entry screen offers the first ticket on entry with a phone number, two more manually claimed at least six hours after the preceding timed claim, and one shared quiz-or-share bonus. The bonus unlocks after entry. Preregistration gives no ticket. The five independent preview opportunities described above are separate.
+
+The admin screen sends the selected drop ID to the server when an admin clicks **Draw winners**. The client documents ticket-weighted selection from phone-eligible entrants, one plant winner and up to five distinct bonus winners depending on configured prizes. A redraw asks for confirmation. The screen reports the eligible ticket and member counts and an 8 a.m. Eastern public reveal. The server implementation, automatic scheduling, actual weighting and notification delivery remain unverified. No draw was run.
+
+Before enabling redemption, verify the same member in both apps and publish the rules for a new drawing. Only points from free activities may affect entries. Keep paid activity and preview points out of the pool. Verify an open draw, eligibility, available balance and duplicate prevention server-side. A failed exchange must leave the balance intact. Test retries, closure during redemption and matching totals between My Tickets and the draw. For the guide, enforce one per member per month, skip already-owned titles and confirm library access before finalizing the debit.
+
 ## Who sees what
 
 | Verified Club context | Q1 preview | Permission boundary |
