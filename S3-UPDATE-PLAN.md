@@ -1,5 +1,9 @@
 # S3 Update Plan
 
+## December 22, 2026 · Free Plant Drop performance
+
+[Loading review and screenshots](FREE-PLANT-DROP-LOADING.md) · Preview only. Check the giveaway photo, preregistration and My Tickets on an installed phone before publishing.
+
 ## December 22, 2026 · Launch Pad performance
 
 [Preview checks and screenshots](LOADING-REVIEW.md) · HousePlant Club preview 1028819 reserves card space, softens loading and reduces duplicate reads. Pending an installed-phone check and publication. [Earlier Jonny pass recap](JONNY-PASS.md).

@@ -7,6 +7,8 @@
 
 ## Release notes
 
+- [Free Plant Drop loading review](FREE-PLANT-DROP-LOADING.md) covers the drawing page, preregistration, My Tickets and Winners.
+
 - [HousePlant Club loading review](LOADING-REVIEW.md) includes phone screenshots, route checks and the Overskill preview results.
 - [Jonny pass recap](JONNY-PASS.md) lists the Club and Free Plant Drop changes and outstanding checks.
 
