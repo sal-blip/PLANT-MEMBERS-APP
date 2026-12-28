@@ -8,6 +8,10 @@ See [production setup, signed-in checks and payment limitations](PRODUCTION.md).
 
 The Club editor now links to live Rewards and Plant Helper. Check the hostname before spending. The dedicated preview keeps its own ledger. The Club builder setting was changed from Overskill Max to Lite. No changes were made to the diagnosis model or Free Plant Drop.
 
+### Publish status at 22:19 UTC
+
+Overskill verified preview **1053060**. The final source comparison and bundle checks passed. The production deploy API rejected publication with HTTP 422, reporting a missing dist bundle. At handoff the public app still served the previous release. Use the [Club editor](https://overskill.com/account/apps/erBlBx/edit) to publish once, then confirm the production version before testing. The two larger jobs used 810 and 1,094 credits. The subsequent payment field correction used 456 on Lite.
+
 ### What was tested
 
 Hosted bundle `index-lP1pLg9P.js` with `PointsStore-CXXrf8i_.js` passed phone and desktop tests with simulated identities and intercepted services. Coverage included the day-seven bonus and refund display, redemption retry after a lost response, checkout retries and failures, delayed settlement and member mismatch. Guide and pack tests used synthetic offers. One guide test timed out during a parallel run and passed on both screens when repeated. Editor links passed both with storage available and with storage denied. The signed-out preview rejected wallet reads, order registration, order sync, checkout and redemption. The repository's 23 offline tests passed.
