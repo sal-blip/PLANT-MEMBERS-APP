@@ -1,0 +1,20 @@
+--- a/src/lib/clubCheckout.ts
++++ b/src/lib/clubCheckout.ts
+@@ -0,0 +1 @@
++import { registerOrder } from './orderRewards'
+@@ -126,0 +128,2 @@
++  await registerOrder(member,token,row.planId,identity.checkoutIntentToken)
++  if(signal.aborted || getAuthToken()!==token || readAttempt())throw Error()
+--- a/src/components/ClubPaymentReturn.tsx
++++ b/src/components/ClubPaymentReturn.tsx
+@@ -0,0 +1 @@
++import { syncOrder } from '@/lib/orderRewards'
+@@ -56 +57,7 @@
+-        if(result.success || !isClaimRetryable(result.reason) || i>0)return
++        if(result.success){
++          if(token && getAuthToken()===token && (!result.planId || result.planId===attempt.link.planId)){
++            void syncOrder(attempt.member,token,receipt)
++          }
++          return
++        }
++        if(!isClaimRetryable(result.reason) || i>0)return

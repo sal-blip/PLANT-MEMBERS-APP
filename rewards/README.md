@@ -1,8 +1,8 @@
 # Plant Points checkout handoff
 
-## December 28 · Points store preview
+## December 28 · Points store
 
-See [points and tokens](commerce/README.md) for the current delivery status and signed-in checks. The sections below describe earlier stages. The earlier publication recommendation covers the daily check-in only. Spending is restricted to the preview.
+See [points and tokens](commerce/README.md) for the current delivery status and signed-in checks. The sections below describe earlier stages. The earlier publication recommendation covers the daily check-in only. The latest managed build separates the live and test ledgers. Confirm the published version and signed-in behavior before announcing availability.
 
 [HousePlant Club Rewards preview](https://preview-erblbx.overskill.app/members/rewards) · [Q1 rules and drawing safeguards](../Q1-RELEASE-PLAN.md#proposed-plant-point-redemptions)
 

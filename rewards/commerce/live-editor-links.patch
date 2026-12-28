@@ -1,0 +1,15 @@
+--- a/src/pages/PlantHelper.tsx
++++ b/src/pages/PlantHelper.tsx
+@@ -414 +414 @@
+-      {editorHost(window.location.hostname) && <a className="flex min-h-12 shrink-0 items-center justify-between gap-2 rounded-xl bg-primary/5 px-3 text-sm font-semibold text-primary" href="https://preview-erblbx.overskill.app/plant-helper" target="_blank" rel="noopener noreferrer">Plant Helper tokens <span>Open test wallet ↗</span></a>}
++      {editorHost(window.location.hostname) && <a className="flex min-h-12 shrink-0 items-center justify-between gap-2 rounded-xl bg-primary/5 px-3 text-sm font-semibold text-primary" href="https://app.houseplantclub.com/plant-helper" target="_blank" rel="noopener noreferrer">Plant Helper tokens <span>Open live Plant Helper ↗</span></a>}
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -73 +73 @@
+-// Keep test balances and sign-in on the dedicated Club preview in that case.
++// Offer an explicit link to the published site. Never forward a session.
+@@ -89,2 +89,2 @@
+-        <p>Your browser blocks sign-in storage inside this editor. Open the Club preview in its own tab to see your test points and redeem a diagnosis token.</p>
+-        <a href="https://preview-erblbx.overskill.app/members/rewards" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground">Open Rewards preview</a>
++        <p>Your browser blocks sign-in storage inside this editor. Open HousePlant Club in a new tab to sign in and use your live Plant Points.</p>
++        <a href="https://app.houseplantclub.com/members/rewards" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground">Open live Rewards</a>

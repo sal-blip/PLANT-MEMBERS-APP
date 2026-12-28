@@ -2,13 +2,25 @@
 
 [Rewards](https://preview-erblbx.overskill.app/members/rewards) · [Plant Helper](https://preview-erblbx.overskill.app/plant-helper) · [Care Library](https://preview-erblbx.overskill.app/members/courses)
 
-## Production handoff
+## Latest Rewards integration
+
+See [production setup, signed-in checks and payment limitations](PRODUCTION.md). The latest Overskill build includes separate production records, 50-point Plant Helper redemption and a merchant payment verification path. The 100-point membership bonus needs private merchant settings and a verified transaction. The point pack and product catalogs are empty.
+
+The Club editor now links to live Rewards and Plant Helper. Check the hostname before spending. The dedicated preview keeps its own ledger. The Club builder setting was changed from Overskill Max to Lite. No changes were made to the diagnosis model or Free Plant Drop.
+
+### What was tested
+
+Hosted bundle `index-lP1pLg9P.js` with `PointsStore-CXXrf8i_.js` passed phone and desktop tests with simulated identities and intercepted services. Coverage included the day-seven bonus and refund display, redemption retry after a lost response, checkout retries and failures, delayed settlement and member mismatch. Guide and pack tests used synthetic offers. One guide test timed out during a parallel run and passed on both screens when repeated. Editor links passed both with storage available and with storage denied. The signed-out preview rejected wallet reads, order registration, order sync, checkout and redemption. The repository's 23 offline tests passed.
+
+These checks do not establish live member balances, payment settlement, refund handling, delivery of a guide or a successful diagnosis. Use a staff account for the first live check. No purchase or AI diagnosis was submitted by these tests.
+
+## Earlier production handoff
 
 Production release **1052605** on December 28 at 20:40 UTC serves `index-DHv7Sy5u.js` and `PointsStore-XpKZ50pi.js`. The previous 20:31 release restricted the interface to the preview host. The new interface checks the store on both published domains and keeps daily check-ins independent. A missing store shows a closed message. A malformed balance, invalid session or failed read cannot authorize a debit.
 
 The API publish attempt returned HTTP 422 for a missing release bundle. Overskill then completed a separate production publish. The homepage, [Rewards](https://app.houseplantclub.com/members/rewards) and [Plant Helper](https://app.houseplantclub.com/plant-helper) served the same release. Production files passed mobile and desktop tests with **simulated** accounts including an unavailable store, rejection of preview balances, and retry after a lost response. Live signed-out wallet, store and case requests returned HTTP 401. No signed-in production redemption or AI request was performed.
 
-The production interface expects a signed-in member match, the server's explicit `environment: "production"` and a valid `helper-1` quote. Production ignores preview responses, guide offers, point packs and payment links. Publishing the interface by itself cannot enable token delivery. The [managed server request](PRODUCTION.md) is prepared for a staff test once the workspace has credits. It has not been submitted.
+The production interface expects a signed-in member match, the server's explicit `environment: "production"` and a valid `helper-1` quote. Production ignores preview responses, guide offers, point packs and payment links. Publishing the interface by itself cannot enable token delivery. The [managed server request](PRODUCTION.md) was subsequently submitted.
 
 ### Editor visibility
 
@@ -19,9 +31,9 @@ Overskill verified editor build 1052625. The dashboard, Rewards and Plant Helper
 | Capability | Status |
 | --- | --- |
 | Check-ins | The existing Rewards v2 service awards 10 points per Eastern day, plus 30 on every seventh consecutive day. The preview and production use separate records. |
-| Points to diagnoses | The managed preview implements one extra diagnosis for 50 **test** points. This is a trial price. Five daily check-ins cover one token, seven consecutive days cover two. The production price is undecided. |
-| Plant Helper | The preview uses the existing free allowance first. Overskill reports reserving an extra token before the AI call and consuming it on a saved diagnosis. Confirm this with a signed-in account before rollout. Monthly plan refills remain outside this change. |
-| Paid orders | The proposed 100 points per eligible verified paid order are off. Free orders, point packs and point redemptions should earn no purchase bonus. |
+| Points to diagnoses | The managed preview implements one extra diagnosis for 50 **test** points. This is a trial price. Five daily check-ins cover one token, seven consecutive days cover two. The managed production code also quotes 50 points, pending a signed-in test. |
+| Plant Helper | The updated server uses the existing free allowance first. Overskill reports reserving an extra token before the AI call and consuming it on a saved diagnosis. Confirm this with a signed-in account before rollout. Monthly plan refills remain outside this change. |
+| Paid orders | The new handlers target +100 for a verified first purchase of a paid Founders plan. The Whop payment-read secret and delivery verification are still required. Free orders, point packs and point redemptions should earn no purchase bonus. |
 | Buy points | Pack list empty. No new Whop variants, checkout sessions, prices or charges. The preview checkout handler rejects unsupported requests. |
 | Guides and other products | Only server-quoted items with a verified delivery adapter may appear. No active product offers. Existing cash checkout and ownership sync continue separately. A third-party shop link does not grant Club fulfillment authority. |
 | Giveaways | Purchased and purchase-earned points never count toward tickets. No ticket redemption or drawing change. |
@@ -61,5 +73,5 @@ The local modules here are contracts and tests, **not installed payment handlers
 - Agree on pack sizes, prices, which ordinary purchases earn points, refunds after spending, and whether a guide's monthly free limit also applies to points purchases. Check real diagnosis cost before fixing rates.
 - Configure an isolated Whop sandbox merchant and one-time point variants. Use a private server intent per member, pack and request. Persist the configuration before releasing the checkout link. The request format in whopSandbox.mjs follows @whop/sdk 2.8.1.
 - Verify signed payment and reversal notifications, re-fetch current payment state, map an immutable member link and normalize the provider data for paymentSource.mjs. Supply a trusted monotonic revision. Reconcile missed notifications. A refund after spending needs a hold or debt rule that cannot convert purchase credits into ticket eligibility. Do not use an email match or checkout return.
-- Connect the managed private ledger to this payment source once. Never run a parallel member wallet. Keep the production purchase switch off until all reversal cases pass.
+- Validate payment matching against a confirmed order and validate reversals before promoting purchase rewards. The managed server uses its own private journal alongside the wallet.
 - Configure SKU-level point costs, fulfillment permissions, ownership, stock, shipping and tax rules. Use the delivery protocol in fulfillment.mjs for supported integrations. Reserve atomically, require proof of delivery, finalize once or release on verified failure. A pending invitation, generated coupon or outbound affiliate link is not delivery. Unsupported products remain unavailable for points.

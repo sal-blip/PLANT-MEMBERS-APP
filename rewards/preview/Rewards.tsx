@@ -2,7 +2,7 @@ import { editorHost } from '@/lib/clubCheckout'
 import { PointsStore } from '@/components/PointsStore'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { dailyPoints, streakBonus, purchasePoints, ticketPrice } from '@/lib/rewardRules'
+import { dailyPoints, streakBonus, ticketPrice } from '@/lib/rewardRules'
 import { PLANT_DROP_HOME_URL } from '@/hooks/usePlantDrop'
 import { ArrowRight, Award, BookOpen, Sprout, Ticket } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -25,10 +25,6 @@ function EarningPlan({ completed }: { completed?: number }) {
       </ol>
       {completed !== undefined && <p className="mb-2 text-sm font-semibold">{progress===7 ? 'Seven days complete! Your 30-point bonus is included.' : progress+' of 7 days toward the next bonus'}</p>}
       <p className="text-sm text-muted-foreground">A new day starts at midnight Eastern. Miss a day and your streak restarts, but you keep your points.</p>
-      {location.hostname!=='preview-erblbx.overskill.app' && <div className="mt-4 border-t pt-4">
-        <h3 className="font-semibold">Coming soon · {purchasePoints} points per purchase</h3>
-        <p className="mt-1 text-sm text-muted-foreground">Verified paid orders in the app or on our Whop store will earn points for guides and perks. Purchase points can’t be used for drawing tickets.</p>
-      </div>}
     </section>
   )
 }
@@ -37,7 +33,7 @@ function PlannedRewards() {
   return (
     <section aria-labelledby="reward-options" className="space-y-3">
       <h2 id="reward-options" className="font-display text-2xl font-bold">Coming soon to Rewards</h2>
-      <p className="text-sm text-muted-foreground">Ticket and monthly guide redemptions are still in development.</p>
+      <p className="text-sm text-muted-foreground">Only points earned from free activities can count toward drawing tickets.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <article className="flex flex-col rounded-2xl border border-primary/20 bg-primary/5 p-5">
           <Ticket aria-hidden className="mb-3 size-6 text-primary" />
@@ -89,12 +85,12 @@ export default function Rewards() {
       <h1 className="flex items-center gap-2 font-display text-3xl font-bold"><Award className="h-7 w-7 text-amber-500" /> Rewards</h1>
       {editor && <section className="garden-tile space-y-3 rounded-2xl border bg-card p-5" aria-label="Spend Plant Points">
         <h2 className="font-display text-xl font-semibold">Spend Plant Points</h2>
-        <p>Try one extra Plant Helper diagnosis for 50 test points. The editor doesn’t share the test wallet. Open the Club preview and sign in to check your balance or redeem points.</p>
-        <a className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground" href="https://preview-erblbx.overskill.app/members/rewards" target="_blank" rel="noopener noreferrer">Open Rewards preview <ArrowRight className="ml-2 size-4" aria-hidden /></a>
+        <p>Your live Plant Points are in HousePlant Club. Open Rewards to see your balance and exchange points for Plant Helper tokens. You may need to sign in.</p>
+        <a className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground" href="https://app.houseplantclub.com/members/rewards" target="_blank" rel="noopener noreferrer">Open live Rewards <ArrowRight className="ml-2 size-4" aria-hidden /></a>
       </section>}
       {test && (status!=='ready' || wallet?.version!==2) && <section className="rounded-2xl border bg-card p-5">
         <h2 className="font-display text-xl font-semibold">Spend Plant Points</h2>
-        <p>A Plant Helper token covers one extra diagnosis. The offer opens when your test balance is verified.</p>
+        <p>A Plant Helper token covers one extra diagnosis. Please wait while we check your balance.</p>
       </section>}
       {!editor && status === 'planned' && <div className="garden-tile rounded-2xl border bg-card p-5">
         <h2 className="font-display text-xl font-semibold">Plant Points are planned</h2>
@@ -103,7 +99,7 @@ export default function Rewards() {
       {status === 'loading' && <p role="status">Checking your points…</p>}
       {status === 'error' && <div role="status">Rewards couldn’t load. <Button size="sm" variant="outline" onClick={() => void refresh()}>Try again</Button></div>}
       {status === 'ready' && wallet && <>
-        {location.hostname==='preview-erblbx.overskill.app' && <p className="text-sm text-muted-foreground">{wallet.streak === undefined ? 'Original test balance. Full check-in history is unavailable for the streak preview.' : 'Preview balance based on your test check-ins.'}</p>}
+        {location.hostname==='preview-erblbx.overskill.app' && <p className="text-sm text-muted-foreground">{wallet.streak === undefined ? 'Preview only · Full check-in history is unavailable.' : 'Preview only · This balance is separate from your live account.'}</p>}
         <section className="garden-tile rounded-2xl border bg-card p-5" aria-label="Plant Points balance">
           <p className="flex items-center gap-2 text-primary"><Sprout className="h-5 w-5" /> Plant Points</p>
           <p className="mt-1 font-display text-4xl font-bold">{wallet.balance.toLocaleString()}</p>

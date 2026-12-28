@@ -14,12 +14,14 @@ export const storePreview = location.hostname==='preview-erblbx.overskill.app'
 export const storeLive = ['app.houseplantclub.com','plantcare-members-community.overskill.app'].includes(location.hostname)
 export const storeHost = storePreview || storeLive
 export class RedemptionClosed extends Error {}
+export class RefreshQuote extends Error {}
 async function send(path:string,auth:string,signal:AbortSignal,data?:object) {
   if(!storeHost || !auth || getAuthToken()!==auth) throw Error('Session changed')
   const res=await fetch('/api/rewards/'+path,{cache:'no-store',redirect:'error',signal,
     headers:{Authorization:'Bearer '+auth,Accept:'application/json',...(data?{'Content-Type':'application/json'}:{})},
     ...(data?{method:'POST',body:JSON.stringify(data)}:{})})
   if (storeLive && path==='store' && (res.status===404 || (res.ok && res.headers.get('content-type')?.includes('text/html')))) throw new RedemptionClosed()
+  if (data && [402,409].includes(res.status)) throw new RefreshQuote()
   if(!res.ok || !res.headers.get('content-type')?.includes('application/json')) throw Error('Unavailable')
   const value=await res.json()
   if(getAuthToken()!==auth || signal.aborted) throw Error('Session changed')
@@ -37,8 +39,9 @@ export async function getStore(member:string,auth:string,signal:AbortSignal):Pro
   // A production debit requires a production wallet. Never use a test quote on a live host.
   if(storeLive){
     if(s.environment!=='production') throw new RedemptionClosed()
-    // Cash packs and product fulfillment have independent release checks.
-    return {...s, offers:s.offers.filter(o=>o.kind==='token' && o.sku==='helper-1'), packs:[], orders_enabled:false}
+    // The managed store publishes the catalog only after fulfillment is connected.
+    // Keep unknown token types out of the one-diagnosis flow.
+    return {...s,offers:s.offers.filter(o=>o.kind!=='token' || o.sku==='helper-1')}
   }
   if(s.environment && s.environment!=='preview') throw Error('Invalid store environment')
   return s
@@ -48,7 +51,8 @@ export async function getStore(member:string,auth:string,signal:AbortSignal):Pro
 // A checkout return URL, including status=succeeded, never awards anything.
 export async function requestReward(store:Store,item:RewardOffer|PointPack,auth:string,id:string) {
   const redeem='kind' in item
-  if(storeLive && (store.environment!=='production' || !redeem || item.kind!=='token' || item.sku!=='helper-1')) throw Error('Offer unavailable')
+  if(storeLive && store.environment!=='production') throw new RedemptionClosed()
+  if (redeem ? !store.offers.includes(item) || store.balance<item.points : !store.packs.includes(item)) throw Error('Offer unavailable')
   const result=await send(redeem?'redeem':'checkout',auth,AbortSignal.timeout(15000),{
     sku:item.sku,request_id:id,...(redeem?{expected_balance:store.balance,expected_points:item.points}:{expected_cents:item.cents})
   })
@@ -59,6 +63,6 @@ export async function requestReward(store:Store,item:RewardOffer|PointPack,auth:
     return {status:'fulfilled'} as const
   }
   const url=new URL(result.url)
-  if(!['https://whop.com','https://sandbox.whop.com'].includes(url.origin) || url.username || url.password || !url.pathname.startsWith('/checkout/'))throw Error('Invalid checkout')
+  if(url.origin!==(storeLive?'https://whop.com':'https://sandbox.whop.com') || url.username || url.password || !url.pathname.startsWith('/checkout/'))throw Error('Invalid checkout')
   return {status:'checkout',url:url.href} as const
 }
