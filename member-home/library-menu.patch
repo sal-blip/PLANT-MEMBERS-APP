@@ -1,0 +1,100 @@
+--- a/src/components/ClubRelease.tsx
++++ b/src/components/ClubRelease.tsx
+@@ -19 +19 @@
+-  const {pathname} = useLocation()
++  const {pathname,search,hash} = useLocation()
+@@ -21,0 +22,9 @@
++  // Guide links saved while the catalog lived on the dashboard should reopen
++  // in the same authenticated library, preserving the item and purchase return.
++  if (/^\/(?:dashboard|launch|members\/success-path)\/?$/i.test(path)) {
++    const params=new URLSearchParams(search)
++    if (/^#school-courses(?:-heading)?$/i.test(hash) || params.get('view')==='mine' ||
++        /^prod_[a-zA-Z0-9]+$/.test(params.get('guide')||'')) {
++      return <Navigate replace to={{pathname:'/members/courses',search}} />
++    }
++  }
+--- a/src/components/EarlyClub.tsx
++++ b/src/components/EarlyClub.tsx
+@@ -21,0 +22 @@
++  ['/members/courses','Plant Care Library', BookOpen],
+@@ -173 +173,0 @@
+-      <Tile to="/members/courses" icon={BookOpen} title="Plant Care Library" copy="Browse guides and find your saved picks."/>
+--- a/src/components/MembersLayout.tsx
++++ b/src/components/MembersLayout.tsx
+@@ -17,0 +18 @@
++  BookOpen,
+@@ -126,0 +128,3 @@
++    </NavLink>
++    <NavLink to="/members/courses" onClick={onNavigate} className={({isActive})=>'flex min-h-11 items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold '+(isActive?'garden-tile bg-primary text-primary-foreground':'border-transparent hover:bg-accent')}>
++      <BookOpen size={19} aria-hidden="true" />Plant Care Library
+--- a/src/components/launch/CareHub.tsx
++++ b/src/components/launch/CareHub.tsx
+@@ -9 +9 @@
+-  const {hash, key, search} = useLocation()
++  const {hash, key} = useLocation()
+@@ -11 +11 @@
+-  const linked=careHash.test(hash) || new URLSearchParams(search).has('guide')
++  const linked=careHash.test(hash)
+@@ -32 +32 @@
+-    // Keep the linked section in view while course and guide data arrive.
++    // Keep the linked section in view while course and activity data arrive.
+--- a/src/components/launch/navigation.ts
++++ b/src/components/launch/navigation.ts
+@@ -17,0 +18,2 @@
++  // The library always has a dedicated main menu link, even without a configured item.
++  if (/^\/members\/courses\/?(?:[?#]|$)/.test(item.route_path || '')) return false
+--- a/src/lib/routeManifest.ts
++++ b/src/lib/routeManifest.ts
+@@ -75 +75 @@
+-  { path: "/members/success-path", label: "Plant Care Library & activities", group: "Members area", requiresAuth: MEMBER },
++  { path: "/members/success-path", label: "Plant care & learning", group: "Members area", requiresAuth: MEMBER },
+--- a/src/pages/MembersSuccessPath.tsx
++++ b/src/pages/MembersSuccessPath.tsx
+@@ -4 +3,0 @@
+-import { PlantCareLibrary } from '@/components/PlantCareLibrary'
+@@ -17 +15,0 @@
+-const coursePath = (slug: string) => '/members/courses/' + encodeURIComponent(slug)
+@@ -20 +17,0 @@
+-  published: Course[] | null
+@@ -87,4 +83,0 @@
+-    <section id="school-courses" aria-labelledby="school-courses-heading" className="scroll-mt-24 space-y-3">
+-      <h2 id="school-courses-heading" className="font-display text-2xl font-semibold">Plant Care Library</h2>
+-      <PlantCareLibrary />
+-    </section>
+@@ -137 +130 @@
+-        setCourseState({ published, progress: published.length > 0 ? null : [], failed: false })
++        setCourseState({ progress: published.length > 0 ? null : [], failed: false })
+@@ -140 +133 @@
+-        if (active) setCourseState({ published, ...activity })
++        if (active) setCourseState(activity)
+@@ -142 +135 @@
+-      .catch(() => { if (active) setCourseState({ published: null, progress: [], failed: true }) })
++      .catch(() => { if (active) setCourseState({ progress: [], failed: true }) })
+@@ -146,3 +138,0 @@
+-  const suggestedCourses = new Set(steps.filter(step => step.target_type === 'course').map(step => step.target_value.trim()))
+-  const courses = [...(courseState?.published || [])].sort((left, right) =>
+-    Number(suggestedCourses.has(right.slug)) - Number(suggestedCourses.has(left.slug)))
+@@ -206,23 +195,0 @@
+-      <section id="school-courses" aria-labelledby="school-courses-heading" className="scroll-mt-24 space-y-3">
+-        <h2 id="school-courses-heading" className="font-display text-2xl font-semibold">Plant Care Library</h2>
+-        {courseState?.failed && courseState.published === null && (
+-          <p className="text-sm text-muted-foreground">
+-            In-app courses couldn’t load. <button type="button" onClick={retryCourses} className="font-semibold text-primary underline">Try again</button>
+-          </p>
+-        )}
+-        {courses.length > 0 && (
+-          <div className="space-y-2">
+-            <h3 className="text-sm font-semibold">In-app courses</h3>
+-            <ul className="space-y-2">
+-              {courses.map(course => (
+-                <li key={String(course.id)}>
+-                  <Link to={coursePath(course.slug)} className="garden-tile flex items-center justify-between gap-2 rounded-xl border bg-card p-4 font-semibold hover:border-primary/50">
+-                    {course.title} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+-                  </Link>
+-                </li>
+-              ))}
+-            </ul>
+-          </div>
+-        )}
+-        <PlantCareLibrary />
+-      </section>

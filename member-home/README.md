@@ -1,16 +1,31 @@
 # HousePlant Club member home
 
-The name is **HousePlant Club**, with a capital H, P and C and a single space before Club. The member home keeps the existing dashboard address. It preserves the Launch Pad cards, their order and their actions. The former Club sections follow them under **Plant care & learning**. No accordion or second home page is needed.
+The member home keeps the original Launch Pad address and uses the name **HousePlant Club**.
 
-- [Start of the dashboard](https://preview-erblbx.overskill.app/dashboard)
-- [Jump straight to the added sections](https://preview-erblbx.overskill.app/dashboard#plant-care)
-- [Library](https://preview-erblbx.overskill.app/dashboard#school-courses)
+- [Member home in Overskill preview](https://preview-erblbx.overskill.app/dashboard)
+- [Plant Care Library](https://preview-erblbx.overskill.app/members/courses)
+- [Rewards](https://preview-erblbx.overskill.app/members/rewards)
+- [Plant care and learning](https://preview-erblbx.overskill.app/dashboard#plant-care)
 - [Learning paths](https://preview-erblbx.overskill.app/dashboard#learning-paths)
 
-Sign in to see the dashboard. The full view includes course progress, care activities including the fungus gnat care plan, the Plant Care Library with saved guides, and the learning paths section with practice tools. Learning paths are still marked as planned. Limited preview shows the same sections with Plant Answers and the library available. It keeps courses and restricted practice tools behind their existing access rules.
+## Home and menu changes
 
-The older /launch and /members/success-path links still resolve. The latter jumps to the added sections, including targeted links to individual sections. The main cards start loading first. Activities load automatically or immediately for a direct link.
+Sign in to see the dashboard. In the full member view, Community sits immediately under Plant Weather. The dismissible What’s Coming notice sits directly above the membership card and respects prior dismissals. The separate community invitation remains configurable. The Plant Points card is off the dashboard in both layouts. Members can still check their balance and streak through Rewards.
 
-The [frontend patch](houseplant-club.patch) follows the [Whop release](../plant-helper/README.md) at production build 1053160. It applies with `git apply --unidiff-zero` against that export. No payments, server handlers, enrollment rules or Free Plant Drop files are part of this change.
+The phone and desktop menus now open Plant Care Library directly below HousePlant Club. The library includes Browse, My Library, guide previews and search. The dashboard keeps progress, care activities and learning paths. It skips the library catalog request. Limited accounts retain their existing activity restrictions.
 
-Overskill verified preview build 1053210. Phone and desktop checks with simulated full and limited accounts passed for the heading, single menu link, order of cards, activity shortcut, guide search and old section links. [Phone view of the new sections](mobile.png) uses a simulated full account. The production site still requires publication.
+Old /launch and /members/success-path links still work. Saved dashboard links targeting #school-courses or a specific guide now open the signed-in library, preserving guide and My Library query parameters.
+
+## Audit and verification
+
+[One-page home audit](HousePlant-Club-home-audit.pdf) compares a simulated returning Bronze member at 390 × 844 and 1440 × 844 using the public 32-guide catalog. The dashboard shrank from 15,158 to 4,405 pixels on phone and from 7,489 to 3,481 on desktop. These are layout measurements, not load-time measurements. Moving the full plan comparison, consolidating care activities and removing the extra community invitation remain suggestions.
+
+The preview checks cover the full and limited member views with simulated accounts on phone and desktop. They check card order where applicable, Rewards navigation, zero catalog requests on the home page, one library menu link, all 32 guides, search, My Library, guide previews and old links. No purchases, balances, permissions or Free Plant Drop files changed.
+
+## Release history
+
+Apply the frontend patches in sequence with `git apply --unidiff-zero` from the corresponding source export.
+
+1. [Combined member home](houseplant-club.patch) followed the [Whop release](../plant-helper/README.md) at build 1053160. Preview 1053210 was followed by production 1053215. [Earlier phone layout](mobile.png) shows the inline catalog before cleanup.
+2. [Library menu](library-menu.patch) follows production 1053215. Overskill verified preview 1053343.
+3. [Dashboard order and points card removal](home-order.patch) follows preview 1053343. Overskill verified preview 1053361. Publication is manual.

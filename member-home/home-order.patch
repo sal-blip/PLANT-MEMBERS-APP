@@ -1,0 +1,35 @@
+--- a/src/components/EarlyClub.tsx
++++ b/src/components/EarlyClub.tsx
+@@ -157 +156,0 @@
+-  const {wallet,status}=useRewards()
+@@ -173 +171,0 @@
+-      <Tile to="/members/rewards" icon={Award} title="Rewards" gold copy={wallet ? wallet.balance+(wallet.balance===1?' test point · ':' test points · ')+(wallet.daily_earned?'Checked in today':'View activity') : status==='planned'?'Daily check-ins are coming soon.':status==='loading'?'Checking your balance…':'Check your rewards status.'}/>
+--- a/src/pages/Dashboard.tsx
++++ b/src/pages/Dashboard.tsx
+@@ -2,2 +1,0 @@
+-import { editorHost } from '@/lib/clubCheckout'
+-import { useRewards } from '@/hooks/useRewards'
+@@ -16,2 +14,2 @@
+-import { useNavigate, Link } from 'react-router-dom'
+-import { Users, ArrowRight, X, Award } from 'lucide-react'
++import { useNavigate } from 'react-router-dom'
++import { Users, ArrowRight, X } from 'lucide-react'
+@@ -26 +23,0 @@
+-  const {wallet,status:rewardStatus}=useRewards()
+@@ -52,0 +50 @@
++      <CommunityWindow />
+@@ -54,9 +51,0 @@
+-      {(rewardStatus!=='planned' || editorHost(location.hostname)) && <Link to="/members/rewards" className="garden-tile flex min-h-20 items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-sm focus-visible:ring-2 focus-visible:ring-ring">
+-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300"><Award aria-hidden className="size-6"/></span>
+-        <span className="min-w-0 flex-1">
+-          <span className="block font-display text-lg font-bold">{wallet ? wallet.balance.toLocaleString()+' Plant Points' : 'Plant Points'}</span>
+-          <span className="block text-sm text-muted-foreground">{editorHost(location.hostname) ? 'Open Rewards · Plant Helper tokens' : wallet ? (wallet.daily_earned ? 'Checked in today' : 'View activity') +
+-            (wallet.streak ? ' · '+wallet.streak+'-day streak' : '') : rewardStatus==='loading' ? 'Checking your points…' : 'Open Rewards to try again'}</span>
+-        </span>
+-        <ArrowRight aria-hidden className="size-5 shrink-0"/>
+-      </Link>}
+@@ -65,0 +55 @@
++      <ContinueCard />
+@@ -67,2 +56,0 @@
+-      <CommunityWindow />
+-      <ContinueCard />
