@@ -1,11 +1,13 @@
 # Plant Helper
 
-## December 28 · Whop packs and Houseplantclub home
+## December 28 · Whop packs and HousePlant Club home
+
+See the [updated member home](../member-home/README.md) for the subsequent inline layout and naming correction.
 
 This release supersedes the browser-only token packs and the previous one-use server restriction. Overskill project `erBlBx` contains the new managed handlers. The owner published production build 1053160 on December 28. The public app serves the same main bundle as verified preview 1053153. The three chargeable products already exist. No real transaction or AI diagnosis was submitted during preparation.
 
 - [Plant Helper](https://app.houseplantclub.com/plant-helper) has one balance and a Buy Tokens control. Checkout runs on production only. The editor and preview can show the offer without taking payment. Unlimited members see their allowance instead of an upsell.
-- [Houseplantclub](https://app.houseplantclub.com/dashboard) combines Launch Pad with the former member Club page. Expand Plant Care Library & activities for guides and progress. This defers loading the full library and course data. Limited preview keeps the library only. The former `/launch` and `/members/success-path` addresses still work. The latter opens the activities section. The public homepage and Free Plant Drop are unchanged.
+- [HousePlant Club](https://app.houseplantclub.com/dashboard) combines Launch Pad with the former member Club page. In the original release, expand Plant Care Library & activities for guides and progress. This defers loading the full library and course data. Limited preview keeps the library only. The former `/launch` and `/members/success-path` addresses still work. The latter opens the activities section. The public homepage and Free Plant Drop are unchanged.
 - The [source patch](whop-and-home.patch) contains the frontend delta against the previous member logo release. Apply with `git apply --unidiff-zero` to that export only. Server code is managed in Overskill separately.
 
 ### Production products
@@ -28,7 +30,7 @@ The platform returns at most 50 grants. The app stops starting pack sales at 49,
 
 The three live checkout sessions matched the plan, product, USD price and Club return URL. Whop reported no renewal or trial. Signed-out case reads were rejected. Phone and desktop checks use simulated signed-in accounts and Whop responses. They cover the three packs, repeat orders, all tier displays, mismatch and price failures, a delayed grant, redirect recovery, a duplicate reload and the merged home. Real billing, repeat grant IDs, post-payment crediting and the AI debit remain owner tests. Lite used 99 credits to create products and 456 for the managed backend.
 
-1. Refresh the installed app and confirm the new Houseplantclub home is visible.
+1. Refresh the installed app and confirm the new HousePlant Club home is visible.
 2. Sign in as a Bronze test member. Record the free try and extra balance. Open Buy Tokens and choose the five-token pack. Confirm the one-time $1.99 USD price and any tax. Only proceed if willing to pay.
 3. Verify exactly five extra tokens after checkout, after reload and after signing in again. On pending verification, use Check again and keep the receipt. Do not pay again.
 4. Use a new diagnosis after any introductory and monthly allowance. Verify a single decrement. A follow-up must leave the count unchanged.

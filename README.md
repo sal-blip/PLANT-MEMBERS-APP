@@ -11,7 +11,7 @@
 - [Member plans and permissions](membership/review/README.md) maps roles, access and the lifetime upgrade risk.
 
 - [Plant Points and checkout handoff](rewards/README.md) covers server check-ins, the publish checklist and pending payment verification.
-- [Plant Helper](plant-helper/README.md) covers the Whop token packs, monthly allowances, combined Houseplantclub home and live test checklist.
+- [Plant Helper](plant-helper/README.md) covers the Whop token packs, monthly allowances, combined [HousePlant Club home](member-home/README.md) and live test checklist.
 
 - [Free Plant Drop loading review](FREE-PLANT-DROP-LOADING.md) covers the drawing page, preregistration, My Tickets and Winners.
 

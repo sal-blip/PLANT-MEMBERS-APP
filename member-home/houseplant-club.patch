@@ -1,0 +1,538 @@
+--- a/src/components/ClubInvitation.tsx
++++ b/src/components/ClubInvitation.tsx
+@@ -73 +73 @@
+-   <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Your Houseplantclub brings your guide library, shopping offers and the next Free Plant Drop together. Come back to the same account when your plant changes.</p>
++   <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Your HousePlant Club brings your guide library, shopping offers and the next Free Plant Drop together. Come back to the same account when your plant changes.</p>
+--- a/src/components/ClubPlanReview.tsx
++++ b/src/components/ClubPlanReview.tsx
+@@ -42 +42 @@
+-  const support='mailto:Support@jonnyponics.com?subject='+encodeURIComponent('House Plant Club · '+plan.name+' membership')
++  const support='mailto:Support@jonnyponics.com?subject='+encodeURIComponent('HousePlant Club · '+plan.name+' membership')
+--- a/src/components/ClubUpgrade.tsx
++++ b/src/components/ClubUpgrade.tsx
+@@ -34 +34 @@
+-  const support = 'mailto:Support@jonnyponics.com?subject=' + encodeURIComponent('House Plant Club · ' + from + ' to ' + to + ' upgrade')
++  const support = 'mailto:Support@jonnyponics.com?subject=' + encodeURIComponent('HousePlant Club · ' + from + ' to ' + to + ' upgrade')
+--- a/src/components/CommunityChrome.tsx
++++ b/src/components/CommunityChrome.tsx
+@@ -234 +234 @@
+-                Houseplantclub
++                HousePlant Club
+@@ -446 +446 @@
+-                  <LayoutDashboard className="mr-2 h-4 w-4" /> Houseplantclub
++                  <LayoutDashboard className="mr-2 h-4 w-4" /> HousePlant Club
+--- a/src/components/ComparePlanAction.tsx
++++ b/src/components/ComparePlanAction.tsx
+@@ -33 +33 @@
+-const SUPPORT = 'mailto:Support@jonnyponics.com?subject=' + encodeURIComponent('House Plant Club · moving up a pass')
++const SUPPORT = 'mailto:Support@jonnyponics.com?subject=' + encodeURIComponent('HousePlant Club · moving up a pass')
+--- a/src/components/ContinueCard.tsx
++++ b/src/components/ContinueCard.tsx
+@@ -72 +72 @@
+-          setState({ kind: 'done', to: isCheckIn ? PLANT_CHECK_IN_COURSE : '/members/success-path', courseTitle: resume.course_title || '' })
++          setState({ kind: 'done', to: isCheckIn ? PLANT_CHECK_IN_COURSE : '/dashboard#plant-care', courseTitle: resume.course_title || '' })
+@@ -106 +106 @@
+-    <section className="hub-panel school-step flex items-center gap-3" aria-busy="true" aria-label="House Plant Club">
++    <section className="hub-panel school-step flex items-center gap-3" aria-busy="true" aria-label="HousePlant Club">
+@@ -108 +108 @@
+-      <p className="text-sm text-muted-foreground" role="status">Loading your House Plant Club path…</p>
++      <p className="text-sm text-muted-foreground" role="status">Loading your HousePlant Club path…</p>
+@@ -113,2 +113,2 @@
+-    <section className="hub-panel school-step flex items-center justify-between gap-3" aria-label="House Plant Club">
+-      <p role="status">Your House Plant Club path couldn’t load.</p>
++    <section className="hub-panel school-step flex items-center justify-between gap-3" aria-label="HousePlant Club">
++      <p role="status">Your HousePlant Club path couldn’t load.</p>
+@@ -123 +123 @@
+-  let title = 'Explore House Plant Club'
++  let title = 'Explore HousePlant Club'
+@@ -125,2 +125,2 @@
+-  let cta = 'Open House Plant Club'
+-  let to = '/members/success-path'
++  let cta = 'View care activities'
++  let to = '/dashboard#plant-care'
+@@ -154 +154 @@
+-        <h2 className="hub-caption">House Plant Club · {eyebrow}</h2>
++        <h2 className="hub-caption">HousePlant Club · {eyebrow}</h2>
+--- a/src/components/EarlyClub.tsx
++++ b/src/components/EarlyClub.tsx
+@@ -21 +21 @@
+-  ['/dashboard','Houseplantclub', Home],
++  ['/dashboard','HousePlant Club', Home],
+@@ -69 +69 @@
+-        {!home && !helper && <Link className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary" to="/dashboard"><ArrowLeft size={16}/> Houseplantclub</Link>}
++        {!home && !helper && <Link className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary" to="/dashboard"><ArrowLeft size={16}/> HousePlant Club</Link>}
+@@ -141 +141 @@
+-      <button disabled={busy} onClick={()=>last?void finish():setStep(step+1)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#dcf799] px-5 font-bold text-[#113b28]">{last?'Explore Houseplantclub':'Next'} <ArrowRight size={16}/></button>
++      <button disabled={busy} onClick={()=>last?void finish():setStep(step+1)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#dcf799] px-5 font-bold text-[#113b28]">{last?'Explore HousePlant Club':'Next'} <ArrowRight size={16}/></button>
+@@ -161 +161 @@
+-      <h1 className="font-display text-3xl tracking-tight sm:text-4xl">Houseplantclub</h1>
++      <h1 className="font-display text-3xl tracking-tight sm:text-4xl">HousePlant Club</h1>
+@@ -172 +171,0 @@
+-      <div className="col-span-full"><CareHub limited /></div>
+@@ -179,0 +179 @@
++    <CareHub limited />
+--- a/src/components/GuideHandoff.tsx
++++ b/src/components/GuideHandoff.tsx
+@@ -58 +58 @@
+-  return <a className="block p-6 text-primary underline" href="/dashboard?src=plant_drop">Continue to Houseplantclub</a>
++  return <a className="block p-6 text-primary underline" href="/dashboard?src=plant_drop">Continue to HousePlant Club</a>
+--- a/src/components/HousePlantAnswerHandoff.tsx
++++ b/src/components/HousePlantAnswerHandoff.tsx
+@@ -95 +95 @@
+-        <p className="border-t pt-3 font-medium">Join House Plant Club for the full collection and follow-up help.</p>
++        <p className="border-t pt-3 font-medium">Join HousePlant Club for the full collection and follow-up help.</p>
+--- a/src/components/MembersLayout.tsx
++++ b/src/components/MembersLayout.tsx
+@@ -108 +108 @@
+-    <Link to="/dashboard" onClick={onNavigate} aria-label="Houseplantclub home"
++    <Link to="/dashboard" onClick={onNavigate} aria-label="HousePlant Club home"
+@@ -126 +126 @@
+-      <Home size={19} aria-hidden="true" />Houseplantclub
++      <Home size={19} aria-hidden="true" />HousePlant Club
+--- a/src/components/PlantPager.tsx
++++ b/src/components/PlantPager.tsx
+@@ -87 +87 @@
+-      <p className="mt-2 max-w-xl text-sm leading-relaxed">{enabled?body:'Get a daily care tip and play Plant Answers Bingo right here on Houseplantclub. Free, with no emails or push alerts.'}</p>
++      <p className="mt-2 max-w-xl text-sm leading-relaxed">{enabled?body:'Get a daily care tip and play Plant Answers Bingo right here on HousePlant Club. Free, with no emails or push alerts.'}</p>
+--- a/src/components/admin/ContinueCardAdmin.tsx
++++ b/src/components/admin/ContinueCardAdmin.tsx
+@@ -48 +48 @@
+-      toast.success('House Plant Club card saved.')
++      toast.success('HousePlant Club card saved.')
+@@ -59 +59 @@
+-        <CardTitle>House Plant Club card</CardTitle>
++        <CardTitle>HousePlant Club card</CardTitle>
+@@ -61 +61 @@
+-          This card appears below Community on Houseplantclub and follows each member’s progress.
++          This card appears below Community on HousePlant Club and follows each member’s progress.
+@@ -78 +78 @@
+-              Before they finish any lesson. Points to step 1 of House Plant Club and shows that step's title and
++              Before they finish any lesson. Points to step 1 of HousePlant Club and shows that step's title and
+@@ -139 +139 @@
+-            The button takes members to House Plant Club.
++            The button takes members to HousePlant Club.
+--- a/src/components/admin/SuccessPathAdminTab.tsx
++++ b/src/components/admin/SuccessPathAdminTab.tsx
+@@ -1 +1 @@
+-// The "House Plant Club" admin tab: the numbered steps members see on
++// The "HousePlant Club" admin tab: the numbered steps members see on
+@@ -70 +70 @@
+-      setError(errMsg(e, "Couldn't load House Plant Club"))
++      setError(errMsg(e, "Couldn't load HousePlant Club"))
+@@ -117 +117 @@
+-          <CardTitle>House Plant Club</CardTitle>
++          <CardTitle>HousePlant Club</CardTitle>
+@@ -156 +156 @@
+-              No steps yet. Add your first step above. It shows up on the members' House Plant Club page right away.
++              No steps yet. Add your first step above. It shows up on the members' HousePlant Club page right away.
+@@ -245 +245 @@
+-                        <AlertDialogDescription>"{s.title}" will be removed from House Plant Club.</AlertDialogDescription>
++                        <AlertDialogDescription>"{s.title}" will be removed from HousePlant Club.</AlertDialogDescription>
+--- a/src/components/founders/EmbeddedUpsellCard.tsx
++++ b/src/components/founders/EmbeddedUpsellCard.tsx
+@@ -16 +16 @@
+-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Record the affected pots and keep track of new sightings in House Plant Club. The plan is free with your member account.</p>
++      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Record the affected pots and keep track of new sightings in HousePlant Club. The plan is free with your member account.</p>
+--- a/src/components/founders/HolidayBar.tsx
++++ b/src/components/founders/HolidayBar.tsx
+@@ -23 +23 @@
+-          <strong>What’s coming to House Plant Club</strong>
++          <strong>What’s coming to HousePlant Club</strong>
+--- a/src/components/founders/WelcomeTour.tsx
++++ b/src/components/founders/WelcomeTour.tsx
+@@ -13,2 +13,2 @@
+-  { title: 'Explore House Plant Club', text: 'Browse the Plant Care Library and try hands-on activities like the Fungus Gnat Care Plan.', icon: BookOpen },
+-  { title: 'Make Houseplantclub your starting point', text: 'Check your Plant Weather, catch up with Community, or start your first challenge.', icon: Compass },
++  { title: 'Explore HousePlant Club', text: 'Browse the Plant Care Library and try hands-on activities like the Fungus Gnat Care Plan.', icon: BookOpen },
++  { title: 'Make HousePlant Club your starting point', text: 'Check your Plant Weather, catch up with Community, or start your first challenge.', icon: Compass },
+@@ -58 +58 @@
+-          <Button size="sm" asChild><Link to={published ? PLANT_CHECK_IN_PUBLIC : "/members/success-path"} onClick={finish}>{published ? "Explore the first challenge" : "Open House Plant Club"} <ArrowRight className="h-4 w-4" /></Link></Button>
++          <Button size="sm" asChild><Link to={published ? PLANT_CHECK_IN_PUBLIC : "/members/success-path"} onClick={finish}>{published ? "Explore the first challenge" : "Open HousePlant Club"} <ArrowRight className="h-4 w-4" /></Link></Button>
+--- a/src/components/launch/Activity.tsx
++++ b/src/components/launch/Activity.tsx
+@@ -80 +80 @@
+-        <span className="activity-card-heading"><Icon size={16} aria-hidden="true" /><strong className="font-display">{label}</strong><ArrowUpRight size={13} aria-hidden="true" /></span>
++        <span className="activity-card-heading"><Icon size={16} aria-hidden="true" /><strong className="font-display">{label==='House Plant Club'?'HousePlant Club':label}</strong><ArrowUpRight size={13} aria-hidden="true" /></span>
+--- a/src/components/launch/CareHub.tsx
++++ b/src/components/launch/CareHub.tsx
+@@ -1 +1 @@
+-import { lazy, Suspense, useEffect, useState } from 'react'
++import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+@@ -3,3 +3,3 @@
+-import { BookOpen, ChevronDown } from 'lucide-react'
+-const LimitedLibrary = lazy(() => import('@/components/PlantCareLibrary').then(m=>({default:m.PlantCareLibrary})))
+-const MemberActivities = lazy(() => import('@/pages/MembersSuccessPath'))
++
++const Activities = lazy(() => import('@/pages/MembersSuccessPath'))
++const BannerArt = lazy(() => import('./AcademyBannerArt').catch(() => ({default: () => <></>})))
+@@ -8 +7,0 @@
+-// Keep courses and the full catalog off the initial loading path.
+@@ -10,12 +9,33 @@
+-  const {hash, key} = useLocation()
+-  const [expanded,setExpanded] = useState(careHash.test(hash))
+-  useEffect(() => {
+-    if (careHash.test(hash)) setExpanded(true)
+-  }, [hash,key])
+-  useEffect(() => {
+-    if (!expanded || !careHash.test(hash)) return
+-    const jump = () => {
+-      const target=document.getElementById(hash.slice(1))
+-      if (!target) return false
+-      target.scrollIntoView({block:'start'})
+-      return true
++  const {hash, key, search} = useLocation()
++  const section=useRef<HTMLElement>(null)
++  const linked=careHash.test(hash) || new URLSearchParams(search).has('guide')
++  const [ready,setReady]=useState(linked)
++
++  // Give the original dashboard requests a head start. A deep link or fast scroll
++  // loads the sections immediately. No click or expansion is needed.
++  useEffect(()=>{
++    if(ready || linked)return
++    const timer=window.setTimeout(()=>setReady(true),650)
++    const observer=typeof IntersectionObserver==='undefined' ? null :
++      new IntersectionObserver(entries=>{
++        if(entries.some(entry=>entry.isIntersecting))setReady(true)
++      },{rootMargin:'500px'})
++    if(section.current)observer?.observe(section.current)
++    return ()=>{clearTimeout(timer);observer?.disconnect()}
++  },[ready,linked])
++
++  useEffect(()=>{
++    if(!linked)return
++    setReady(true)
++    const root=section.current
++    if(!root || !careHash.test(hash))return
++    // Keep the linked section in view while course and guide data arrive.
++    // Stop as soon as the visitor starts navigating or scrolling on their own.
++    let frame=0
++    const jump=()=>{
++      cancelAnimationFrame(frame)
++      frame=requestAnimationFrame(()=>{
++        const target=document.getElementById(hash.slice(1))
++        const node=target && root.contains(target)?target:root
++        node.scrollIntoView({block:'start',behavior:'instant'})
++      })
+@@ -23,17 +43,30 @@
+-    if (jump()) return
+-    document.getElementById('plant-care')?.scrollIntoView({block:'start'})
+-    const observer=new MutationObserver(()=>{if(jump())observer.disconnect()})
+-    observer.observe(document.getElementById('club-activities')!,{childList:true,subtree:true})
+-    const timer=setTimeout(()=>observer.disconnect(),5000)
+-    return ()=>{clearTimeout(timer); observer.disconnect()}
+-  },[expanded,hash,key])
+-  return <section id="plant-care" className="scroll-mt-24 garden-tile min-w-0 rounded-2xl border bg-card shadow-sm">
+-    <h2><button type="button" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded} aria-controls="club-activities"
+-      className="flex w-full items-center gap-3 rounded-2xl px-4 py-4 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
+-      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary"><BookOpen aria-hidden /></span>
+-      <span className="min-w-0 flex-1"><span className="block font-display text-lg font-bold">Plant Care Library &amp; activities</span>
+-        <span className="block text-sm font-normal text-muted-foreground">{limited?'Browse your plant care guides':'Your guides, course progress and learning paths'}</span></span>
+-      <ChevronDown className={expanded?'rotate-180':''} aria-hidden />
+-    </button></h2>
+-    <div id="club-activities" hidden={!expanded} className="min-w-0 border-t px-3 py-4 sm:px-5">
+-      {expanded && <Suspense fallback={<p role="status">Loading your activities…</p>}>{limited?<LimitedLibrary />:<MemberActivities />}</Suspense>}
++    const resized=new ResizeObserver(jump)
++    resized.observe(root)
++    if(root.parentElement)resized.observe(root.parentElement)
++    const added=new MutationObserver(jump)
++    added.observe(root,{childList:true,subtree:true})
++    const events=['pointerdown','wheel','touchstart','keydown']
++    const stop=()=>{
++      resized.disconnect()
++      added.disconnect()
++      cancelAnimationFrame(frame)
++      clearTimeout(timer)
++      events.forEach(name=>window.removeEventListener(name,stop,true))
++    }
++    const timer=window.setTimeout(stop,4000)
++    events.forEach(name=>window.addEventListener(name,stop,{passive:true,capture:true}))
++    jump()
++    return stop
++  },[linked,hash,key])
++
++  const loading=<p role="status" className="min-h-40 py-4 text-sm text-muted-foreground">Loading your activities…</p>
++  return <section ref={section} id="plant-care" aria-labelledby="plant-care-title" className="min-w-0 scroll-mt-24 space-y-3">
++    <header className="relative isolate flex min-h-[4.25rem] items-center overflow-hidden rounded-xl bg-[#1a2e21] px-3 sm:min-h-[5.25rem] sm:px-5">
++      {(ready||linked) && <Suspense fallback={null}><BannerArt /></Suspense>}
++      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#1a2e21_0%,#1a2e21_28%,transparent_74%)]" />
++      <h2 id="plant-care-title" className="relative py-2 font-display text-[clamp(1.375rem,6vw,1.875rem)] font-semibold tracking-tight text-[#f5f2e8] lg:text-4xl">
++        Plant care &amp; learning
++      </h2>
++    </header>
++    <div id="club-activities" className="min-w-0">
++      {(ready||linked) ? <Suspense fallback={loading}><Activities limited={limited} /></Suspense> : loading}
+--- a/src/components/launch/SchoolProgressCard.tsx
++++ b/src/components/launch/SchoolProgressCard.tsx
+@@ -7 +7 @@
+-type Props = {
++type FullProgress = {
+@@ -12,0 +13 @@
++  limited?: false
+@@ -14,0 +16,2 @@
++
++type Props = FullProgress | {limited:true} & Partial<Record<Exclude<keyof FullProgress,'limited'>,never>>
+@@ -20 +23 @@
+-  courses, progressFailed, retryProgress, gnatStarted, onOpenGnat, children,
++  courses, progressFailed, retryProgress, gnatStarted, onOpenGnat, children, limited=false,
+@@ -38,0 +42 @@
++          {limited && <p className="text-sm text-muted-foreground">Course progress is available in the full Club.</p>}
+@@ -45,2 +49,2 @@
+-          {!progressFailed && (
+-            courses === null ? (
++          {!limited && !progressFailed && (
++            courses == null ? (
+@@ -80 +84,4 @@
+-          <Link to="/members/bti" onClick={onOpenGnat} className={activityClass} aria-label={gnatAction} aria-describedby="school-gnat-title">
++          {limited ? <Link to="/members/community/answers" className={activityClass}>
++            <p className="font-semibold">Plant Answers</p>
++            <span className={actionClass}>Find care advice for your plant <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
++          </Link> : <Link to="/members/bti" onClick={onOpenGnat} className={activityClass} aria-label={gnatAction} aria-describedby="school-gnat-title">
+@@ -90 +97 @@
+-          </Link>
++          </Link>}
+--- a/src/components/launch/SchoolStep.tsx
++++ b/src/components/launch/SchoolStep.tsx
+@@ -11 +11 @@
+-        <h2 className="hub-caption">House Plant Club · {text.eyebrow}</h2>
++        <h2 className="hub-caption">HousePlant Club · {text.eyebrow}</h2>
+--- a/src/lib/clubMembership.ts
++++ b/src/lib/clubMembership.ts
+@@ -24 +24 @@
+-    benefits: ['Lifetime House Plant Club membership with no renewals', 'Future inclusions are still being decided. Individual guides may cost extra.'] },
++    benefits: ['Lifetime HousePlant Club membership with no renewals', 'Future inclusions are still being decided. Individual guides may cost extra.'] },
+--- a/src/lib/community.ts
++++ b/src/lib/community.ts
+@@ -1 +1 @@
+-// House Plant Club — shared domain helpers.
++// HousePlant Club — shared domain helpers.
+@@ -710 +710 @@
+-        title: 'House Plant Club',
++        title: 'HousePlant Club',
+--- a/src/lib/continueCard.ts
++++ b/src/lib/continueCard.ts
+@@ -16 +16 @@
+-    title: 'Step 1 of House Plant Club',
++    title: 'Step 1 of HousePlant Club',
+@@ -24,2 +24,2 @@
+-    subtitle: 'See what comes next in House Plant Club.',
+-    button: 'Open House Plant Club',
++    subtitle: 'See what comes next in HousePlant Club.',
++    button: 'Open HousePlant Club',
+@@ -30 +30 @@
+-  return typeof v === 'string' ? v.replace(/plant academy/gi, 'House Plant Club') : fallback
++  return typeof v === 'string' ? v.replace(/\b(?:plant academy|house\s*plant\s*club)\b/gi, 'HousePlant Club') : fallback
+--- a/src/lib/courses.ts
++++ b/src/lib/courses.ts
+@@ -1 +1 @@
+-// Courses and House Plant Club activities — typed fetch helpers.
++// Courses and HousePlant Club activities — typed fetch helpers.
+@@ -150 +150 @@
+-  if (!res.ok) await _throw(res, "Couldn't load House Plant Club activities")
++  if (!res.ok) await _throw(res, "Couldn't load HousePlant Club activities")
+@@ -357 +357 @@
+-  if (!res.ok) await _throw(res, "Couldn't load House Plant Club activities")
++  if (!res.ok) await _throw(res, "Couldn't load HousePlant Club activities")
+--- a/src/lib/funnel.ts
++++ b/src/lib/funnel.ts
+@@ -53 +53 @@
+-    now: 'You can start the free fungus gnat care plan in House Plant Club today.',
++    now: 'You can start the free fungus gnat care plan in HousePlant Club today.',
+--- a/src/lib/membersArea.ts
++++ b/src/lib/membersArea.ts
+@@ -1 +1 @@
+-// House Plant Club — members-area shared config helpers.
++// HousePlant Club — members-area shared config helpers.
+@@ -56 +56 @@
+-  brand_name: 'House Plant Club',
++  brand_name: 'HousePlant Club',
+--- a/src/lib/plantAnswers.ts
++++ b/src/lib/plantAnswers.ts
+@@ -73 +73 @@
+-    headline: 'Join House Plant Club',
++    headline: 'Join HousePlant Club',
+--- a/src/lib/routeManifest.ts
++++ b/src/lib/routeManifest.ts
+@@ -35 +35 @@
+-  { path: "/launch", label: "Houseplantclub", group: "Members area", requiresAuth: MEMBER },
++  { path: "/launch", label: "HousePlant Club", group: "Members area", requiresAuth: MEMBER },
+--- a/src/lib/shop.ts
++++ b/src/lib/shop.ts
+@@ -149 +149 @@
+-      tagline: 'A digital resource from House Plant Club.',
++      tagline: 'A digital resource from HousePlant Club.',
+--- a/src/pages/AdminMemberDetail.tsx
++++ b/src/pages/AdminMemberDetail.tsx
+@@ -385 +385 @@
+-        <Stat label="House Plant Club" value={(sp.completed ?? 0) + ' of ' + (sp.total ?? 0) + ' steps'} />
++        <Stat label="HousePlant Club" value={(sp.completed ?? 0) + ' of ' + (sp.total ?? 0) + ' steps'} />
+--- a/src/pages/AdminPlantAnswers.tsx
++++ b/src/pages/AdminPlantAnswers.tsx
+@@ -1037 +1037 @@
+-                  Select a guide or show the library collection. Every public answer also invites readers to join House Plant Club.
++                  Select a guide or show the library collection. Every public answer also invites readers to join HousePlant Club.
+--- a/src/pages/BlackFriday.tsx
++++ b/src/pages/BlackFriday.tsx
+@@ -62 +62 @@
+-              Try a plant care tip, save guides in your free Bronze library and check the next Plant Drop from your Houseplantclub.
++              Try a plant care tip, save guides in your free Bronze library and check the next Plant Drop from your HousePlant Club.
+--- a/src/pages/Dashboard.tsx
++++ b/src/pages/Dashboard.tsx
+@@ -51 +51 @@
+-      <h1 className="font-display text-2xl font-bold tracking-tight">Houseplantclub</h1>
++      <h1 className="font-display text-2xl font-bold tracking-tight">HousePlant Club</h1>
+@@ -54 +53,0 @@
+-      <CareHub />
+@@ -103,0 +103 @@
++      <CareHub />
+--- a/src/pages/Founders.tsx
++++ b/src/pages/Founders.tsx
+@@ -21 +21 @@
+-  Bronze: 'Save a guide, browse Shop Discounts and follow the next Plant Drop from your Houseplantclub. You can read Plant Answers right now.',
++  Bronze: 'Save a guide, browse Shop Discounts and follow the next Plant Drop from your HousePlant Club. You can read Plant Answers right now.',
+--- a/src/pages/FoundersAccount.tsx
++++ b/src/pages/FoundersAccount.tsx
+@@ -134 +134 @@
+-            <Link className="underline" to="/dashboard">Open Houseplantclub</Link>
++            <Link className="underline" to="/dashboard">Open HousePlant Club</Link>
+@@ -211 +211 @@
+-          <Link to="/dashboard" className="font-semibold text-primary underline underline-offset-4">Go to Houseplantclub</Link>
++          <Link to="/dashboard" className="font-semibold text-primary underline underline-offset-4">Go to HousePlant Club</Link>
+--- a/src/pages/Gear.tsx
++++ b/src/pages/Gear.tsx
+@@ -81 +81 @@
+-                {user ? 'Houseplantclub' : 'Join free'} <ArrowRight className="h-3.5 w-3.5" />
++                {user ? 'HousePlant Club' : 'Join free'} <ArrowRight className="h-3.5 w-3.5" />
+--- a/src/pages/Index.tsx
++++ b/src/pages/Index.tsx
+@@ -35 +35 @@
+-      <p role="status" className="text-sm text-muted-foreground">Opening Houseplantclub…</p>
++      <p role="status" className="text-sm text-muted-foreground">Opening HousePlant Club…</p>
+--- a/src/pages/MembersAdmin.tsx
++++ b/src/pages/MembersAdmin.tsx
+@@ -186 +186 @@
+-      { key: 'dashboard', label: 'Houseplantclub', icon: LayoutDashboard, viewHref: '/dashboard' },
++      { key: 'dashboard', label: 'HousePlant Club', icon: LayoutDashboard, viewHref: '/dashboard' },
+@@ -188 +188 @@
+-      { key: 'success-path', label: 'House Plant Club activities', icon: RouteIcon, viewHref: '/members/success-path' },
++      { key: 'success-path', label: 'HousePlant Club activities', icon: RouteIcon, viewHref: '/members/success-path' },
+@@ -489 +489 @@
+-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to Houseplantclub
++          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to HousePlant Club
+@@ -1096 +1096 @@
+-      toast.success('Houseplantclub settings saved.')
++      toast.success('HousePlant Club settings saved.')
+@@ -1113 +1113 @@
+-        <CardTitle>Houseplantclub</CardTitle>
++        <CardTitle>HousePlant Club</CardTitle>
+@@ -1287 +1287 @@
+-            placeholder="House Plant Club"
++            placeholder="HousePlant Club"
+--- a/src/pages/MembersCourse.tsx
++++ b/src/pages/MembersCourse.tsx
+@@ -201 +201 @@
+-          {challenge && unavailable ? 'This exercise is getting ready. You can find other resources in House Plant Club.' : error.message}
++          {challenge && unavailable ? 'This exercise is getting ready. You can find other resources in HousePlant Club.' : error.message}
+@@ -205 +205 @@
+-            {challenge ? 'Open House Plant Club' : 'Back to Plant Care Library'}
++            {challenge ? 'Open HousePlant Club' : 'Back to Plant Care Library'}
+@@ -229 +229 @@
+-        {challenge && <p className="mt-3 text-sm font-medium text-primary">Free House Plant Club exercise</p>}
++        {challenge && <p className="mt-3 text-sm font-medium text-primary">Free HousePlant Club exercise</p>}
+--- a/src/pages/MembersSuccessPath.tsx
++++ b/src/pages/MembersSuccessPath.tsx
+@@ -81 +81 @@
+-export default function MembersSuccessPath() {
++export default function MembersSuccessPath({limited=false}:{limited?:boolean}) {
+@@ -84,0 +85,8 @@
++  if (limited) return <div className="space-y-7">
++    <SchoolProgressCard limited />
++    <section id="school-courses" aria-labelledby="school-courses-heading" className="scroll-mt-24 space-y-3">
++      <h2 id="school-courses-heading" className="font-display text-2xl font-semibold">Plant Care Library</h2>
++      <PlantCareLibrary />
++    </section>
++    <LearningPaths limited />
++  </div>
+@@ -222,15 +230 @@
+-      <section id="learning-paths" aria-labelledby="learning-paths-heading" className="scroll-mt-24 space-y-3 border-t border-border pt-5">
+-        <h2 id="learning-paths-heading" className="font-display text-2xl font-semibold">Learning paths</h2>
+-        <div className="garden-tile flex items-start gap-3 rounded-2xl border bg-card p-4">
+-          <Sprout className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+-          <div className="min-w-0">
+-            <p className="font-semibold">Learning paths are planned</p>
+-            <p className="mt-1 max-w-xl text-sm text-muted-foreground">
+-              A learning path brings activities and lessons together around one goal. For example, a month-long watering routine could include a lesson, a care log, and weekly check-ins.
+-            </p>
+-          </div>
+-        </div>
+-        <Link to="/members/software" className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+-          Open practice tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+-        </Link>
+-      </section>
++      <LearningPaths />
+@@ -239,0 +234,20 @@
++
++function LearningPaths({limited=false}:{limited?:boolean}) {
++  return (
++    <section id="learning-paths" aria-labelledby="learning-paths-heading" className="scroll-mt-24 space-y-3 border-t border-border pt-5">
++      <h2 id="learning-paths-heading" className="font-display text-2xl font-semibold">Learning paths</h2>
++      <div className="garden-tile flex items-start gap-3 rounded-2xl border bg-card p-4">
++        <Sprout className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
++        <div className="min-w-0">
++          <p className="font-semibold">Learning paths are planned</p>
++          <p className="mt-1 max-w-xl text-sm text-muted-foreground">
++            A learning path brings activities and lessons together around one goal. For example, a month-long watering routine could include a lesson, a care log, and weekly check-ins.
++          </p>
++        </div>
++      </div>
++      {!limited && <Link to="/members/software" className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
++        Open practice tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
++      </Link>}
++    </section>
++  )
++}
+--- a/src/pages/Membership.tsx
++++ b/src/pages/Membership.tsx
+@@ -56 +56 @@
+-          {embedded && !limited && <Link className="text-sm font-medium text-primary underline underline-offset-4" to="/dashboard">Open Houseplantclub</Link>}
++          {embedded && !limited && <Link className="text-sm font-medium text-primary underline underline-offset-4" to="/dashboard">Open HousePlant Club</Link>}
+--- a/src/pages/PlantCheckChallenge.tsx
++++ b/src/pages/PlantCheckChallenge.tsx
+@@ -42 +42 @@
+-            <p className="mt-2 text-sm text-muted-foreground">Try the exercise without an account. Free members can save care guides and check the next Plant Drop from Houseplantclub.</p>
++            <p className="mt-2 text-sm text-muted-foreground">Try the exercise without an account. Free members can save care guides and check the next Plant Drop from HousePlant Club.</p>
+--- a/src/pages/PlantDrop.tsx
++++ b/src/pages/PlantDrop.tsx
+@@ -26 +26 @@
+-          {user && <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4" aria-hidden="true" /> Houseplantclub</Link>}
++          {user && <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4" aria-hidden="true" /> HousePlant Club</Link>}
+--- a/src/pages/PlantHelper.tsx
++++ b/src/pages/PlantHelper.tsx
+@@ -396 +396 @@
+-            aria-label={showHistory ? 'Close history' : inThread ? 'Back to Plant Helper' : 'Back to Houseplantclub'}
++            aria-label={showHistory ? 'Close history' : inThread ? 'Back to Plant Helper' : 'Back to HousePlant Club'}
+--- a/src/pages/Roadmap.tsx
++++ b/src/pages/Roadmap.tsx
+@@ -131 +131 @@
+-            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Houseplantclub
++            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> HousePlant Club
+--- a/src/pages/funnel/FunnelCheckoutPage.tsx
++++ b/src/pages/funnel/FunnelCheckoutPage.tsx
+@@ -28 +28 @@
+-        <FunnelH1>Choose your House Plant Club membership</FunnelH1>
++        <FunnelH1>Choose your HousePlant Club membership</FunnelH1>
+--- a/src/pages/funnel/FunnelWelcomeFounder.tsx
++++ b/src/pages/funnel/FunnelWelcomeFounder.tsx
+@@ -48 +48 @@
+-          <Link to="/dashboard" className="funnel-link mt-4 block">Go to Houseplantclub</Link>
++          <Link to="/dashboard" className="funnel-link mt-4 block">Go to HousePlant Club</Link>
+@@ -75 +75 @@
+-          <Link to="/dashboard" className="funnel-link mt-4 block">Go to Houseplantclub</Link>
++          <Link to="/dashboard" className="funnel-link mt-4 block">Go to HousePlant Club</Link>
+--- a/src/routes/settings.tsx
++++ b/src/routes/settings.tsx
+@@ -691 +691 @@
+-              <Link to="/dashboard"><ArrowLeft className="h-4 w-4" /> Houseplantclub</Link>
++              <Link to="/dashboard"><ArrowLeft className="h-4 w-4" /> HousePlant Club</Link>
+@@ -1315 +1315 @@
+-          <Button asChild variant="outline"><Link to="/dashboard">Return to Houseplantclub</Link></Button>
++          <Button asChild variant="outline"><Link to="/dashboard">Return to HousePlant Club</Link></Button>
