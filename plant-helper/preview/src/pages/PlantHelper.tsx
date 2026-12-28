@@ -409,7 +409,10 @@ function PlantConversation({ memberId, authLoading }: { memberId: string; authLo
         </div>
       </div>
 
-      {tokenPreview && <PlantTokenBar balance={balance} limited={limitReached}/>}
+      {tokenPreview && <PlantTokenBar balance={balance} limited={limitReached} onDelivered={()=>{
+        if(limitReached){ setLimitReached(false); setError('') }
+        void loadCases()
+      }}/>}
       {/* History drawer */}
       {showHistory && (
         <div className="border-b border-border bg-muted/40 px-3 py-3">

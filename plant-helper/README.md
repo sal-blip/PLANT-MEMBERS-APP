@@ -1,12 +1,16 @@
 # Plant Helper
 
+## December 28 · Diagnosis tokens
+
+The [points store preview](../rewards/commerce/README.md) supersedes the previous simulated pack purchase. The member can review a test exchange in Plant Helper or Rewards. The previous monthly allowance and staff controls remain proposals. The server still enforces the original free-use limit in production.
+
 [Preview Plant Helper](https://preview-erblbx.overskill.app/plant-helper) · [Admin preview](https://preview-erblbx.overskill.app/members/admin?tab=plant-helper) · [Optional response diagnostics](https://preview-erblbx.overskill.app/plant-helper?start=photo&usage=1)
 
 ## What publishing changes
 
 The full Club and limited preview both size the conversation to the remaining viewport below the member header. Only the thread scrolls. The composer uses the phone’s bottom safe area. The 48 px Back control closes open history, returns from a case or an unsuccessful suggested question to Plant Helper, and leads from the starter list to Launch Pad. Opening a question preserves a browser history step. The app no longer sends Back directly to Community.
 
-## What stays in preview
+## Earlier preview
 
 Bronze can reach the preview from the menu or Launch Pad. The token dialog describes a proposed introductory diagnosis for each new member, then monthly allowances of 10 Silver, 50 Gold, 100 Platinum or unlimited Diamond. The demo offers 5 and 10 tokens to exercise review, cancel, purchase and consumption. Both sizes are examples. No price has been approved. The sample balance clears on close. There is no real checkout, purchase credit or Plant Points exchange.
 

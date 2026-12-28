@@ -1,0 +1,53 @@
+# Plant Points and Plant Helper · December 28
+
+[Rewards](https://preview-erblbx.overskill.app/members/rewards) · [Plant Helper](https://preview-erblbx.overskill.app/plant-helper) · [Care Library](https://preview-erblbx.overskill.app/members/courses)
+
+## What's connected
+
+| Capability | Status |
+| --- | --- |
+| Check-ins | The existing Rewards v2 service awards 10 points per Eastern day, plus 30 on every seventh consecutive day. The preview and production use separate records. |
+| Points to diagnoses | The managed preview implements one extra diagnosis for 50 **test** points. This is a trial price. Five daily check-ins cover one token, seven consecutive days cover two. The production price is undecided. |
+| Plant Helper | The preview uses the existing free allowance first. Overskill reports reserving an extra token before the AI call and consuming it on a saved diagnosis. Confirm this with a signed-in account before rollout. Monthly plan refills remain outside this change. |
+| Paid orders | The proposed 100 points per eligible verified paid order are off. Free orders, point packs and point redemptions should earn no purchase bonus. |
+| Buy points | Pack list empty. No new Whop variants, checkout sessions, prices or charges. The preview checkout handler rejects unsupported requests. |
+| Guides and other products | Only server-quoted items with a verified delivery adapter may appear. No active product offers. Existing cash checkout and ownership sync continue separately. A third-party shop link does not grant Club fulfillment authority. |
+| Giveaways | Purchased and purchase-earned points never count toward tickets. No ticket redemption or drawing change. |
+
+## Managed preview contract
+
+The server owns all balances, prices and member IDs. Preview handlers are restricted to the Club preview host. The following route descriptions reflect Overskill's build report. The private worker source is managed separately.
+
+- `GET /api/rewards/store` returns the signed-in member, wallet totals, extra tokens, offers, packs and order status. The only initial offer is `helper-1`.
+- `POST /api/rewards/redeem` accepts `sku`, `request_id`, `expected_points` and `expected_balance`. A single conditional write spends purchase points first, then free activity points. A repeated member/request pair replays the receipt. Stale prices, stale balances, unknown SKUs and insufficient funds fail closed.
+- `GET /api/rewards`, `POST /api/rewards/check-in` and `POST /api/rewards/seen` use the same preview deductions. Check the negative history entry and free activity subtotal.
+- `POST /api/plant/ask` should consume one reserved token per completed diagnosis. Follow-ups and clearer-photo requests should not incur another debit.
+- `POST /api/rewards/checkout` accepts a quoted pack SKU, request ID and expected cents. Requires a merchant-bound sandbox checkout before enabling any pack. A browser redirect never credits a wallet.
+
+The six UI source copies are in [Rewards preview](../preview/) and [Plant Helper preview](../../plant-helper/preview/src/). The Rewards page and PlantCareLibrary belong under `src/pages` and `src/components` respectively. PointsStore belongs in `src/components` and pointsStore.ts in `src/lib`.
+
+## Preview verification · December 28
+
+Overskill marked preview **1052521** verified. The homepage, Rewards and Plant Helper served `index-PVR5LKvr.js` with `PointsStore-5n_lx-7G.js`. All six uploaded files matched the tested source on readback.
+
+- Signed-out preview requests to Rewards, store, redeem, checkout and Plant Helper cases returned HTTP 401. A signed-in managed-server redemption and a completed diagnosis still need the acceptance checks below.
+- Browser tests ran against the downloaded preview with simulated accounts and intercepted payment and member APIs. Phone and desktop checks passed for cancellation, retry after a lost response, one debit, reload, switching to Plant Helper, invalid balances, account mismatch and service outages. The token-only view also passed at 320 and 390 pixels.
+- Simulated guide ownership refreshed after delivery. Simulated pack checkout credited nothing on return until a verified balance refresh. Ticket eligibility stayed unchanged. All 23 offline tests passed. No real point pack, paid order, guide fulfillment or AI diagnosis was exercised.
+- A separate production release was recorded at 20:26 UTC before the store UI upload. The public site continued to serve `index-p6aepeZt.js`. Production returned 401 to signed-out requests for Rewards, store and Plant Helper cases. Signed-in production gating remains unverified. Publishing the UI alone will not enable point purchases.
+
+## Signed-in preview acceptance
+
+1. Start with a test member who has at least 50 preview points. Record the balance, free subtotal, purchase subtotal, token count and history. Cancel a review and confirm that nothing changes.
+2. Redeem once. Reload Rewards and open Plant Helper on another device. Expect one 50-point deduction and one extra token. Verify that a stale second tab cannot overdraw the balance. A different member must not see the token.
+3. Once the initial allowance has been used, verify a failed request or an unclear photo, one successful saved diagnosis and a follow-up. Expect exactly one token consumed across that sequence. A real AI call can incur provider costs.
+4. Confirm both balances after refresh and verify the published site still has no points checkout. Do not promote token purchases on the strength of simulated receipts.
+
+## Off-platform work still required
+
+The local modules here are contracts and tests, **not installed payment handlers**. Run `node --test rewards/*.test.mjs rewards/commerce/*.test.mjs plant-helper/*.test.mjs` on Node 24.
+
+- Agree on pack sizes, prices, which ordinary purchases earn points, refunds after spending, and whether a guide's monthly free limit also applies to points purchases. Check real diagnosis cost before fixing rates.
+- Configure an isolated Whop sandbox merchant and one-time point variants. Use a private server intent per member, pack and request. Persist the configuration before releasing the checkout link. The request format in whopSandbox.mjs follows @whop/sdk 2.8.1.
+- Verify signed payment and reversal notifications, re-fetch current payment state, map an immutable member link and normalize the provider data for paymentSource.mjs. Supply a trusted monotonic revision. Reconcile missed notifications. A refund after spending needs a hold or debt rule that cannot convert purchase credits into ticket eligibility. Do not use an email match or checkout return.
+- Connect the managed private ledger to this payment source once. Never run a parallel member wallet. Keep the production purchase switch off until all reversal cases pass.
+- Configure SKU-level point costs, fulfillment permissions, ownership, stock, shipping and tax rules. Use the delivery protocol in fulfillment.mjs for supported integrations. Reserve atomically, require proof of delivery, finalize once or release on verified failure. A pending invitation, generated coupon or outbound affiliate link is not delivery. Unsupported products remain unavailable for points.

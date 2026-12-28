@@ -1,3 +1,4 @@
+import { PointsStore } from '@/components/PointsStore'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { dailyPoints, streakBonus, purchasePoints, ticketPrice } from '@/lib/rewardRules'
@@ -23,10 +24,10 @@ function EarningPlan({ completed }: { completed?: number }) {
       </ol>
       {completed !== undefined && <p className="mb-2 text-sm font-semibold">{progress===7 ? 'Seven days complete! Your 30-point bonus is included.' : progress+' of 7 days toward the next bonus'}</p>}
       <p className="text-sm text-muted-foreground">A new day starts at midnight Eastern. Miss a day and your streak restarts, but you keep your points.</p>
-      <div className="mt-4 border-t pt-4">
+      {location.hostname!=='preview-erblbx.overskill.app' && <div className="mt-4 border-t pt-4">
         <h3 className="font-semibold">Coming soon · {purchasePoints} points per purchase</h3>
         <p className="mt-1 text-sm text-muted-foreground">Verified paid orders in the app or on our Whop store will earn points for guides and perks. Purchase points can’t be used for drawing tickets.</p>
-      </div>
+      </div>}
     </section>
   )
 }
@@ -35,7 +36,7 @@ function PlannedRewards() {
   return (
     <section aria-labelledby="reward-options" className="space-y-3">
       <h2 id="reward-options" className="font-display text-2xl font-bold">Coming soon to Rewards</h2>
-      <p className="text-sm text-muted-foreground">Redemption hasn’t opened yet. You can explore the drop and the library now.</p>
+      <p className="text-sm text-muted-foreground">Ticket and monthly guide redemptions are still in development.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <article className="flex flex-col rounded-2xl border border-primary/20 bg-primary/5 p-5">
           <Ticket aria-hidden className="mb-3 size-6 text-primary" />
@@ -90,7 +91,7 @@ export default function Rewards() {
       {status === 'loading' && <p role="status">Checking your points…</p>}
       {status === 'error' && <div role="status">Rewards couldn’t load. <Button size="sm" variant="outline" onClick={() => void refresh()}>Try again</Button></div>}
       {status === 'ready' && wallet && <>
-        {location.hostname==='preview-erblbx.overskill.app' && <p className="text-sm text-muted-foreground">{wallet.streak === undefined ? 'Original test balance. Full check-in history is unavailable for the streak preview.' : 'Preview balance based on your test check-ins.'} Test points cannot be spent.</p>}
+        {location.hostname==='preview-erblbx.overskill.app' && <p className="text-sm text-muted-foreground">{wallet.streak === undefined ? 'Original test balance. Full check-in history is unavailable for the streak preview.' : 'Preview balance based on your test check-ins.'}</p>}
         <section className="garden-tile rounded-2xl border bg-card p-5" aria-label="Plant Points balance">
           <p className="flex items-center gap-2 text-primary"><Sprout className="h-5 w-5" /> Plant Points</p>
           <p className="mt-1 font-display text-4xl font-bold">{wallet.balance.toLocaleString()}</p>
@@ -99,11 +100,12 @@ export default function Rewards() {
           {wallet.action_waiting && <p className="mt-2 text-sm font-semibold text-primary">You have a reward update to review.</p>}
         </section>
       </>}
+      {status==='ready' && wallet?.version===2 && <PointsStore view="rewards" />}
       <EarningPlan completed={wallet?.daily_earned ? wallet.streak : undefined} />
       <PlannedRewards />
       {status === 'ready' && wallet && (
         <section className="garden-tile rounded-2xl border bg-card p-5" aria-labelledby="earning-history">
-          <h2 id="earning-history" className="font-display text-xl font-semibold">Earning history</h2>
+          <h2 id="earning-history" className="font-display text-xl font-semibold">Points activity</h2>
           {wallet.history.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">Your points activity will appear here.</p> :
             <ul className="mt-2 divide-y">{wallet.history.map(award => <li key={award.id} className="flex justify-between gap-3 py-2 text-sm"><span>{award.label}</span><span className="font-semibold">{award.points > 0 ? '+' : ''}{award.points}</span></li>)}</ul>}
         </section>
