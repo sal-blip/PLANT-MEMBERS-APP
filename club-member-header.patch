@@ -1,0 +1,26 @@
+--- a/src/components/MembersLayout.tsx
++++ b/src/components/MembersLayout.tsx
+@@ -50 +50 @@
+-const invitationUrl = 'https://plantcare-members-community.overskill.app/?src=member_invite'
++const invitationUrl = 'https://app.houseplantclub.com/'
+@@ -63 +63 @@
+-          text: 'Have a houseplant question? Your free account includes a photo check with Plant Helper.',
++          text: 'Join HousePlant Club for free plant care tips and answers to your houseplant questions.',
+@@ -94 +94 @@
+-        <DialogDescription>Invite a plant friend to try a free photo check with Plant Helper.</DialogDescription>
++        <DialogDescription>Share the HousePlant Club homepage with a plant friend.</DialogDescription>
+@@ -104,3 +104,8 @@
+-/** Logo / brand-name header shared by the desktop sidebar and the mobile sheet. */
+-function SidebarBrand() {
+-  return <BrandLogo imgClassName="h-16 w-auto max-w-full object-contain" className="min-w-0 truncate text-center text-base font-semibold tracking-tight text-foreground sm:text-lg" />
++/** Member home link shared by the top bar, drawer and desktop sidebar. */
++function SidebarBrand({ onNavigate }: { onNavigate?: () => void }) {
++  return (
++    <Link to="/dashboard" onClick={onNavigate} aria-label="HousePlant Club Launch Pad"
++      className="flex min-h-11 min-w-11 max-w-full items-center justify-center rounded-lg focus-visible:ring-2 focus-visible:ring-ring">
++      <BrandLogo imgClassName="h-16 w-auto max-w-full object-contain" className="min-w-0 truncate text-center text-base font-semibold tracking-tight text-foreground sm:text-lg" />
++    </Link>
++  )
+@@ -329 +334 @@
+-              <SidebarBrand />
++              <SidebarBrand onNavigate={() => setMenuOpen(false)} />

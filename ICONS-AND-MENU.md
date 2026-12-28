@@ -1,6 +1,16 @@
 # Installed icons and Club navigation · December 21, 2026
 
-## Release steps
+## Member header · December 28
+
+The logo in the member top bar, mobile menu and desktop sidebar links to [Launch Pad](https://app.houseplantclub.com/dashboard). Tapping the logo in the mobile menu also closes the drawer. Signed-out public headers retain their public home link.
+
+The member Share button opens the device share sheet or offers a copyable invitation. Both supply exactly [https://app.houseplantclub.com/](https://app.houseplantclub.com/). The shared URL no longer includes the old Overskill hostname, the `src=member_invite` attribution tag or the sender’s route. Signed-in visitors go to Launch Pad through the existing homepage logic. Signed-out visitors see the public welcome page. Individual post and Plant Answers sharing are unchanged.
+
+[Header patch](club-member-header.patch) applies to the preceding saved Club version with `git apply --unidiff-zero`.
+
+Overskill verified preview **1053074**. Mobile and desktop tests against the hosted bundle used simulated signed-in accounts for the full menu and intercepted sharing and copying. The separate early-access preview has its own logo link to Launch Pad and no global invite button. Production release 1053071 preceded this change.
+
+## Earlier release steps
 
 1. Save the [512 × 512 house logo](https://app.houseplantclub.com/houseplant-club-v1-512.png). This file is already served by the Club. Use it for both apps.
 2. In Overskill open each project, [HousePlant Club](https://www.overskill.com/account/apps/erBlBx/edit) and [Free Plant Drop](https://www.overskill.com/account/apps/eRyBVr/edit). In **App Settings → Change icon → Upload custom image**, choose that same PNG. Check the square and rounded preview. [Overskill's icon instructions](https://www.overskill.com/help/articles/your-app-s-icon) confirm uploading an existing image is free.
