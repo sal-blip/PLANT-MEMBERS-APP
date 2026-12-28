@@ -1,0 +1,683 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -60 +60 @@
+-const MembersSuccessPath = lazyPage(() => import("@/pages/MembersSuccessPath"));
++
+@@ -399 +399 @@
+-              <Route path="/members/success-path" element={<ProtectedRoute><MembersSuccessPath /></ProtectedRoute>} />
++              <Route path="/members/success-path" element={<ClubHomeAlias />} />
+@@ -542,0 +543,5 @@
++}
++
++function ClubHomeAlias() {
++  const {search, hash} = useLocation()
++  return <Navigate replace to={{pathname:'/dashboard', search, hash:hash || '#plant-care'}} />
+--- a/src/components/ClubInvitation.tsx
++++ b/src/components/ClubInvitation.tsx
+@@ -73 +73 @@
+-   <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Your Launch Pad brings your guide library, shopping offers and the next Free Plant Drop together. Come back to the same account when your plant changes.</p>
++   <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Your Houseplantclub brings your guide library, shopping offers and the next Free Plant Drop together. Come back to the same account when your plant changes.</p>
+--- a/src/components/ClubOffer.tsx
++++ b/src/components/ClubOffer.tsx
+@@ -0,0 +1 @@
++import { allowances } from '@/lib/plantTokens'
+@@ -13 +14 @@
+-    <p className="mb-3 font-semibold">Includes printable Plant Answers</p>
++    <p className="mb-3 font-semibold">Includes printable Plant Answers and {lifetime ? 'unlimited Plant Helper diagnoses' : allowances[plan.name]+' Plant Helper tokens per month'}</p>
+--- a/src/components/ClubPaymentReturn.tsx
++++ b/src/components/ClubPaymentReturn.tsx
+@@ -0,0 +1 @@
++import { PackReturn } from '@/components/plant/PackReturn'
+@@ -28,0 +30 @@
++  if(new URLSearchParams(location.search).has('helper_pack'))return <PackReturn />
+--- a/src/components/ClubRelease.tsx
++++ b/src/components/ClubRelease.tsx
+@@ -32 +32 @@
+-  const {pathname,search} = useLocation()
++  const {pathname,search,hash} = useLocation()
+@@ -67,0 +68 @@
++        <Route path="/members/success-path" element={<Navigate replace to={{pathname:'/dashboard',search,hash:hash||'#plant-care'}} />} />
+--- a/src/components/CommunityChrome.tsx
++++ b/src/components/CommunityChrome.tsx
+@@ -234 +234 @@
+-                Launch Pad
++                Houseplantclub
+@@ -446 +446 @@
+-                  <LayoutDashboard className="mr-2 h-4 w-4" /> Launch Pad
++                  <LayoutDashboard className="mr-2 h-4 w-4" /> Houseplantclub
+--- a/src/components/EarlyClub.tsx
++++ b/src/components/EarlyClub.tsx
+@@ -0,0 +1 @@
++import { CareHub } from '@/components/launch/CareHub'
+@@ -3 +4 @@
+-import { ArrowLeft, ArrowRight, Award, BookOpen, ChevronRight, Camera, Compass, Crown, ExternalLink, Leaf, LogOut, MessageCircleQuestion, Moon, Settings, ShoppingBag, Sun, Wrench } from 'lucide-react'
++import { ArrowLeft, ArrowRight, Award, BookOpen, ChevronRight, Camera, Home, Crown, ExternalLink, Leaf, LogOut, MessageCircleQuestion, Moon, Settings, ShoppingBag, Sun, Wrench } from 'lucide-react'
+@@ -20 +21 @@
+-  ['/dashboard','Launch Pad', Compass],
++  ['/dashboard','Houseplantclub', Home],
+@@ -68 +69 @@
+-        {!home && !helper && <Link className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary" to="/dashboard"><ArrowLeft size={16}/> Launch Pad</Link>}
++        {!home && !helper && <Link className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary" to="/dashboard"><ArrowLeft size={16}/> Houseplantclub</Link>}
+@@ -140 +141 @@
+-      <button disabled={busy} onClick={()=>last?void finish():setStep(step+1)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#dcf799] px-5 font-bold text-[#113b28]">{last?'Explore Launch Pad':'Next'} <ArrowRight size={16}/></button>
++      <button disabled={busy} onClick={()=>last?void finish():setStep(step+1)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#dcf799] px-5 font-bold text-[#113b28]">{last?'Explore Houseplantclub':'Next'} <ArrowRight size={16}/></button>
+@@ -160 +161 @@
+-      <h1 className="font-display text-3xl tracking-tight sm:text-4xl">Launch Pad</h1>
++      <h1 className="font-display text-3xl tracking-tight sm:text-4xl">Houseplantclub</h1>
+@@ -170,0 +172 @@
++      <div className="col-span-full"><CareHub limited /></div>
+--- a/src/components/GuideHandoff.tsx
++++ b/src/components/GuideHandoff.tsx
+@@ -58 +58 @@
+-  return <a className="block p-6 text-primary underline" href="/dashboard?src=plant_drop">Continue to Launch Pad</a>
++  return <a className="block p-6 text-primary underline" href="/dashboard?src=plant_drop">Continue to Houseplantclub</a>
+--- a/src/components/MembersLayout.tsx
++++ b/src/components/MembersLayout.tsx
+@@ -16,0 +17 @@
++  Home,
+@@ -107 +108 @@
+-    <Link to="/dashboard" onClick={onNavigate} aria-label="HousePlant Club Launch Pad"
++    <Link to="/dashboard" onClick={onNavigate} aria-label="Houseplantclub home"
+@@ -123,0 +125,3 @@
++    <NavLink to="/dashboard" end onClick={onNavigate} className={({isActive})=>'flex min-h-11 items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold '+(isActive?'garden-tile bg-primary text-primary-foreground':'border-transparent hover:bg-accent')}>
++      <Home size={19} aria-hidden="true" />Houseplantclub
++    </NavLink>
+--- a/src/components/NativeClubCheckout.tsx
++++ b/src/components/NativeClubCheckout.tsx
+@@ -10 +10,5 @@
+-export function NativeClubCheckout({identity,choice}:{identity:CheckoutIdentity;choice:Option}) {
++type Props = {identity: CheckoutIdentity} & (
++  {choice: Option; pack?: never; onReceipt?: never} |
++  {choice?: never; pack: {tokens:number; cents:number}; onReceipt:(receipt:string)=>void}
++)
++export function NativeClubCheckout({identity,choice,pack,onReceipt}:Props) {
+@@ -32,0 +37 @@
++          if(onReceipt){onReceipt(result.paymentId!);return}
+@@ -50 +55 @@
+-  },[identity,retry])
++  },[identity,retry,onReceipt])
+@@ -52,2 +57,3 @@
+-    <p className="mb-2 text-sm font-medium">Live payment · {choice.tier} · {usd(choice.cents)} {choice.term==='lifetime'?'once, no renewal':'per '+choice.term} plus applicable tax</p>
+-    {choice.term !== 'lifetime' && <p className="mb-3 text-sm text-muted-foreground">Renews automatically until canceled. Manage renewals from Membership.</p>}
++    {pack ? <p className="mb-2 text-sm font-medium">{pack.tokens} tokens · {usd(pack.cents)} USD once plus applicable tax. No renewal.</p> :
++    <p className="mb-2 text-sm font-medium">Live payment · {choice.tier} · {usd(choice.cents)} {choice.term==='lifetime'?'once, no renewal':'per '+choice.term} plus applicable tax</p>}
++    {choice && choice.term !== 'lifetime' && <p className="mb-3 text-sm text-muted-foreground">Renews automatically until canceled. Manage renewals from Membership.</p>}
+@@ -55 +61 @@
+-    {status==='error' && <div role="alert">The payment form couldn’t load. If you already submitted payment, check your membership before retrying.
++    {status==='error' && <div role="alert">The payment form couldn’t load. If you already submitted payment, check your {pack ? 'token balance' : 'membership'} before retrying.
+--- a/src/components/PlantPager.tsx
++++ b/src/components/PlantPager.tsx
+@@ -87 +87 @@
+-      <p className="mt-2 max-w-xl text-sm leading-relaxed">{enabled?body:'Get a daily care tip and play Plant Answers Bingo right here on Launch Pad. Free, with no emails or push alerts.'}</p>
++      <p className="mt-2 max-w-xl text-sm leading-relaxed">{enabled?body:'Get a daily care tip and play Plant Answers Bingo right here on Houseplantclub. Free, with no emails or push alerts.'}</p>
+--- a/src/components/PointsStore.tsx
++++ b/src/components/PointsStore.tsx
+@@ -109 +109 @@
+-    {view!=='guide' && <p className="flex items-center gap-2"><Ticket aria-hidden size={17}/>{visible.tokens} extra diagnosis {visible.tokens===1?'token':'tokens'}</p>}
++    {view==='rewards' && <p className="flex items-center gap-2"><Ticket aria-hidden size={17}/>{visible.tokens} extra reward {visible.tokens===1?'token':'tokens'}</p>}
+--- a/src/components/admin/ContinueCardAdmin.tsx
++++ b/src/components/admin/ContinueCardAdmin.tsx
+@@ -61 +61 @@
+-          This card appears below Community on Launch Pad and follows each member’s progress.
++          This card appears below Community on Houseplantclub and follows each member’s progress.
+--- a/src/components/founders/WelcomeTour.tsx
++++ b/src/components/founders/WelcomeTour.tsx
+@@ -14 +14 @@
+-  { title: 'Make Launch Pad your starting point', text: 'Check your Plant Weather, catch up with Community, or start your first challenge.', icon: Compass },
++  { title: 'Make Houseplantclub your starting point', text: 'Check your Plant Weather, catch up with Community, or start your first challenge.', icon: Compass },
+--- /dev/null
++++ b/src/components/launch/CareHub.tsx
+@@ -0,0 +1,42 @@
++import { lazy, Suspense, useEffect, useState } from 'react'
++import { useLocation } from 'react-router-dom'
++import { BookOpen, ChevronDown } from 'lucide-react'
++const LimitedLibrary = lazy(() => import('@/components/PlantCareLibrary').then(m=>({default:m.PlantCareLibrary})))
++const MemberActivities = lazy(() => import('@/pages/MembersSuccessPath'))
++const careHash = /^#(?:plant-care|school-[a-z0-9_-]+|guided-steps|learning-paths)$/i
++
++// Keep courses and the full catalog off the initial loading path.
++export function CareHub({limited=false}:{limited?:boolean}) {
++  const {hash, key} = useLocation()
++  const [expanded,setExpanded] = useState(careHash.test(hash))
++  useEffect(() => {
++    if (careHash.test(hash)) setExpanded(true)
++  }, [hash,key])
++  useEffect(() => {
++    if (!expanded || !careHash.test(hash)) return
++    const jump = () => {
++      const target=document.getElementById(hash.slice(1))
++      if (!target) return false
++      target.scrollIntoView({block:'start'})
++      return true
++    }
++    if (jump()) return
++    document.getElementById('plant-care')?.scrollIntoView({block:'start'})
++    const observer=new MutationObserver(()=>{if(jump())observer.disconnect()})
++    observer.observe(document.getElementById('club-activities')!,{childList:true,subtree:true})
++    const timer=setTimeout(()=>observer.disconnect(),5000)
++    return ()=>{clearTimeout(timer); observer.disconnect()}
++  },[expanded,hash,key])
++  return <section id="plant-care" className="scroll-mt-24 garden-tile min-w-0 rounded-2xl border bg-card shadow-sm">
++    <h2><button type="button" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded} aria-controls="club-activities"
++      className="flex w-full items-center gap-3 rounded-2xl px-4 py-4 text-left hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
++      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary"><BookOpen aria-hidden /></span>
++      <span className="min-w-0 flex-1"><span className="block font-display text-lg font-bold">Plant Care Library &amp; activities</span>
++        <span className="block text-sm font-normal text-muted-foreground">{limited?'Browse your plant care guides':'Your guides, course progress and learning paths'}</span></span>
++      <ChevronDown className={expanded?'rotate-180':''} aria-hidden />
++    </button></h2>
++    <div id="club-activities" hidden={!expanded} className="min-w-0 border-t px-3 py-4 sm:px-5">
++      {expanded && <Suspense fallback={<p role="status">Loading your activities…</p>}>{limited?<LimitedLibrary />:<MemberActivities />}</Suspense>}
++    </div>
++  </section>
++}
+--- a/src/components/launch/SchoolProgressCard.tsx
++++ b/src/components/launch/SchoolProgressCard.tsx
+@@ -29 +29 @@
+-          House Plant Club progress
++          Your progress
+--- a/src/components/launch/navigation.ts
++++ b/src/components/launch/navigation.ts
+@@ -10 +10 @@
+-const primaryPaths = new Set(['/dashboard', community.to, school.to, shop.to, '/plant-helper', '/members/games'])
++const primaryPaths = new Set([community.to, shop.to, '/plant-helper', '/members/games'])
+@@ -16,0 +17 @@
++  if (/^\/(?:dashboard|launch|members\/success-path)(?:[/?#]|$)/.test(item.route_path || '')) return false
+@@ -24,9 +24,0 @@
+-    .map(item => {
+-      if (item.route_path !== school.to) return item
+-      // Older member menus have the academy icon saved in their navigation data.
+-      return {
+-        ...item,
+-        label: /^plant (academy|school)$/i.test(item.label) ? school.label : item.label,
+-        icon: !item.icon || item.icon === 'GraduationCap' ? 'Home' : item.icon,
+-      }
+-    })
+--- /dev/null
++++ b/src/components/plant/PackReturn.tsx
+@@ -0,0 +1,49 @@
++import { useEffect, useRef, useState } from 'react'
++import { Link } from 'react-router-dom'
++import { useAuth } from '@/lib/auth'
++import { confirmPack } from '@/lib/helperCheckout'
++import { helperPacks } from '@/lib/helperPacks'
++import { isSuccessCheckoutReturnStatus } from '@/lib/whop'
++import { Button } from '@/components/ui/button'
++
++export function PackResult({member,plan,receipt,onDelivered}:{
++  member:string;plan:string;receipt:string;onDelivered?:()=>void
++}){
++  const [state,setState]=useState<'waiting'|'pending'|'done'>('waiting')
++  const [attempt,retry]=useState(0)
++  const job=useRef<Promise<boolean>|null>(null)
++  const delivered=useRef(onDelivered)
++  delivered.current=onDelivered
++  const pack=helperPacks.find(p=>p.planId===plan)
++  useEffect(()=>{
++    let mounted=true
++    if(!job.current)job.current=confirmPack(member,plan,receipt).catch(()=>false)
++    void job.current.then(ok=>{
++      if(!mounted)return
++      setState(ok?'done':'pending')
++      if(ok)delivered.current?.()
++    })
++    return ()=>{mounted=false}
++  },[attempt,member,plan,receipt])
++  if(state==='waiting')return <p role="status">Checking your receipt and token balance…</p>
++  if(state==='done')return <p role="status" className="rounded-xl bg-primary/10 p-4 font-semibold">{pack?.tokens} tokens added to your Plant Helper balance.</p>
++  return <div className="space-y-3">
++    <p role="alert">We couldn’t confirm your tokens yet. Please don’t pay again. Check your balance with the account you used at checkout. If you were charged, keep your Whop receipt for support.</p>
++    <Button variant="outline" onClick={()=>{job.current=null;setState('waiting');retry(n=>n+1)}}>Check again</Button>
++  </div>
++}
++
++export function PackReturn() {
++  const {user,loading}=useAuth()
++  const params=new URLSearchParams(location.search)
++  const plan=params.get('helper_pack')||''
++  const receipt=params.get('payment')||''
++  return <main className="mx-auto max-w-md space-y-5 p-6">
++    <h1 className="font-display text-2xl">Plant Helper tokens</h1>
++    {loading?<p>Checking your account…</p>:!user?<p>Sign in to Plant Helper with the account used at checkout to check your balance.</p>:
++      isSuccessCheckoutReturnStatus(params.get('status')) && /^pay_[a-zA-Z0-9]+$/.test(receipt) ?
++        <PackResult key={JSON.stringify([user.id,plan,receipt])} member={String(user.id)} plan={plan} receipt={receipt}/> :
++        <p>Payment unconfirmed. If you submitted payment, check your token balance before trying again.</p>}
++    <Link to="/plant-helper" className="inline-flex min-h-11 items-center font-semibold text-primary underline">Return to Plant Helper</Link>
++  </main>
++}
+--- a/src/components/plant/PlantTokenBar.tsx
++++ b/src/components/plant/PlantTokenBar.tsx
+@@ -0,0 +1 @@
++import { useCallback, useEffect, useRef, useState } from 'react'
+@@ -1,0 +3,4 @@
++import { NativeClubCheckout } from '@/components/NativeClubCheckout'
++import { PackResult } from './PackReturn'
++import { pendingPack, startPack } from '@/lib/helperCheckout'
++import { helperPacks, type HelperPack } from '@/lib/helperPacks'
+@@ -2,0 +8,2 @@
++import type { CheckoutIdentity } from '@/lib/whop'
++import { usd } from '@/lib/clubMembership'
+@@ -4,0 +12 @@
++import { Button } from '@/components/ui/button'
+@@ -8,8 +16,5 @@
+-function label(balance: TokenBalance | null, limited: boolean) {
+-  if (limited) return 'View diagnosis options'
+-  if (!balance) return storeLive ? 'Check availability' : 'Use points'
+-  if (balance.admin_unlimited) return 'Admin · Unlimited'
+-  if (balance.remaining === null) return 'Diamond · Unlimited'
+-  if (balance.introductory) return '1 free diagnosis available'
+-  const total = balance.remaining + balance.purchased
+-  return total + (total === 1 ? ' token left' : ' tokens left')
++function label(b:TokenBalance|null,limited:boolean) {
++  if(!b)return limited?'View options':'Check balance'
++  if(b.remaining===null)return b.tier+' · Unlimited'
++  const n=b.remaining+b.purchased
++  return [b.introductory?'1 free try':'',n || !b.introductory ? n+(n===1?' token':' tokens'):''].filter(Boolean).join(' + ')
+@@ -17,6 +22,48 @@
+-
+-export function PlantTokenBar({balance,limited,onDelivered}:{balance:TokenBalance|null;limited:boolean;onDelivered:()=>void}) {
+-  return <Dialog>
+-    <DialogTrigger className="flex shrink-0 min-h-12 w-full items-center justify-between gap-2 rounded-xl bg-primary/5 px-3 text-left text-sm text-primary transition-colors hover:bg-primary/10">
+-      <span className="flex items-center gap-2 font-semibold"><Ticket className="size-4 shrink-0" aria-hidden/>Plant Helper tokens</span>
+-      <span className="flex items-center gap-1 text-right text-xs">{label(balance,limited)}<ChevronRight className="size-4 shrink-0" aria-hidden/></span>
++type Props={member:string;balance:TokenBalance|null;limited:boolean;onDelivered:()=>void}
++export function PlantTokenBar({member,balance:b,limited,onDelivered}:Props) {
++  const [open,setOpen]=useState(false)
++  const [quote,setQuote]=useState<{pack:HelperPack;identity:CheckoutIdentity}|null>(null)
++  const [busy,setBusy]=useState(false)
++  const [error,setError]=useState(false)
++  const [result,setResult]=useState<{plan:string;receipt:string}|null>(null)
++  const lock=useRef<AbortController|null>(null)
++  useEffect(()=>()=>{lock.current?.abort()},[])
++  const onReceipt=useCallback((receipt:string)=>{
++    if(quote)setResult({receipt,plan:quote.pack.planId})
++  },[quote])
++  function reset(){
++    lock.current?.abort()
++    lock.current=null
++    setQuote(null);setError(false);setBusy(false);setResult(null)
++  }
++  function toggle(next:boolean){
++    reset()
++    if(next){
++      const a=pendingPack(member)
++      if(a?.receipt)setResult({plan:a.plan,receipt:a.receipt})
++    }
++    setOpen(next)
++  }
++  async function buy(pack:HelperPack){
++    if(lock.current)return
++    const controller=new AbortController()
++    lock.current=controller
++    const timeout=window.setTimeout(()=>{
++      if(lock.current===controller){reset();setError(true)}
++    },18000)
++    setBusy(true);setError(false)
++    try{
++      const identity=await startPack(member,pack,controller.signal)
++      if(!controller.signal.aborted){setQuote({pack,identity});setBusy(false)}
++    }catch{
++      if(!controller.signal.aborted){reset();setError(true)}
++    }finally{clearTimeout(timeout)}
++  }
++  const unlimited=b?.remaining===null
++  const ready=storeLive && b?.packs_enabled===true && Array.isArray(b.pack_grants)
++  return <Dialog open={open} onOpenChange={toggle}>
++    <DialogTrigger className="flex shrink-0 min-h-14 w-full items-center justify-between gap-2 rounded-xl bg-primary/5 px-3 text-left text-sm text-primary hover:bg-primary/10">
++      <span className="flex items-center gap-2"><Ticket className="size-4 shrink-0" aria-hidden/>
++        <span><strong className="block">Plant Helper tokens</strong><span className="text-xs" role="status">{label(b,limited)}</span></span>
++      </span>
++      {unlimited?<ChevronRight aria-hidden/>:<span className="shrink-0 rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground">Buy Tokens</span>}
+@@ -24 +71 @@
+-    <DialogContent className="max-h-[88dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl p-5">
++    <DialogContent onInteractOutside={e=>{if(quote||result)e.preventDefault()}} className="max-h-[90dvh] w-[calc(100%-1.25rem)] max-w-md overflow-y-auto rounded-2xl p-4 sm:p-5">
+@@ -26,2 +73,2 @@
+-        <DialogTitle className="pr-6 font-display text-2xl">Plant Helper tokens</DialogTitle>
+-        <DialogDescription>{storeLive ? 'Check your Plant Points and available extra diagnoses.' : balance ? 'Your test allowance' : 'Test points and extra tokens apply only to this preview.'}</DialogDescription>
++        <DialogTitle className="pr-6 font-display text-2xl">{result?'Your tokens':quote?'Pay with Whop':'Plant Helper tokens'}</DialogTitle>
++        <DialogDescription>{b ? b.tier+' · '+label(b,limited) : 'Check your account allowance before buying.'}</DialogDescription>
+@@ -29,16 +76,34 @@
+-      {!storeLive && <>
+-      <div className="space-y-2 rounded-xl bg-primary/5 p-4 text-sm">
+-        <p className="font-semibold">One token covers a completed diagnosis.</p>
+-        <p>{balance?.free_try_enabled !== false && 'The first diagnosis is free.'} A failed request, a request for clearer photos or a follow-up on the same diagnosis uses no extra token.</p>
+-      </div>
+-      <details>
+-        <summary className="cursor-pointer py-2 font-semibold">{balance?'Monthly allowances':'Proposed monthly allowances'}</summary>
+-        <dl className="mt-1 divide-y text-sm">
+-          {(Object.keys(allowances) as Tier[]).map(tier => <div key={tier} className="flex justify-between gap-2 py-2">
+-            <dt>{tier}{balance?.tier===tier && <span className="text-primary"> · Your plan</span>}</dt>
+-            <dd className="font-semibold">{tier==='Bronze' ? (balance?.free_try_enabled === false ? 'No refill' : 'Free try only') : tier==='Diamond' ? 'Unlimited' : (balance?.monthly[tier] ?? allowances[tier])+' tokens'}</dd>
+-          </div>)}
+-        </dl>
+-        {balance && balance.remaining !== null && balance.tier !== 'Bronze' && <p className="mt-1 text-sm">{balance.remaining} monthly tokens left{balance.introductory ? ', plus your free try' : ''}.</p>}
+-        <p className="mt-2 text-xs text-muted-foreground">{balance?'Monthly tokens refresh on the first day of the month, Eastern time.':'Monthly refills are not active in this preview. Use points for extra diagnoses after your free try.'}</p>
+-      </details>
++      {result ? <>
++        <PackResult member={member} {...result} onDelivered={onDelivered} />
++        <Button onClick={()=>toggle(false)}>Return to Plant Helper</Button>
++      </> : quote ? <>
++        <NativeClubCheckout {...quote} onReceipt={onReceipt}/>
++        <Button variant="outline" onClick={reset}>Back to packs</Button>
++      </> : <>
++        <section className="space-y-2 rounded-xl bg-primary/5 p-4 text-sm">
++          {b && !unlimited && <strong>{b.remaining} monthly · {b.purchased} extra{b.introductory?' · 1 free try':''}</strong>}
++          <p>{unlimited?'Your plan covers unlimited diagnoses.':'One token covers one completed diagnosis. Follow-ups in the same case and requests for clearer photos are included.'}</p>
++          {!unlimited && <p>Free tries and monthly tokens are used first. Extra tokens carry over.</p>}
++        </section>
++        {!unlimited && <section className="space-y-2" aria-label="Token packs">
++          <h3 className="font-semibold">Buy Tokens</h3>
++          <p className="text-sm text-muted-foreground">One-time Whop payment in USD plus applicable tax. No renewal.</p>
++          {helperPacks.map(pack=><button key={pack.planId} type="button" disabled={!ready||busy} onClick={()=>void buy(pack)}
++            className="flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border border-primary/30 bg-background px-4 text-sm font-semibold enabled:hover:bg-primary/10 disabled:opacity-70">
++            <span>{pack.tokens} tokens</span><span className="flex items-center gap-1 text-primary">{usd(pack.cents)}{ready&&<ChevronRight size={16} aria-hidden/>}</span>
++          </button>)}
++          {!storeLive ? <a href="https://app.houseplantclub.com/plant-helper" className="inline-flex min-h-11 items-center text-sm text-primary underline">Open live Plant Helper to buy tokens</a> :
++            !ready ? <p role="status" className="text-sm">Pack purchases are unavailable until we verify your balance. <Button variant="link" onClick={onDelivered}>Refresh balance</Button></p> :
++            busy ? <p role="status">Verifying your account and pack price…</p> :
++            error ? <p role="alert" className="text-sm">Checkout couldn’t be verified. Check your sign-in and close any other checkout before retrying.</p> : null}
++        </section>}
++        <details><summary className="cursor-pointer py-2 font-semibold">Membership allowances</summary>
++          <dl className="divide-y text-sm">
++            {(Object.keys(allowances) as Tier[]).map(t=><div key={t} className="flex justify-between gap-2 py-2">
++              <dt>{t}{b?.tier===t?' · Your plan':''}</dt><dd>{t==='Bronze'?'One free try':t==='Diamond'?'Unlimited':allowances[t]+' / month'}</dd>
++            </div>)}
++          </dl>
++          <p className="mt-2 text-sm">Included tokens reset on the first of each month, Eastern time.</p>
++          <Link className="inline-flex min-h-11 items-center font-semibold text-primary underline" to="/members/membership">Compare membership plans</Link>
++        </details>
++        {!unlimited && <PointsStore view="helper" onDelivered={onDelivered}/>}
+@@ -46,2 +110,0 @@
+-      {balance?.remaining !== null && <PointsStore view="helper" onDelivered={onDelivered} />}
+-      {!storeLive && <Link className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground" to="/members/membership">Compare membership plans</Link>}
+--- a/src/lib/clubCheckout.ts
++++ b/src/lib/clubCheckout.ts
+@@ -91 +91 @@
+-async function holdCheckout(member:string,signal:AbortSignal){
++export async function holdCheckout(member:string,signal:AbortSignal){
+--- a/src/lib/clubRelease.ts
++++ b/src/lib/clubRelease.ts
+@@ -0,0 +1 @@
++import { helperPacks } from './helperPacks'
+@@ -143 +144,2 @@
+-  return clubPrices.some(row=>row.externalProductId===id || row.planId===plan) ||
++  return helperPacks.some(row=>row.externalProductId===id || row.planId===plan || String(row.productId)===String(id)) ||
++    clubPrices.some(row=>row.externalProductId===id || row.planId===plan) ||
+--- /dev/null
++++ b/src/lib/helperCheckout.ts
+@@ -0,0 +1,87 @@
++import { getAuthToken, overskill } from './auth'
++import { holdCheckout, readAttempt } from './clubCheckout'
++import { helperPacks, type HelperPack } from './helperPacks'
++import { listPlantCases } from './plantEngine'
++import { readBalance, type TokenBalance } from './plantTokens'
++import { storeLive } from './pointsStore'
++import { claimPurchase, readCheckoutIntentToken, mintCheckoutIdentity, isClaimRetryable } from './whop'
++
++const key = 'hpc:plant-pack:v1'
++type Attempt = { member:string; plan:string; prior:string[]; at:number; receipt?:string }
++export function pendingPack(member:string):Attempt|null {
++  try {
++    const a=JSON.parse(sessionStorage.getItem(key)||'null')
++    return a && member && a.member===member && helperPacks.some(p=>p.planId===a.plan) &&
++      Array.isArray(a.prior) && Number.isFinite(a.at) && Date.now()-a.at<86400000 && a.at<=Date.now() ? a : null
++  } catch { return null }
++}
++function ids(b:TokenBalance, plan:string) {
++  if (!Array.isArray(b.pack_grants) || b.pack_grants.some(g=>!g?.membership_id || !g.plan_id)) throw Error()
++  return b.pack_grants.filter(g=>g.plan_id===plan).map(g=>String(g.membership_id))
++}
++async function balance(member:string) {
++  let raw:unknown
++  await listPlantCases(v=>{raw=v})
++  const result=readBalance(raw,member)
++  if(!result) throw Error()
++  return result
++}
++function sameLogin(token:string|null) {
++  return !!token && token===getAuthToken() && localStorage.getItem('overskill_token')===token
++}
++export async function startPack(member:string, pack:HelperPack, signal:AbortSignal) {
++  const token=getAuthToken()
++  if(!storeLive || !sameLogin(token) || !member || signal.aborted || readAttempt() || !helperPacks.includes(pack)) throw Error()
++  await holdCheckout(member,signal)
++  const [me,b,grants]=await Promise.all([
++    overskill.auth.checkSession(),balance(member),overskill.entitlements.listResult()
++  ])
++  // Overskill limits native grant reads to 50. Never sell the pack that would truncate verification.
++  if(!grants.resolved || !Array.isArray(grants.entitlements) || grants.entitlements.length>=49)throw Error()
++  const prior=ids(b,pack.planId)
++  if(!me || String(me.id)!==member || signal.aborted || !sameLogin(token) || b.packs_enabled!==true ||
++    b.remaining===null || pendingPack(member)?.receipt || readAttempt()) throw Error()
++  const identity=await mintCheckoutIdentity(pack.planId)
++  const m=identity.metadata
++  const url=new URL(identity.redirectUrl||'')
++  if(signal.aborted || !sameLogin(token) || identity.planId!==pack.planId ||
++    identity.amountCents!==pack.cents || identity.currency?.toLowerCase()!=='usd' ||
++    !identity.checkoutIntentToken || identity.checkoutIntentToken!==readCheckoutIntentToken() ||
++    m?.checkout_intent_token!==identity.checkoutIntentToken || m.kind!=='generated_app_purchase' ||
++    m.overskill_app_id!=='erBlBx' || Number(m.overskill_product_id)!==pack.productId ||
++    Number(m.overskill_plan_id)!==pack.productPlanId || url.origin!==location.origin ||
++    url.pathname!=='/checkout/complete') throw Error()
++  sessionStorage.setItem(key,JSON.stringify({member,at:Date.now(),plan:pack.planId,prior}))
++  url.searchParams.set('helper_pack', pack.planId)
++  return {...identity,redirectUrl:url.href}
++}
++
++// Receipt and session data are only hints. The server credits a verified membership once.
++export async function confirmPack(member:string, plan:string, receipt:string) {
++  const a=pendingPack(member)
++  const token=getAuthToken()
++  if(!storeLive || !a || a.plan!==plan || !/^pay_[a-zA-Z0-9]+$/.test(receipt) ||
++    (a.receipt && a.receipt!==receipt) || !sameLogin(token)) return false
++  const proof=readCheckoutIntentToken()
++  if(!proof && !a.receipt)return false
++  const me=await overskill.auth.checkSession()
++  if(!me || String(me.id)!==member || !sameLogin(token) || pendingPack(member)?.at!==a.at) return false
++  if(!a.receipt) sessionStorage.setItem(key,JSON.stringify({...a,receipt}))
++  let claim=!!proof && !readAttempt()
++  for(const delay of [0,1200,2500,4500]){
++    if(delay)await new Promise(resolve=>setTimeout(resolve,delay))
++    if(!sameLogin(token) || pendingPack(member)?.at!==a.at)return false
++    if(claim && proof && proof===readCheckoutIntentToken()){
++      const result=await claimPurchase(receipt,proof)
++      if(result.planId && result.planId!==plan)return false
++      claim=!result.success && isClaimRetryable(result.reason)
++    }
++    const b=await balance(member)
++    if(!sameLogin(token) || pendingPack(member)?.at!==a.at)return false
++    if(ids(b,plan).some(id=>!a.prior.includes(id))){
++      sessionStorage.removeItem(key)
++      return true
++    }
++  }
++  return false
++}
+--- /dev/null
++++ b/src/lib/helperPacks.ts
+@@ -0,0 +1,27 @@
++export const helperPacks = [
++  {
++    "tokens": 5,
++    "productId": 10140,
++    "externalProductId": "prod_pJnzJ7m41Wr40",
++    "planId": "plan_6CdjXhyBeYGJI",
++    "productPlanId": 12864,
++    "cents": 199
++  },
++  {
++    "tokens": 15,
++    "productId": 10141,
++    "externalProductId": "prod_NAd27rBOcV4FJ",
++    "planId": "plan_3hJd0hYdXBDRX",
++    "productPlanId": 12865,
++    "cents": 499
++  },
++  {
++    "tokens": 40,
++    "productId": 10142,
++    "externalProductId": "prod_9IAKZeQSwqck7",
++    "planId": "plan_zsnR8WQhk0r9j",
++    "productPlanId": 12866,
++    "cents": 999
++  }
++] as const
++export type HelperPack = typeof helperPacks[number]
+--- a/src/lib/plantTokens.ts
++++ b/src/lib/plantTokens.ts
+@@ -25,0 +26,2 @@
++  packs_enabled?: boolean
++  pack_grants?: { membership_id: string | number; plan_id: string }[]
+--- a/src/lib/routeManifest.ts
++++ b/src/lib/routeManifest.ts
+@@ -35 +35 @@
+-  { path: "/launch", label: "Launch Pad", group: "Members area", requiresAuth: MEMBER },
++  { path: "/launch", label: "Houseplantclub", group: "Members area", requiresAuth: MEMBER },
+@@ -75 +75 @@
+-  { path: "/members/success-path", label: "House Plant Club", group: "Members area", requiresAuth: MEMBER },
++  { path: "/members/success-path", label: "Plant Care Library & activities", group: "Members area", requiresAuth: MEMBER },
+--- a/src/pages/BlackFriday.tsx
++++ b/src/pages/BlackFriday.tsx
+@@ -62 +62 @@
+-              Try a plant care tip, save guides in your free Bronze library and check the next Plant Drop from your Launch Pad.
++              Try a plant care tip, save guides in your free Bronze library and check the next Plant Drop from your Houseplantclub.
+--- a/src/pages/Dashboard.tsx
++++ b/src/pages/Dashboard.tsx
+@@ -0,0 +1 @@
++import { CareHub } from '@/components/launch/CareHub'
+@@ -50 +51 @@
+-      <h1 className="sr-only">Launch Pad</h1>
++      <h1 className="font-display text-2xl font-bold tracking-tight">Houseplantclub</h1>
+@@ -52,0 +54 @@
++      <CareHub />
+--- a/src/pages/Founders.tsx
++++ b/src/pages/Founders.tsx
+@@ -21 +21 @@
+-  Bronze: 'Save a guide, browse Shop Discounts and follow the next Plant Drop from your Launch Pad. You can read Plant Answers right now.',
++  Bronze: 'Save a guide, browse Shop Discounts and follow the next Plant Drop from your Houseplantclub. You can read Plant Answers right now.',
+--- a/src/pages/FoundersAccount.tsx
++++ b/src/pages/FoundersAccount.tsx
+@@ -134 +134 @@
+-            <Link className="underline" to="/dashboard">Open Launch Pad</Link>
++            <Link className="underline" to="/dashboard">Open Houseplantclub</Link>
+@@ -211 +211 @@
+-          <Link to="/dashboard" className="font-semibold text-primary underline underline-offset-4">Go to Launch Pad</Link>
++          <Link to="/dashboard" className="font-semibold text-primary underline underline-offset-4">Go to Houseplantclub</Link>
+--- a/src/pages/Gear.tsx
++++ b/src/pages/Gear.tsx
+@@ -81 +81 @@
+-                {user ? 'Launch Pad' : 'Join free'} <ArrowRight className="h-3.5 w-3.5" />
++                {user ? 'Houseplantclub' : 'Join free'} <ArrowRight className="h-3.5 w-3.5" />
+--- a/src/pages/Index.tsx
++++ b/src/pages/Index.tsx
+@@ -35 +35 @@
+-      <p role="status" className="text-sm text-muted-foreground">Opening Launch Pad…</p>
++      <p role="status" className="text-sm text-muted-foreground">Opening Houseplantclub…</p>
+--- a/src/pages/MembersAdmin.tsx
++++ b/src/pages/MembersAdmin.tsx
+@@ -186 +186 @@
+-      { key: 'dashboard', label: 'Launch Pad', icon: LayoutDashboard, viewHref: '/dashboard' },
++      { key: 'dashboard', label: 'Houseplantclub', icon: LayoutDashboard, viewHref: '/dashboard' },
+@@ -489 +489 @@
+-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to Launch Pad
++          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to Houseplantclub
+@@ -1096 +1096 @@
+-      toast.success('Launch Pad settings saved.')
++      toast.success('Houseplantclub settings saved.')
+@@ -1113 +1113 @@
+-        <CardTitle>Launch Pad</CardTitle>
++        <CardTitle>Houseplantclub</CardTitle>
+--- a/src/pages/MembersSuccessPath.tsx
++++ b/src/pages/MembersSuccessPath.tsx
+@@ -1 +1 @@
+-import { lazy, Suspense, useEffect, useState } from 'react'
++import { useEffect, useState } from 'react'
+@@ -14,2 +13,0 @@
+-
+-const AcademyBannerArt = lazy(() => import('@/components/launch/AcademyBannerArt').catch(() => ({ default: () => <></> })))
+@@ -82 +80 @@
+-/** /members/success-path is the House Plant Club home. */
++/** Learning and care content embedded on the member home. */
+@@ -86 +84 @@
+-  if (!memberId) return <p role="status" className="text-sm text-muted-foreground">Loading House Plant Club…</p>
++  if (!memberId) return <p role="status" className="text-sm text-muted-foreground">Loading your activities…</p>
+@@ -172,10 +169,0 @@
+-        <header className="relative isolate flex min-h-[4.25rem] items-center overflow-hidden rounded-xl bg-[#1a2e21] px-3 sm:min-h-[5.25rem] sm:px-5">
+-          <Suspense fallback={null}>
+-            <AcademyBannerArt />
+-          </Suspense>
+-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#1a2e21_0%,#1a2e21_28%,transparent_74%)]" />
+-          <h1 className="relative py-2 font-display text-[clamp(1.375rem,6vw,1.875rem)] font-semibold tracking-tight text-[#f5f2e8] lg:text-4xl">
+-            House Plant Club
+-          </h1>
+-        </header>
+-
+--- a/src/pages/Membership.tsx
++++ b/src/pages/Membership.tsx
+@@ -56 +56 @@
+-          {embedded && !limited && <Link className="text-sm font-medium text-primary underline underline-offset-4" to="/dashboard">Open Launch Pad</Link>}
++          {embedded && !limited && <Link className="text-sm font-medium text-primary underline underline-offset-4" to="/dashboard">Open Houseplantclub</Link>}
+--- a/src/pages/PlantCheckChallenge.tsx
++++ b/src/pages/PlantCheckChallenge.tsx
+@@ -42 +42 @@
+-            <p className="mt-2 text-sm text-muted-foreground">Try the exercise without an account. Free members can save care guides and check the next Plant Drop from Launch Pad.</p>
++            <p className="mt-2 text-sm text-muted-foreground">Try the exercise without an account. Free members can save care guides and check the next Plant Drop from Houseplantclub.</p>
+--- a/src/pages/PlantDrop.tsx
++++ b/src/pages/PlantDrop.tsx
+@@ -26 +26 @@
+-          {user && <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4" aria-hidden="true" /> Launch Pad</Link>}
++          {user && <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4" aria-hidden="true" /> Houseplantclub</Link>}
+--- a/src/pages/PlantHelper.tsx
++++ b/src/pages/PlantHelper.tsx
+@@ -128 +128,7 @@
+-        if (tokenPreview && n === reads.current) setBalance(readBalance(value, memberId))
++        if (storeHost && n === reads.current) {
++          const next = readBalance(value, memberId)
++          setBalance(next)
++          if (next && (next.introductory || next.remaining === null || next.remaining + next.purchased > 0)) {
++            setLimitReached(false)
++          }
++        }
+@@ -139 +145 @@
+-    if (!tokenPreview) return
++    if (!storeHost) return
+@@ -321 +327 @@
+-      if (limited && tokenPreview) void loadCases()
++      if (limited && storeHost) void loadCases()
+@@ -323,2 +329,4 @@
+-      setError(msg)
+-      toast.error(msg)
++      const reason = limited ? 'Add tokens or compare plans to start another diagnosis.' :
++        failure?.code === 'verification_unavailable' ? 'We couldn’t verify your allowance. Please try again later.' : msg
++      setError(reason)
++      toast.error(reason)
+@@ -388 +396 @@
+-            aria-label={showHistory ? 'Close history' : inThread ? 'Back to Plant Helper' : 'Back to Launch Pad'}
++            aria-label={showHistory ? 'Close history' : inThread ? 'Back to Plant Helper' : 'Back to Houseplantclub'}
+@@ -414,2 +422 @@
+-      {editorHost(window.location.hostname) && <a className="flex min-h-12 shrink-0 items-center justify-between gap-2 rounded-xl bg-primary/5 px-3 text-sm font-semibold text-primary" href="https://app.houseplantclub.com/plant-helper" target="_blank" rel="noopener noreferrer">Plant Helper tokens <span>Open live Plant Helper ↗</span></a>}
+-      {storeHost && <PlantTokenBar balance={balance} limited={limitReached} onDelivered={()=>{
++      {(storeHost || editorHost(window.location.hostname)) && <PlantTokenBar member={memberId} balance={balance} limited={limitReached} onDelivered={()=>{
+@@ -556 +563 @@
+-        {limitReached && tokenPreview && <Link className="flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground" to="/members/membership">Compare membership plans</Link>}
++        {limitReached && storeHost && <Link className="flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground" to="/members/membership">Compare membership plans</Link>}
+--- a/src/pages/Roadmap.tsx
++++ b/src/pages/Roadmap.tsx
+@@ -131 +131 @@
+-            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Launch Pad
++            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Houseplantclub
+--- a/src/pages/funnel/FunnelWelcomeFounder.tsx
++++ b/src/pages/funnel/FunnelWelcomeFounder.tsx
+@@ -48 +48 @@
+-          <Link to="/dashboard" className="funnel-link mt-4 block">Go to Launch Pad</Link>
++          <Link to="/dashboard" className="funnel-link mt-4 block">Go to Houseplantclub</Link>
+@@ -75 +75 @@
+-          <Link to="/dashboard" className="funnel-link mt-4 block">Go to Launch Pad</Link>
++          <Link to="/dashboard" className="funnel-link mt-4 block">Go to Houseplantclub</Link>
+--- a/src/routes/settings.tsx
++++ b/src/routes/settings.tsx
+@@ -691 +691 @@
+-              <Link to="/dashboard"><ArrowLeft className="h-4 w-4" /> Launch Pad</Link>
++              <Link to="/dashboard"><ArrowLeft className="h-4 w-4" /> Houseplantclub</Link>
+@@ -1315 +1315 @@
+-          <Button asChild variant="outline"><Link to="/dashboard">Return to Launch Pad</Link></Button>
++          <Button asChild variant="outline"><Link to="/dashboard">Return to Houseplantclub</Link></Button>
