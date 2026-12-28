@@ -1,5 +1,5 @@
 import { PointsStore } from '@/components/PointsStore'
-import { Button } from '@/components/ui/button'
+import { storeLive } from '@/lib/pointsStore'
 import { Ticket, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
@@ -7,7 +7,7 @@ import { allowances, type Tier, type TokenBalance } from '@/lib/plantTokens'
 
 function label(balance: TokenBalance | null, limited: boolean) {
   if (limited) return 'View diagnosis options'
-  if (!balance) return 'Use points'
+  if (!balance) return storeLive ? 'Check availability' : 'Use points'
   if (balance.admin_unlimited) return 'Admin · Unlimited'
   if (balance.remaining === null) return 'Diamond · Unlimited'
   if (balance.introductory) return '1 free diagnosis available'
@@ -24,8 +24,9 @@ export function PlantTokenBar({balance,limited,onDelivered}:{balance:TokenBalanc
     <DialogContent className="max-h-[88dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl p-5">
       <DialogHeader className="text-left">
         <DialogTitle className="pr-6 font-display text-2xl">Plant Helper tokens</DialogTitle>
-        <DialogDescription>{balance ? 'Your test allowance' : 'Test points and extra tokens apply only to this preview.'}</DialogDescription>
+        <DialogDescription>{storeLive ? 'Check your Plant Points and available extra diagnoses.' : balance ? 'Your test allowance' : 'Test points and extra tokens apply only to this preview.'}</DialogDescription>
       </DialogHeader>
+      {!storeLive && <>
       <div className="space-y-2 rounded-xl bg-primary/5 p-4 text-sm">
         <p className="font-semibold">One token covers a completed diagnosis.</p>
         <p>{balance?.free_try_enabled !== false && 'The first diagnosis is free.'} A failed request, a request for clearer photos or a follow-up on the same diagnosis uses no extra token.</p>
@@ -41,8 +42,9 @@ export function PlantTokenBar({balance,limited,onDelivered}:{balance:TokenBalanc
         {balance && balance.remaining !== null && balance.tier !== 'Bronze' && <p className="mt-1 text-sm">{balance.remaining} monthly tokens left{balance.introductory ? ', plus your free try' : ''}.</p>}
         <p className="mt-2 text-xs text-muted-foreground">{balance?'Monthly tokens refresh on the first day of the month, Eastern time.':'Monthly refills are not active in this preview. Use points for extra diagnoses after your free try.'}</p>
       </details>
+      </>}
       {balance?.remaining !== null && <PointsStore view="helper" onDelivered={onDelivered} />}
-      <Link className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground" to="/members/membership">Compare membership plans</Link>
+      {!storeLive && <Link className="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground" to="/members/membership">Compare membership plans</Link>}
     </DialogContent>
   </Dialog>
 }

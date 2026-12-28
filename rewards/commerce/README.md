@@ -2,6 +2,18 @@
 
 [Rewards](https://preview-erblbx.overskill.app/members/rewards) · [Plant Helper](https://preview-erblbx.overskill.app/plant-helper) · [Care Library](https://preview-erblbx.overskill.app/members/courses)
 
+## Production handoff
+
+Production release **1052605** on December 28 at 20:40 UTC serves `index-DHv7Sy5u.js` and `PointsStore-XpKZ50pi.js`. The previous 20:31 release restricted the interface to the preview host. The new interface checks the store on both published domains and keeps daily check-ins independent. A missing store shows a closed message. A malformed balance, invalid session or failed read cannot authorize a debit.
+
+The API publish attempt returned HTTP 422 for a missing release bundle. Overskill then completed a separate production publish. The homepage, [Rewards](https://app.houseplantclub.com/members/rewards) and [Plant Helper](https://app.houseplantclub.com/plant-helper) served the same release. Production files passed mobile and desktop tests with **simulated** accounts including an unavailable store, rejection of preview balances, and retry after a lost response. Live signed-out wallet, store and case requests returned HTTP 401. No signed-in production redemption or AI request was performed.
+
+The production interface expects a signed-in member match, the server's explicit `environment: "production"` and a valid `helper-1` quote. Production ignores preview responses, guide offers, point packs and payment links. Publishing the interface by itself cannot enable token delivery. The [managed server request](PRODUCTION.md) is prepared for a staff test once the workspace has credits. It has not been submitted.
+
+### Editor visibility
+
+Overskill verified editor build 1052625. The dashboard, Rewards and Plant Helper served `index-B9Nz8wj9.js`. The embedded editor has a dedicated link to the test wallet. If browser storage is denied in the editor, these routes offer a standalone sign-in path. These editor-only changes do not enable production spending. The two patch files record changes to main.tsx and Dashboard.tsx relative to the immediate prior Overskill source. Browser tests with simulated sessions passed on phone and desktop with and without embedded storage. The owner’s actual login remains unverified.
+
 ## What's connected
 
 | Capability | Status |

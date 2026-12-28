@@ -1,3 +1,4 @@
+import { editorHost } from '@/lib/clubCheckout'
 import { PointsStore } from '@/components/PointsStore'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -70,6 +71,8 @@ function PlannedRewards() {
 }
 
 export default function Rewards() {
+  const editor = editorHost(location.hostname)
+  const test = location.hostname==='preview-erblbx.overskill.app'
   const { status, wallet, refresh, markSeen } = useRewards()
   const seen = useRef('')
   const through = wallet?.through
@@ -84,7 +87,16 @@ export default function Rewards() {
   return (
     <main className="mx-auto max-w-3xl space-y-4">
       <h1 className="flex items-center gap-2 font-display text-3xl font-bold"><Award className="h-7 w-7 text-amber-500" /> Rewards</h1>
-      {status === 'planned' && <div className="garden-tile rounded-2xl border bg-card p-5">
+      {editor && <section className="garden-tile space-y-3 rounded-2xl border bg-card p-5" aria-label="Spend Plant Points">
+        <h2 className="font-display text-xl font-semibold">Spend Plant Points</h2>
+        <p>Try one extra Plant Helper diagnosis for 50 test points. The editor doesn’t share the test wallet. Open the Club preview and sign in to check your balance or redeem points.</p>
+        <a className="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground" href="https://preview-erblbx.overskill.app/members/rewards" target="_blank" rel="noopener noreferrer">Open Rewards preview <ArrowRight className="ml-2 size-4" aria-hidden /></a>
+      </section>}
+      {test && (status!=='ready' || wallet?.version!==2) && <section className="rounded-2xl border bg-card p-5">
+        <h2 className="font-display text-xl font-semibold">Spend Plant Points</h2>
+        <p>A Plant Helper token covers one extra diagnosis. The offer opens when your test balance is verified.</p>
+      </section>}
+      {!editor && status === 'planned' && <div className="garden-tile rounded-2xl border bg-card p-5">
         <h2 className="font-display text-xl font-semibold">Plant Points are planned</h2>
         <p className="mt-2 text-sm text-muted-foreground">Check in each day once Rewards opens to start earning points.</p>
       </div>}

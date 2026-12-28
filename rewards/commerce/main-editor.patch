@@ -1,0 +1,22 @@
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -71,0 +72,12 @@
++// Embedded editor sessions can be denied browser storage before auth can run.
++// Keep test balances and sign-in on the dedicated Club preview in that case.
++function needsPreviewTab() {
++  if (window.self === window.top || !/^\/(dashboard|members\/rewards|plant-helper)\/?$/.test(location.pathname)) return false
++  if (location.hostname !== 'preview-erblbx.overskill.app' &&
++      !['.overskillprojects.dev','.overskillprojects.com','.sprites.app','.e2b.app'].some(zone => location.hostname.endsWith(zone))) return false
++  try {
++    window.sessionStorage.getItem('ms:profileSelfHealDone')
++    window.localStorage.getItem('club:preview')
++    return false
++  } catch { return true }
++}
+@@ -75 +87,5 @@
+-      <App />
++      {needsPreviewTab() ? <main className="mx-auto max-w-lg space-y-4 px-5 py-10">
++        <h1 className="font-display text-2xl font-bold">Rewards and Plant Helper</h1>
++        <p>Your browser blocks sign-in storage inside this editor. Open the Club preview in its own tab to see your test points and redeem a diagnosis token.</p>
++        <a href="https://preview-erblbx.overskill.app/members/rewards" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground">Open Rewards preview</a>
++      </main> : <App />}

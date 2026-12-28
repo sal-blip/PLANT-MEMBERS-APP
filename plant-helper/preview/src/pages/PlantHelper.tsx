@@ -1,3 +1,4 @@
+import { editorHost } from '@/lib/clubCheckout'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import {
@@ -6,6 +7,7 @@ import {
 } from 'lucide-react'
 import { earlyAccessHost } from '@/lib/clubRelease'
 import { readBalance, type TokenBalance } from '@/lib/plantTokens'
+import { storeHost } from '@/lib/pointsStore'
 import { PlantTokenBar } from '@/components/plant/PlantTokenBar'
 import { useAuth } from '@/lib/auth'
 import { timeAgo } from '@/lib/community'
@@ -272,7 +274,7 @@ function PlantConversation({ memberId, authLoading }: { memberId: string; authLo
       void loadCases()
     }
 
-    if (prior !== attempt) requestKey.current = tokenPreview ? crypto.randomUUID() : ''
+    if (prior !== attempt) requestKey.current = storeHost ? crypto.randomUUID() : ''
     let checkingHistory = prior === attempt
     try {
       if (checkingHistory) {
@@ -409,7 +411,8 @@ function PlantConversation({ memberId, authLoading }: { memberId: string; authLo
         </div>
       </div>
 
-      {tokenPreview && <PlantTokenBar balance={balance} limited={limitReached} onDelivered={()=>{
+      {editorHost(window.location.hostname) && <a className="flex min-h-12 shrink-0 items-center justify-between gap-2 rounded-xl bg-primary/5 px-3 text-sm font-semibold text-primary" href="https://preview-erblbx.overskill.app/plant-helper" target="_blank" rel="noopener noreferrer">Plant Helper tokens <span>Open test wallet ↗</span></a>}
+      {storeHost && <PlantTokenBar balance={balance} limited={limitReached} onDelivered={()=>{
         if(limitReached){ setLimitReached(false); setError('') }
         void loadCases()
       }}/>}

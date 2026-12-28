@@ -1,0 +1,10 @@
+--- a/src/pages/Dashboard.tsx
++++ b/src/pages/Dashboard.tsx
+@@ -0,0 +1 @@
++import { editorHost } from '@/lib/clubCheckout'
+@@ -52 +53 @@
+-      {rewardStatus!=='planned' && <Link to="/members/rewards" className="garden-tile flex min-h-20 items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-sm focus-visible:ring-2 focus-visible:ring-ring">
++      {(rewardStatus!=='planned' || editorHost(location.hostname)) && <Link to="/members/rewards" className="garden-tile flex min-h-20 items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-sm focus-visible:ring-2 focus-visible:ring-ring">
+@@ -56 +57 @@
+-          <span className="block text-sm text-muted-foreground">{wallet ? (wallet.daily_earned ? 'Checked in today' : 'View activity') +
++          <span className="block text-sm text-muted-foreground">{editorHost(location.hostname) ? 'Open Rewards · Plant Helper tokens' : wallet ? (wallet.daily_earned ? 'Checked in today' : 'View activity') +

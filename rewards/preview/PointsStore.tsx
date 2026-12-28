@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Ticket, Sprout } from 'lucide-react'
 import { useRewards } from '@/hooks/useRewards'
 import { useAuth, getAuthToken } from '@/lib/auth'
-import { getStore, requestReward, storePreview, type Store, type RewardOffer, type PointPack } from '@/lib/pointsStore'
+import { getStore, requestReward, storeHost, storeLive, RedemptionClosed, type Store, type RewardOffer, type PointPack } from '@/lib/pointsStore'
 import { Button } from './ui/button'
 
 type Props = { view:'rewards'|'helper'|'guide'; product?:string; onDelivered?:()=>void }
@@ -12,14 +12,14 @@ const usd=(n:number)=>(n/100).toLocaleString('en-US',{style:'currency',currency:
 
 export function PointsStore(props:Props) {
   const {user}=useAuth()
-  return storePreview && user?.id ?
+  return storeHost && user?.id && !(storeLive && props.view==='guide') ?
     <AccountStore {...props} member={String(user.id)} key={JSON.stringify([user.id,props.product])}/> : null
 }
 
 function AccountStore({view,member,product,onDelivered}:Props & {member:string}) {
   const {wallet,refresh}=useRewards()
   const [store,setStore]=useState<Store|null>(null)
-  const [error,setError]=useState(false)
+  const [error,setError]=useState<'closed'|'unavailable'|null>(null)
   const [quote,setQuote]=useState<Quote|null>(null)
   const [working,setWorking]=useState(false)
   const [notice,setNotice]=useState('')
@@ -32,9 +32,9 @@ function AccountStore({view,member,product,onDelivered}:Props & {member:string})
     const n=++reading.current
     try {
       const value=await getStore(member,auth,AbortSignal.timeout(9000))
-      if(n===reading.current){setStore(value);setError(false)}
-    } catch {
-      if(n===reading.current){setStore(null);setError(true)}
+      if(n===reading.current){setStore(value);setError(null)}
+     } catch (e) {
+      if(n===reading.current){setStore(null);setError(e instanceof RedemptionClosed?'closed':'unavailable')}
     }
   },[member,auth])
   useEffect(()=>{
@@ -82,6 +82,11 @@ function AccountStore({view,member,product,onDelivered}:Props & {member:string})
 
   if(!store && !quote) {
     if(view==='guide')return null
+    if(error==='closed')return <section className="rounded-2xl border bg-card p-4 text-sm" role="status">
+      <h2 className="font-display text-xl font-semibold">Plant Helper tokens</h2>
+      <p className="mt-1">Token redemption isn’t open yet. Keep collecting Plant Points with daily check-ins.</p>
+      {view==='helper' && <Link className="inline-flex min-h-11 items-center font-semibold text-primary underline" to="/members/rewards">View Rewards</Link>}
+    </section>
     return error ? <div className="text-sm rounded-xl border p-4" role="status">Points store unavailable. <Button variant="link" onClick={()=>void read()}>Check again</Button></div> :
       <p className="text-sm" role="status">Checking available rewards…</p>
   }
@@ -119,10 +124,10 @@ function AccountStore({view,member,product,onDelivered}:Props & {member:string})
       {!offers.length && <p>There are no rewards available here yet.</p>}
       {view!=='guide' && visible.packs.map(p=><Button className="min-h-11 w-full" variant="outline" key={p.sku} onClick={()=>review(p)}>Buy {p.points} points · {usd(p.cents)}</Button>)}
       {view==='rewards' && <>
-        {!visible.orders_enabled && <p className="text-muted-foreground">Coming soon · 100 points per eligible paid order. Free orders and point packs won’t earn bonus points.</p>}
-        {!visible.packs.length && <p className="text-muted-foreground">Point packs aren’t available for purchase yet.</p>}
-        {visible.orders_enabled && <p>Earn 100 points per verified paid order. Free orders and point packs are excluded.</p>}
-        <Link className="inline-flex min-h-11 items-center font-semibold text-primary underline" to="/plant-helper">Open Plant Helper</Link>
+        {!storeLive && !visible.orders_enabled && <p className="text-muted-foreground">Coming soon · 100 points per eligible paid order. Free orders and point packs won’t earn bonus points.</p>}
+        {!storeLive && !visible.packs.length && <p className="text-muted-foreground">Point packs aren’t available for purchase yet.</p>}
+        {!storeLive && visible.orders_enabled && <p>Earn 100 points per verified paid order. Free orders and point packs are excluded.</p>}
+        <Link className="inline-flex min-h-11 items-center pl-5 font-semibold text-primary underline" to="/plant-helper">Open Plant Helper</Link>
       </>}
     </>}
   </section>

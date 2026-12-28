@@ -2,7 +2,7 @@ import { getAuthToken } from './auth'
 
 export type RewardOffer = {sku:string; title:string; points:number; kind:'token'|'guide'|'product'; product_id?:string}
 export type PointPack = {sku:string; title:string; points:number; cents:number}
-export type Store = {version:1; member:string; balance:number; ticket_eligible:number; purchase_points:number;
+export type Store = {version:1; environment?:'production'|'preview'; member:string; balance:number; ticket_eligible:number; purchase_points:number;
   tokens:number; offers:RewardOffer[]; packs:PointPack[]; orders_enabled:boolean}
 
 const count=(v:number)=>Number.isSafeInteger(v) && v>=0
@@ -11,11 +11,15 @@ const good=(item:PointPack|RewardOffer)=>item && code(item.sku) && typeof item.t
   item.title.trim() && count(item.points) && item.points>0
 
 export const storePreview = location.hostname==='preview-erblbx.overskill.app'
+export const storeLive = ['app.houseplantclub.com','plantcare-members-community.overskill.app'].includes(location.hostname)
+export const storeHost = storePreview || storeLive
+export class RedemptionClosed extends Error {}
 async function send(path:string,auth:string,signal:AbortSignal,data?:object) {
-  if(!storePreview || !auth || getAuthToken()!==auth) throw Error('Session changed')
+  if(!storeHost || !auth || getAuthToken()!==auth) throw Error('Session changed')
   const res=await fetch('/api/rewards/'+path,{cache:'no-store',redirect:'error',signal,
     headers:{Authorization:'Bearer '+auth,Accept:'application/json',...(data?{'Content-Type':'application/json'}:{})},
     ...(data?{method:'POST',body:JSON.stringify(data)}:{})})
+  if (storeLive && path==='store' && (res.status===404 || (res.ok && res.headers.get('content-type')?.includes('text/html')))) throw new RedemptionClosed()
   if(!res.ok || !res.headers.get('content-type')?.includes('application/json')) throw Error('Unavailable')
   const value=await res.json()
   if(getAuthToken()!==auth || signal.aborted) throw Error('Session changed')
@@ -30,6 +34,13 @@ export async function getStore(member:string,auth:string,signal:AbortSignal):Pro
     !s.offers.every(o=>good(o) && (o.kind==='token' || (['guide','product'].includes(o.kind) && code(o.product_id!))))
     || !s.packs.every(p=>good(p) && !('kind' in p) && count(p.cents) && p.cents>0)
     || new Set([...s.offers,...s.packs].map(o=>o.sku)).size!==s.offers.length+s.packs.length) throw Error('Invalid store')
+  // A production debit requires a production wallet. Never use a test quote on a live host.
+  if(storeLive){
+    if(s.environment!=='production') throw new RedemptionClosed()
+    // Cash packs and product fulfillment have independent release checks.
+    return {...s, offers:s.offers.filter(o=>o.kind==='token' && o.sku==='helper-1'), packs:[], orders_enabled:false}
+  }
+  if(s.environment && s.environment!=='preview') throw Error('Invalid store environment')
   return s
 }
 
@@ -37,6 +48,7 @@ export async function getStore(member:string,auth:string,signal:AbortSignal):Pro
 // A checkout return URL, including status=succeeded, never awards anything.
 export async function requestReward(store:Store,item:RewardOffer|PointPack,auth:string,id:string) {
   const redeem='kind' in item
+  if(storeLive && (store.environment!=='production' || !redeem || item.kind!=='token' || item.sku!=='helper-1')) throw Error('Offer unavailable')
   const result=await send(redeem?'redeem':'checkout',auth,AbortSignal.timeout(15000),{
     sku:item.sku,request_id:id,...(redeem?{expected_balance:store.balance,expected_points:item.points}:{expected_cents:item.cents})
   })
