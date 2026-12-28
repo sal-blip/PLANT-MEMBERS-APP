@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="230 37 258 258">
+<title>Houseplant and Indoor Plant Care</title>
+<defs>
+<linearGradient id="light" x2=".7" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff6bb"/><stop offset="1" stop-color="#ffdc55"/></linearGradient>
+<linearGradient id="frame" gradientUnits="userSpaceOnUse" gradientTransform="translate(238 48) scale(241 234)" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#337a36"/><stop offset=".42" stop-color="#24672d"/><stop offset=".8" stop-color="#0a3714"/><stop offset="1" stop-color="#082f12"/></linearGradient>
+</defs>
+<rect x="405" y="59" width="38" height="77" rx="8" fill="#f9b91b"/>
+<path fill="url(#light)" d="M266 151 359 63 452 151V268H266Z"/>
+<path fill="url(#frame)" fill-rule="evenodd" d="M318 263C323 246 306 240 313 222C320 207 337 193 351 185C329 185 310 204 299 223C283 214 285 200 296 190C311 177 328 172 350 170C342 154 321 152 304 165C298 169 293 175 288 182C292 155 313 126 340 126C355 124 364 132 371 146C376 155 384 148 377 136C369 120 392 123 407 130C428 139 436 160 432 186C429 208 418 224 402 231C409 213 400 193 386 186C379 189 393 197 394 212C395 231 379 241 360 239C344 236 334 245 328 263Z M389 160C394 148 405 148 409 154C414 162 404 172 396 172C389 173 385 168 389 160Z"/>
+<path fill="url(#frame)" fill-rule="evenodd" d="M240 152 349 53Q359 43 369 53L476 151C483 159 478 174 464 169V259Q464 282 442 282H277Q255 282 255 260V169C242 174 234 164 240 152Z M278 149V256Q278 261 283 261H435Q440 261 440 256V149L359 74Z"/>
+</svg>

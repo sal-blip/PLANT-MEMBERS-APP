@@ -1,0 +1,654 @@
+--- a/club/vite.config.ts
++++ b/club/vite.config.ts
+@@ -7,8 +7,97 @@
+ import path from "path";
+ import { createHash } from "node:crypto";
+-import { readFileSync } from "fs";
++import { readFileSync, readdirSync } from "fs";
+ import overskillStableIds from "./vite-plugin-overskill-ids.js";
+ import overskillSdkImportGuard from "./vite-plugin-sdk-import-guard.js";
+ import overskillR2Assets from "./vite-plugin-overskill-r2-assets.js";
++
++// Build crawlable HTML from the same public route data used by PageHead.
++// Overskill resolves /path to /path.html. Keep the complete compiled app,
++// including authentication and install/update scripts, on every deep link.
++const shareOrigin = "https://app.houseplantclub.com"
++const sharePages: Record<string, [string, string, string]> = JSON.parse(
++  readFileSync(path.resolve(__dirname, "src/lib/sharePages.json"), "utf8")
++)
++function routeDocuments(): import("vite").Plugin {
++  const escape = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
++  const site = "HousePlant Club"
++  return {
++    name: "public-route-documents",
++    apply: "build",
++    enforce: "post",
++    generateBundle: {
++      order: "post",
++      handler(_, bundle) {
++        // Keep the 1200×630 card art out of the client bundle and offline cache.
++        const dir = path.resolve(__dirname, "scripts")
++        const cards = new Set<string>()
++        for (const file of readdirSync(dir).filter(n => /^social-\d+\.json$/.test(n))) {
++          const pack: Record<string,string> = JSON.parse(readFileSync(path.join(dir,file),"utf8"))
++          for (const [fileName, data] of Object.entries(pack)) {
++            if (!/^social\/[a-z0-9-]+\.jpg$/.test(fileName)) throw Error("Invalid card path")
++            this.emitFile({type:"asset",fileName,source:Buffer.from(data,"base64")})
++            cards.add(shareOrigin+"/"+fileName)
++          }
++        }
++        const entry = bundle["index.html"]
++        if (!entry || entry.type !== "asset") throw Error("No app shell for public route documents")
++        // Deduplicate the editor's large inline scripts across dozens of HTML
++        // files. Preserve ordering, script attributes, and the initial locale/
++        // domain routing script. Keep the root shell completely self-contained.
++        const original = String(entry.source)
++        const html = original.replace(/<script([^>]*)>([\s\S]*?)<\/script>/gi,
++          (tag: string, attrs: string, body: string) => {
++            if (body.length < 1500 || /\b(?:src|type)=/i.test(attrs)) return tag
++            const fileName = "assets/editor-"+createHash("sha256").update(body).digest("hex").slice(0,12)+".js"
++            this.emitFile({type:"asset", fileName, source:body})
++            return '<script'+attrs+' src="/'+fileName+'"></script>'
++          }).replace(/<!--[\s\S]*?-->/g, "")
++        const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0]
++        if (!head) throw Error("No head for public route documents")
++        const stripHead = (value:string) => value.replace(/<title\b[^>]*>[\s\S]*?<\/title>|<meta\b[^>]*\b(?:property|name)=["'](?:(?:og|twitter):[^"']+|description|robots)["'][^>]*>|<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, "")
++        const clean = stripHead(head)
++        const app = readFileSync(path.resolve(__dirname, "src/App.tsx"), "utf8")
++        const fixed = Array.from(app.matchAll(/<Route\s+path="(\/[a-z0-9/-]+)"/gi), m => m[1])
++        for (const route of new Set([...Object.keys(sharePages), ...fixed])) {
++          // Leave platform callback handlers and server-rendered Plant Answers alone.
++          if (/^\/(?:plant-answers|answers|callback|logged-out|access-denied)(?:\/|$)/i.test(route)) continue
++          if (!/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/i.test(route)) throw Error("Unexpected route: "+route)
++          const info = sharePages[route]
++          const tags = ["<title>"+escape(info?.[0] || site)+"</title>"]
++          const meta = (k:string, v:string) => tags.push('<meta '+(k.startsWith("og:") ? "property" : "name")+'="'+k+'" content="'+escape(v)+'">')
++          if (info) {
++            const [title, description, image] = info
++            if (!title || !description || !image.startsWith("https://")) throw Error("Incomplete share data for "+route)
++            tags.push('<link rel="canonical" href="'+shareOrigin+route+'">')
++            meta("description", description)
++            meta("og:type","website")
++            meta("og:site_name",site)
++            meta("og:url",shareOrigin+route)
++            meta("twitter:card","summary_large_image")
++            for (const prefix of ["og:", "twitter:"]) {
++              meta(prefix+"title",title)
++              meta(prefix+"description",description)
++              meta(prefix+"image",image)
++              meta(prefix+"image:alt",title)
++            }
++            if (image.startsWith(shareOrigin+"/social/")) {
++              if (!cards.has(image)) throw Error("Missing share card for "+route)
++              meta("og:image:width","1200")
++              meta("og:image:height","630")
++            }
++          } else {
++            meta("robots","noindex, follow")
++          }
++          const source = html.replace(head, () => clean.replace("</head>", () => tags.join("\n")+"\n</head>"))
++          if (route === "/") {
++            const mainHead = original.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)![0]
++            entry.source = original.replace(mainHead, () => stripHead(mainHead).replace("</head>", () => tags.join("\n")+"\n</head>"))
++          }
++          else this.emitFile({type:"asset",fileName:route.slice(1)+".html",source})
++        }
++      }
++    }
++  }
++}
+
+ // Read the icon/manifest data from disk instead of JSON module imports.
+@@ -134,4 +223,5 @@
+   },
+   plugins: [
++    routeDocuments(),
+     // CRITICAL: overskillStableIds MUST run BEFORE react()
+     // The plugin has enforce: 'pre' which makes it run before other plugins.
+@@ -219,5 +309,6 @@
+         // Serve the matching precached icon offline too. Workbox keeps its usual tracking exclusions.
+         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^appIcon$/],
+-        globPatterns: ["**/*.{js,css,html,svg,png,ico}"],
++        // Precache the root shell once, never every per-route copy.
++        globPatterns: ["**/*.{js,css,svg,png,ico}", "index.html", "answer-review.html"],
+         cleanupOutdatedCaches: true,
+         skipWaiting: true,
+--- a/club/src/App.tsx
++++ b/club/src/App.tsx
+@@ -14,6 +14,6 @@
+ import { PageEntrance } from '@/components/PageEntrance';
+ import '@/components/launch/garden.css';
+-import MemberPlantigotchi from '@/pages/MemberPlantigotchi';
+-import MemberGames from '@/pages/MemberGames';
++// Game pages load on demand — the Plantigotchi page references a 722KB engine.
++// (Declared as lazy below, after lazyPage is defined.)
+ import { ActivityTracker } from '@/components/launch/Activity';
+ // redeploy marker: inject push-delivery-engine scheduled task handler
+@@ -44,71 +44,75 @@
+ import { BannedScreen } from "@/components/BannedScreen";
+ import { useBanned } from "@/hooks/useBanned";
++// Only the landing shell, the 404 and the members layout stay in the EAGER
++// entry graph. Every other page is a lazy chunk (see lazyPage above).
+ import Index from "@/pages/Index";
+-import PlantCheckChallenge from "@/pages/PlantCheckChallenge";
+-import PlantDrop from "@/pages/PlantDrop";
+-import Dashboard from "@/pages/Dashboard";
+ import NotFound from "@/pages/NotFound";
++import MembersLayout from "@/components/MembersLayout";
++import { CommunityTopNav } from "@/components/CommunityChrome";
++import { ClubPaymentReturn } from "@/components/ClubPaymentReturn";
++const PlantCheckChallenge = lazyPage(() => import("@/pages/PlantCheckChallenge"));
++const PlantDrop = lazyPage(() => import("@/pages/PlantDrop"));
++const Dashboard = lazyPage(() => import("@/pages/Dashboard"));
+ // Release check (not linked from the app): opens every route in a separate browser tab
+ // and flags pages that throw, come up blank, or never finish loading.
+-import RouteSmokeTest from "@/pages/RouteSmokeTest";
+-import MembersLayout from "@/components/MembersLayout";
+-import MembersPlaceholder from "@/pages/MembersPlaceholder";
+-import { CommunityTopNav } from "@/components/CommunityChrome";
+-import MembersCoaching from "@/pages/MembersCoaching";
+-import MembersCustomPage from "@/pages/MembersCustomPage";
+-const MembersAdmin = lazy(() => import("@/pages/MembersAdmin"));
+-import MembersTeam from "@/pages/MembersTeam";
+-import AdminMemberDetail from "@/pages/AdminMemberDetail";
+-import MembersSuccessPath from "@/pages/MembersSuccessPath";
+-const MembersBti = lazy(() => import("@/pages/MembersBti"));
+-import MembersCourses from "@/pages/MembersCourses";
+-import MembersCourse from "@/pages/MembersCourse";
+-import MembersSoftware from "@/pages/MembersSoftware";
+-import CommunityFeed from "@/pages/CommunityFeed";
+-import PostDetail from "@/pages/PostDetail";
+-import PrivatePostDetail from "@/pages/PrivatePostDetail";
+-import CommunityNew from "@/pages/CommunityNew";
++const RouteSmokeTest = lazyPage(() => import("@/pages/RouteSmokeTest"));
++const MembersPlaceholder = lazyPage(() => import("@/pages/MembersPlaceholder"));
++const MembersCoaching = lazyPage(() => import("@/pages/MembersCoaching"));
++const MembersCustomPage = lazyPage(() => import("@/pages/MembersCustomPage"));
++const MembersAdmin = lazyPage(() => import("@/pages/MembersAdmin"));
++const MembersTeam = lazyPage(() => import("@/pages/MembersTeam"));
++const AdminMemberDetail = lazyPage(() => import("@/pages/AdminMemberDetail"));
++const MembersSuccessPath = lazyPage(() => import("@/pages/MembersSuccessPath"));
++const MembersBti = lazyPage(() => import("@/pages/MembersBti"));
++const MembersCourses = lazyPage(() => import("@/pages/MembersCourses"));
++const MembersCourse = lazyPage(() => import("@/pages/MembersCourse"));
++const MembersSoftware = lazyPage(() => import("@/pages/MembersSoftware"));
++const CommunityFeed = lazyPage(() => import("@/pages/CommunityFeed"));
++const PostDetail = lazyPage(() => import("@/pages/PostDetail"));
++const PrivatePostDetail = lazyPage(() => import("@/pages/PrivatePostDetail"));
++const CommunityNew = lazyPage(() => import("@/pages/CommunityNew"));
+ // CommunityMembers import removed — it renders inside MembersAdmin's "Community"
+ // tab (src/pages/MembersAdmin.tsx), not as a standalone route. The standalone
+ // /members/community/members path intentionally redirects to /members/admin?tab=community.
+-import CommunityMember from "@/pages/CommunityMember";
++const CommunityMember = lazyPage(() => import("@/pages/CommunityMember"));
+ // CommunityLeaderboard import commented out — the leaderboard is hidden deliberately
+ // (see the /members/community/leaderboard redirect below). Restore this import and the route
+ // element together if the leaderboard is brought back.
+ // import CommunityLeaderboard from "@/pages/CommunityLeaderboard";
+-import CommunityGuidelines from "@/pages/CommunityGuidelines";
+-import CommunityCollections from "@/pages/CommunityCollections";
+-import CommunityCollectionDetail from "@/pages/CommunityCollectionDetail";
+-import Messages from "@/pages/Messages";
+-import MessageThread from "@/pages/MessageThread";
+-import Onboarding from "@/pages/Onboarding";
+-import AdminPlantAnswers from "@/pages/AdminPlantAnswers";
+-import PlantAnswersLibrary from "@/pages/PlantAnswersLibrary";
+-import PlantAnswerDetail from "@/pages/PlantAnswerDetail";
+-import Shop from "@/pages/Shop";
+-import MemberPlantShop from "@/pages/MemberPlantShop";
+-import Gear from "@/pages/Gear";
+-import PlantHelper from "@/pages/PlantHelper";
+-import BlackFriday from "@/pages/BlackFriday";
++const CommunityGuidelines = lazyPage(() => import("@/pages/CommunityGuidelines"));
++const CommunityCollections = lazyPage(() => import("@/pages/CommunityCollections"));
++const CommunityCollectionDetail = lazyPage(() => import("@/pages/CommunityCollectionDetail"));
++const Messages = lazyPage(() => import("@/pages/Messages"));
++const MessageThread = lazyPage(() => import("@/pages/MessageThread"));
++const Onboarding = lazyPage(() => import("@/pages/Onboarding"));
++const AdminPlantAnswers = lazyPage(() => import("@/pages/AdminPlantAnswers"));
++const PlantAnswersLibrary = lazyPage(() => import("@/pages/PlantAnswersLibrary"));
++const PlantAnswerDetail = lazyPage(() => import("@/pages/PlantAnswerDetail"));
++const Shop = lazyPage(() => import("@/pages/Shop"));
++const MemberPlantShop = lazyPage(() => import("@/pages/MemberPlantShop"));
++const Gear = lazyPage(() => import("@/pages/Gear"));
++const PlantHelper = lazyPage(() => import("@/pages/PlantHelper"));
++const BlackFriday = lazyPage(() => import("@/pages/BlackFriday"));
+ // Public Founders sales funnel — Hook → Proof → Story → Offer. Mobile-first
+ // entry point for Facebook-group traffic; no login required to read.
+-import Founders from "@/pages/Founders";
++const Founders = lazyPage(() => import("@/pages/Founders"));
+ // "Open my membership" — the verified end of the Founders purchase journey.
+ // Shows the confirmed pass, the first thing to do, and the (disabled) upgrade
+ // arithmetic. Never grants access; the server-verified entitlement list decides.
+-import FoundersAccount from "@/pages/FoundersAccount";
++const FoundersAccount = lazyPage(() => import("@/pages/FoundersAccount"));
+ // Sequential founders funnel (Step 2). Each step is deliberately distraction-free
+ // — FunnelLayout only, no members chrome — so a buyer sees one offer at a time.
+-import FunnelToolkitOffer from "@/pages/funnel/FunnelToolkitOffer";
+-import FunnelUpgradeVip from "@/pages/funnel/FunnelUpgradeVip";
+-import FunnelDownsellStandard from "@/pages/funnel/FunnelDownsellStandard";
+-import FunnelUpgradeLifetime from "@/pages/funnel/FunnelUpgradeLifetime";
+-import FunnelWelcomeFounder from "@/pages/funnel/FunnelWelcomeFounder";
+-import FunnelCheckoutPage from "@/pages/funnel/FunnelCheckoutPage";
+-import Roadmap from "@/pages/Roadmap";
+-import { ClubPaymentReturn } from "@/components/ClubPaymentReturn";
+-import Membership from "@/pages/Membership";
+-import Rewards from "@/pages/Rewards";
+-import Digest from "@/pages/Digest";
++const FunnelToolkitOffer = lazyPage(() => import("@/pages/funnel/FunnelToolkitOffer"));
++const FunnelUpgradeVip = lazyPage(() => import("@/pages/funnel/FunnelUpgradeVip"));
++const FunnelDownsellStandard = lazyPage(() => import("@/pages/funnel/FunnelDownsellStandard"));
++const FunnelUpgradeLifetime = lazyPage(() => import("@/pages/funnel/FunnelUpgradeLifetime"));
++const FunnelWelcomeFounder = lazyPage(() => import("@/pages/funnel/FunnelWelcomeFounder"));
++const FunnelCheckoutPage = lazyPage(() => import("@/pages/funnel/FunnelCheckoutPage"));
++const Roadmap = lazyPage(() => import("@/pages/Roadmap"));
++const Membership = lazyPage(() => import("@/pages/Membership"));
++const Rewards = lazyPage(() => import("@/pages/Rewards"));
++const Digest = lazyPage(() => import("@/pages/Digest"));
++const MemberGames = lazyPage(() => import("@/pages/MemberGames"));
++const MemberPlantigotchi = lazyPage(() => import("@/pages/MemberPlantigotchi"));
+ import { overskill } from "@/lib/auth";
+ import { displayNameFor, readMemberProfile, withMemberProfileWrite } from "@/lib/community";
+@@ -129,4 +133,21 @@
+ // onComplete both converge here. Public route (buyer is anonymous on arrival).
+ const CheckoutCompletePage = lazy(() => import("@/routes/checkout-complete").catch(() => ({ default: () => <div>Redirecting...</div> })));
++
++// Route-level code splitting. Every page except the landing shell (Index) and
++// the 404 is loaded on demand, so the EAGER entry graph stays well under
++// Cloudflare's 6MB Worker asset limit instead of carrying ~40 pages plus the
++// 722KB Plantigotchi game bundle on first paint. lazyPage returns a component
++// with its own Suspense boundary, so existing <Page /> route JSX is unchanged.
++type AnyPage = React.ComponentType<any>;
++function lazyPage(loader: () => Promise<{ default: AnyPage }>) {
++  const Page = lazy(loader);
++  return function LazyRoutePage(props: any) {
++    return (
++      <Suspense fallback={<LoadingScreen />}>
++        <Page {...props} />
++      </Suspense>
++    );
++  };
++}
+
+ const queryClient = new QueryClient({
+--- a/club/src/components/PageHead.tsx
++++ b/club/src/components/PageHead.tsx
+@@ -2,212 +2,6 @@
+ import { useLocation } from 'react-router-dom'
+
+-const clubShare = new URL('/houseplant-club-share-v1.png', window.location.origin).href
+-const pages: Record<string, [string,string,string]> = {
+-  "/": [
+-    "Free Plant Care Tips & Member Deals | HousePlant Club",
+-    "Try a plant question, read a free care tip and join Bronze to save guides, find member deals and follow the next Free Plant Drop.",
+-    clubShare
+-  ],
+-  "/membership": [
+-    "Free Bronze & Founders Memberships | HousePlant Club",
+-    "See what Bronze includes for free. Compare Silver and Gold Founders rates and check the expected timing of Platinum and Diamond benefits.",
+-    clubShare
+-  ],
+-  "/founders": [
+-    "Founders Passes | HousePlant Club",
+-    "Enter Free Plant Drop or start with free Bronze. Compare the Silver and Gold annual Founders offers and see which benefits are still in development.",
+-    clubShare
+-  ],
+-  "/shop": [
+-    "Houseplant Shop | HousePlant Club",
+-    "Explore plant care resources and find a guide for the problem you are working on. Check the details before you buy.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-12/4f08ab68-adf0-418d-85e7-8c7fd89b2f06/image.png"
+-  ],
+-  "/gear": [
+-    "Houseplant Tools & Supplies | HousePlant Club",
+-    "Explore recommended pots, lighting, soil and tools by plant care need. See which links may earn the Club a commission.",
+-    "https://shop.plantonio.com/cdn/shop/files/zebra-succulent-3-pot-succulent-plantonio-37475832758430.png?v=1714665917"
+-  ],
+-  "/roadmap": [
+-    "A One-Week Houseplant Care Routine | HousePlant Club",
+-    "Choose a plant, check the pot and compare two photos over seven days. Try a free plant care routine before you join.",
+-    "https://shop.plantonio.com/cdn/shop/files/pothos-n-joy-4-pot-nursery-pot-indoor-plants-plantonio-37475794649246.png?v=1714667105"
+-  ],
+-  "/challenge/plant-check-in": [
+-    "7-Day Plant Check-In | HousePlant Club",
+-    "Is that brown spot spreading? Compare two photos a week apart and look up the symptoms in Plant Answers. No account needed for the exercise.",
+-    clubShare
+-  ],
+-  "/guides": [
+-    "Free Guide Previews | HousePlant Club",
+-    "Try a free Club care tip for your plant before signing in. Save picks with a free account and review individual guide offers in the library.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-21/d47f2c36-8013-4441-8a93-e89557d2fc29/image.png"
+-  ],
+-  "/plant-drop": [
+-    "Free Plant Drop | HousePlant Club",
+-    "Meet the featured houseplant, check the drawing schedule and visit Free Plant Drop for a chance to win. No purchase required.",
+-    "https://cdn11.bigcommerce.com/s-oqm1pc/images/stencil/1280x1280/products/6778/31348/6_PEPEROMIA_QUITO_TEMO_2.20.24.Square_1080x1080__88804.1749246747.jpg?c=3"
+-  ],
+-  "/guides/philodendron-mite-plan": [
+-    "Philodendron Spider Mite Plan | HousePlant Club",
+-    "Find practical first steps for dealing with an active spider mite infestation on your philodendron.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-12-12/d6edec20-7a25-4078-8b99-f9de7b12caa3/image.png"
+-  ],
+-  "/guides/philodendron-mite-recovery": [
+-    "Spider Mite Recovery for Philodendrons | HousePlant Club",
+-    "See what to look for as a philodendron recovers from spider mites, from pale patches to speckled leaves.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-12-12/40544e56-3422-4c4e-924f-19a444ea5b95/image.png"
+-  ],
+-  "/guides/oxalis-dormancy": [
+-    "Oxalis Dormancy | HousePlant Club",
+-    "Is your purple shamrock losing leaves? Learn how to recognize dormancy in Oxalis triangularis and decide when to water.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-12-09/119f4199-9e69-4ba9-8f87-451783ef6d2e/image.png"
+-  ],
+-  "/guides/save-water": [
+-    "Water-Saving Plant Care | HousePlant Club",
+-    "Explore ways to use water more efficiently and manage the cost of watering a large houseplant collection.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-12-09/c19e5dfc-8498-4b85-ac24-b1414650b6dd/image.png"
+-  ],
+-  "/guides/christmas-cactus-buds": [
+-    "Christmas Cactus Buds | HousePlant Club",
+-    "Check the potting mix and wrinkled segments on your Christmas cactus before watering a plant in bud.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-12-07/4ee13400-3ef4-48d2-a2cc-884299bb270c/image.png"
+-  ],
+-  "/guides/amaryllis-gift-kit": [
+-    "Amaryllis Gift Care Kit | HousePlant Club",
+-    "Give first-time amaryllis growers simple care instructions to go with their holiday bulb.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-21/d47f2c36-8013-4441-8a93-e89557d2fc29/image.png"
+-  ],
+-  "/guides/amaryllis-watering": [
+-    "Watering Amaryllis | HousePlant Club",
+-    "Help a new amaryllis owner decide when to water a gift bulb by checking the plant and potting mix.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-21/a52f8e97-ab57-4014-af69-eb24517e7edb/image.png"
+-  ],
+-  "/guides/amaryllis-care": [
+-    "Amaryllis Care Pro | HousePlant Club",
+-    "Preview Amaryllis Care Pro for practical advice you can share with someone growing their first holiday bulb.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-21/ea6aba23-3a07-4505-a02b-e4c3bc7f13bb/image.png"
+-  ],
+-  "/guides/root-cuttings": [
+-    "Root Cuttings in Soil | HousePlant Club",
+-    "Grow your collection on a budget with a practical guide to rooting houseplant cuttings in soil.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-21/b2631edd-9a23-48b3-b5a8-2f5074fb4eb6/image.png"
+-  ],
+-  "/guides/hydro-cue": [
+-    "Hydro Cue Essentials | HousePlant Club",
+-    "Learn which moisture clues to check before watering newly potted bromeliad pups in your apartment.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-12/82057a16-4685-460c-8a0b-f68b2554ba80/image.png"
+-  ],
+-  "/guides/bromeliad-care": [
+-    "Bromeliad Care Pro | HousePlant Club",
+-    "Explore the free Bromeliad Care Pro guide to caring for newly potted pups and interpreting dry leaf tips.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-12/4f08ab68-adf0-418d-85e7-8c7fd89b2f06/image.png"
+-  ],
+-  "/guides/alocasia-polly": [
+-    "Alocasia Polly Kit | HousePlant Club",
+-    "Learn how to raise humidity near your Alocasia Polly while keeping the rest of your apartment comfortable.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-06/ae77c4f7-660c-472c-a161-5328078a8a10/image.png"
+-  ],
+-  "/guides/propagation-playbook": [
+-    "Propagation Playbook | HousePlant Club",
+-    "Follow step-by-step methods for rooting cuttings and propagating new houseplants.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-09/3ddd3525-de35-4d03-9c62-171bb1a197a6/image.png"
+-  ],
+-  "/guides/pests-and-disease": [
+-    "Pest & Disease Field Guide | HousePlant Club",
+-    "Compare photos of common houseplant pests and diseases to help identify the problem and decide what to do next.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-09/23bdc5eb-d983-4e79-b01e-059bb3514cfe/image.png"
+-  ],
+-  "/guides/easy-hydroponics": [
+-    "Easy Hydroponics | HousePlant Club",
+-    "Plan your first home hydroponic setup around your space and the time you have to care for plants.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-05/48a2ac6f-4c5f-45dd-a05f-351bd47a85d5/image.png"
+-  ],
+-  "/guides/kids-plant-kits": [
+-    "Plant Kits for Kids | HousePlant Club",
+-    "Get ideas for a Halloween houseplant display that children can help arrange indoors.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-02/885908b7-5379-4b14-95a3-677bb823a236/image.png"
+-  ],
+-  "/guides/starter-kit": [
+-    "Free Plant Care Starter Kit | HousePlant Club",
+-    "Start caring for indoor plants with free, practical guides and checklists from the Plant Care Library.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-03/ca55a924-1a63-4ce5-b9ac-c4f75a0b2287/image.png"
+-  ],
+-  "/guides/pothos-care": [
+-    "Pothos Care | HousePlant Club",
+-    "Growing pothos in water? Learn what to check when the water level drops.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-01/ede8075c-5fad-44ad-beac-ce73bc054ee8/image.png"
+-  ],
+-  "/guides/kokedama": [
+-    "Choosing a Kokedama | HousePlant Club",
+-    "Explore how to choose and care for a kokedama and decide when a dry-looking moss ball needs water.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-01/eda58c54-0be6-421f-8cd9-0b213077d1ef/image.png"
+-  ],
+-  "/guides/aloe-pups": [
+-    "Aloe Pup Prodigy | HousePlant Club",
+-    "Learn how to grow pups from a mature aloe plant and prepare the young plants for sale.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-09-24/3b78f0b8-1488-42a4-9ca5-5fec658f3383/image.png"
+-  ],
+-  "/guides/monstera-moss-pole": [
+-    "Monstera Moss Pole | HousePlant Club",
+-    "Find a practical approach to keeping your monstera’s moss pole upright after a deep watering.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-09-20/b3c10376-74cc-4d1c-9fa4-90257dbb0907/image.png"
+-  ],
+-  "/guides/hydraplant": [
+-    "HydraPlant | HousePlant Club",
+-    "Preview the HydraPlant ebook for beginners who want a simpler way to decide when their houseplants need water.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-09-20/79361d63-2529-4c2c-85ba-888f24d05fe3/image.png"
+-  ],
+-  "/guides/plant-harmony": [
+-    "Plant Harmony | HousePlant Club",
+-    "Learn how to check for excess moisture and dry roots when a houseplant’s leaves start turning yellow.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-09-20/6576469b-c54c-4ee6-9975-4e863190962e/image.png"
+-  ],
+-  "/guides/propagation-kit": [
+-    "Houseplant Propagation Kit | HousePlant Club",
+-    "Use a consistent propagation routine to turn healthy cuttings into gift-ready houseplants.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-09-13/a93639e7-3179-4cd8-b081-332d4635e007/image.png"
+-  ],
+-  "/guides/spider-plant-babies": [
+-    "Potting Spider Plant Babies | HousePlant Club",
+-    "Learn a repeatable routine for potting rooted spider plant babies and caring for the new plants.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-09-13/56d303e5-189e-4d13-a8a0-ec1c0e7a40fa/image.png"
+-  ],
+-  "/guides/plant-revival": [
+-    "Plant Revival Pro | HousePlant Club",
+-    "Find out what to check first when you discover brown, soft roots on a struggling houseplant.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-09-13/16e8c465-1b4a-4c70-8faa-9c63fa7f9fbc/image.png"
+-  ],
+-  "/guides/tropical-plant-care": [
+-    "Tropical Plant Care Kit | HousePlant Club",
+-    "Prepare tropical plants for the move indoors and plan a winter care routine for your home.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-09-12/8b805d61-a695-442c-8152-84de7348a414/image.jpg"
+-  ],
+-  "/guides/apartment-plant-growth": [
+-    "New Leaves on Apartment Plants | HousePlant Club",
+-    "Help neglected apartment plants recover and watch for signs of healthy new leaf growth.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-09-12/a9447f81-a0d1-4039-b3d9-cb30c6281574/image.png"
+-  ],
+-  "/guides/root-care": [
+-    "RootCare Essentials | HousePlant Club",
+-    "Learn how to spot conditions that can lead to root rot before your houseplant starts to wilt or turn yellow.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-03/edae6903-ce79-4489-a2cb-faa42cd81d6c/image.png"
+-  ],
+-  "/guides/houseplant-care": [
+-    "Houseplant Care Course | HousePlant Club",
+-    "Explore the Houseplant Care Course and see how a regular care routine can help your indoor plants thrive.",
+-    clubShare
+-  ],
+-  "/guides/plant-checklists": [
+-    "Houseplant Checklists | HousePlant Club",
+-    "Preview printable houseplant checklists for keeping track of routine care across your indoor garden.",
+-    "https://assets-2-prod.whop.com/public/uploads/user_33017630/image/access_passes/2026-09-13/3923f312-b6bb-4bf5-b115-09991618588a.jpg"
+-  ],
+-  "/guides/complete-plant-mastery": [
+-    "Complete Plant Mastery | HousePlant Club",
+-    "Explore Complete Plant Mastery in the Plant Care Library and review the guide details before choosing your next plant care resource.",
+-    "https://assets-2-prod.whop.com/public/uploads/2026-10-02/3e392ae7-02f8-4c5d-a6f8-64eb6b540f65/image.png"
+-  ]
+-}
++import publicPages from "../lib/sharePages.json"
++const pages = publicPages as unknown as Record<string, [string,string,string]>
+ const origin = 'https://app.houseplantclub.com'
+ export function PageHead() {
+@@ -245,9 +39,9 @@
+   meta('og:url',page ? origin + path : '')
+   for (const old of document.head.querySelectorAll('link[rel=canonical],meta[property^="og:image:"]')) old.remove()
+-  meta('twitter:image:alt', image === clubShare ? 'HousePlant Club · What does your plant need?' : '')
+-  if (image === clubShare) {
+-    meta('og:image:alt', 'HousePlant Club · What does your plant need?')
+-    meta('og:image:width', '1200')
+-    meta('og:image:height', '630')
++  meta('twitter:image:alt',image ? title : '')
++  if (image) meta('og:image:alt',title)
++  if (image.startsWith(origin+'/social/')) {
++    meta('og:image:width','1200')
++    meta('og:image:height','630')
+   }
+   if (page) {
+--- a/drop/vite.config.ts
++++ b/drop/vite.config.ts
+@@ -7,8 +7,83 @@
+ import path from "path";
+ import { createHash } from "node:crypto";
+-import { readFileSync } from "fs";
++import { readFileSync, readdirSync } from "fs";
+ import overskillStableIds from "./vite-plugin-overskill-ids.js";
+ import overskillSdkImportGuard from "./vite-plugin-sdk-import-guard.js";
+ import overskillR2Assets from "./vite-plugin-overskill-r2-assets.js";
++
++// Build crawlable HTML from the same public route data used by PageHead.
++// Overskill resolves /path to /path.html. Keep the complete compiled app,
++// including authentication and install/update scripts, on every deep link.
++const shareOrigin = "https://app.freeplantdrop.com"
++const sharePages: Record<string, [string, string, string]> = JSON.parse(
++  readFileSync(path.resolve(__dirname, "src/lib/sharePages.json"), "utf8")
++)
++function routeDocuments(): import("vite").Plugin {
++  const escape = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
++  const site = "Free Plant Drop"
++  return {
++    name: "public-route-documents",
++    apply: "build",
++    enforce: "post",
++    generateBundle: {
++      order: "post",
++      handler(_, bundle) {
++        // Keep the 1200×630 card art out of the client bundle and offline cache.
++        const dir = path.resolve(__dirname, "scripts")
++        const cards = new Set<string>()
++        for (const file of readdirSync(dir).filter(n => /^social-\d+\.json$/.test(n))) {
++          const pack: Record<string,string> = JSON.parse(readFileSync(path.join(dir,file),"utf8"))
++          for (const [fileName, data] of Object.entries(pack)) {
++            if (!/^social\/[a-z0-9-]+\.jpg$/.test(fileName)) throw Error("Invalid card path")
++            this.emitFile({type:"asset",fileName,source:Buffer.from(data,"base64")})
++            cards.add(shareOrigin+"/"+fileName)
++          }
++        }
++        const entry = bundle["index.html"]
++        if (!entry || entry.type !== "asset") throw Error("No app shell for public route documents")
++        const html = String(entry.source)
++        const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0]
++        if (!head) throw Error("No head for public route documents")
++        const clean = head.replace(/<title\b[^>]*>[\s\S]*?<\/title>|<meta\b[^>]*\b(?:property|name)=["'](?:(?:og|twitter):[^"']+|description|robots)["'][^>]*>|<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, "")
++        const app = readFileSync(path.resolve(__dirname, "src/App.tsx"), "utf8")
++        const fixed = Array.from(app.matchAll(/<Route\s+path="(\/[a-z0-9/-]+)"/gi), m => m[1])
++        for (const route of new Set([...Object.keys(sharePages), ...fixed])) {
++          // Leave platform callback handlers and server-rendered Plant Answers alone.
++          if (/^\/(?:plant-answers|answers|callback|logged-out|access-denied)(?:\/|$)/i.test(route)) continue
++          if (!/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/i.test(route)) throw Error("Unexpected route: "+route)
++          const info = sharePages[route]
++          const tags = ["<title>"+escape(info?.[0] || site)+"</title>"]
++          const meta = (k:string, v:string) => tags.push('<meta '+(k.startsWith("og:") ? "property" : "name")+'="'+k+'" content="'+escape(v)+'">')
++          if (info) {
++            const [title, description, image] = info
++            if (!title || !description || !image.startsWith("https://")) throw Error("Incomplete share data for "+route)
++            tags.push('<link rel="canonical" href="'+shareOrigin+route+'">')
++            meta("description", description)
++            meta("og:type","website")
++            meta("og:site_name",site)
++            meta("og:url",shareOrigin+route)
++            meta("twitter:card","summary_large_image")
++            for (const prefix of ["og:", "twitter:"]) {
++              meta(prefix+"title",title)
++              meta(prefix+"description",description)
++              meta(prefix+"image",image)
++              meta(prefix+"image:alt",title)
++            }
++            if (image.startsWith(shareOrigin+"/social/")) {
++              if (!cards.has(image)) throw Error("Missing share card for "+route)
++              meta("og:image:width","1200")
++              meta("og:image:height","630")
++            }
++          } else {
++            meta("robots","noindex, follow")
++          }
++          const source = html.replace(head, () => clean.replace("</head>", () => tags.join("\n")+"\n</head>"))
++          if (route === "/") entry.source = source
++          else this.emitFile({type:"asset",fileName:route.slice(1)+".html",source})
++        }
++      }
++    }
++  }
++}
+
+ const installIconFiles: Record<string, string> = JSON.parse(
+@@ -150,4 +225,5 @@
+   },
+   plugins: [
++    routeDocuments(),
+     // CRITICAL: overskillStableIds MUST run BEFORE react()
+     // The plugin has enforce: 'pre' which makes it run before other plugins.
+@@ -209,5 +285,6 @@
+         // Serve the matching precached icon offline too. Workbox keeps its usual tracking exclusions.
+         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^appIcon$/],
+-        globPatterns: ["**/*.{js,css,html,svg,png,ico}"],
++        // Precache the root shell once, never every per-route copy.
++        globPatterns: ["**/*.{js,css,svg,png,ico}", "index.html"],
+         cleanupOutdatedCaches: true,
+         skipWaiting: true,
+--- a/drop/src/pages/Index.tsx
++++ b/drop/src/pages/Index.tsx
+@@ -341,6 +341,10 @@
+
+   // ---- Share actions (unlock a sharing bonus) ----
+-  const shareUrl = typeof window !== "undefined" ? window.location.origin + "/" : "";
+-  const shareText = `Enter to win a free ${drop?.name || "houseplant"} 🌿 ${shareUrl}`;
++  const shareUrl = "https://app.freeplantdrop.com/";
++  const shareText = active && !previewHost
++    ? `Enter for a chance to win a free ${active.name || "houseplant"} 🌿 No purchase necessary. ${shareUrl}`
++    : next && !previewHost
++      ? `See when the next Free Plant Drop opens for ${next.name || "a houseplant"} 🌿 ${shareUrl}`
++      : `Follow Free Plant Drop for the next giveaway. Preregistration is separate from entry. 🌿 ${shareUrl}`;
+
+   const onShareText = () => {
+--- a/drop/src/components/PageHead.tsx
++++ b/drop/src/components/PageHead.tsx
+@@ -2,16 +2,6 @@
+ import { useLocation } from 'react-router-dom'
+
+-const pages: Record<string, [string,string,string]> = {
+-  "/": [
+-    "Free Plant Drop | Enter a Free Houseplant Giveaway",
+-    "See the featured houseplant, check when entries open and enter the free drawing. No purchase required.",
+-    new URL('/free-plant-drop-share-v1.png', window.location.origin).href
+-  ],
+-  "/winners": [
+-    "Houseplant Giveaway Winners | Free Plant Drop",
+-    "See past Free Plant Drop drawings, the plants given away and the winners announced by our team.",
+-    "https://shop.plantonio.com/cdn/shop/files/pothos-n-joy-4-pot-nursery-pot-indoor-plants-plantonio-37475794649246.png?v=1714667105"
+-  ]
+-}
++import publicPages from "../lib/sharePages.json"
++const pages = publicPages as unknown as Record<string, [string,string,string]>
+ const origin = 'https://app.freeplantdrop.com'
+ export function PageHead() {
+@@ -43,8 +33,9 @@
+     meta('og:url',page ? origin + path : '')
+     for (const old of document.head.querySelectorAll('link[rel=canonical],meta[property^="og:image:"]')) old.remove()
+-    if (path === '/') {
++    meta('twitter:image:alt',image ? title : '')
++    if (image) meta('og:image:alt',title)
++    if (image.startsWith(origin+'/social/')) {
+       meta('og:image:width','1200')
+       meta('og:image:height','630')
+-      meta('og:image:alt','Free Plant Drop · Win a new houseplant. No purchase required.')
+     }
+     if (page) {

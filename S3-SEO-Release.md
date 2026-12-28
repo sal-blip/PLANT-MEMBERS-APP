@@ -1,5 +1,7 @@
 # Search and sharing preview • December 21, 2026
 
+See the [December 28 follow-up](search-sharing/README.md) for updated preview results and remaining work.
+
 **Review in Overskill before publishing.** This pass used two authorized AI requests, one for each preview. Direct source uploads also refreshed the previews. No site was published, and no live settings, billing, entries, memberships or DNS records were changed. ClickFunnels remains deferred.
 
 ## Open in preview

@@ -7,6 +7,9 @@
 
 ## Release notes
 
+- [Search and sharing, December 28](search-sharing/README.md) covers the new preview cards, release checks and ClickFunnels handoff.
+- [Member plans and permissions](membership/review/README.md) maps roles, access and the lifetime upgrade risk.
+
 - [Plant Points and checkout handoff](rewards/README.md) covers server check-ins, the publish checklist and pending payment verification.
 - [Plant Helper](plant-helper/README.md) covers the Back and mobile layout repairs, preview admin controls and the separate token accounting prototype.
 
