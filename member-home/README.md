@@ -10,6 +10,8 @@ The member home keeps the original Launch Pad address and uses the name **HouseP
 
 ## Header and menu
 
+The header is 56 pixels tall at the default text size. The full home logo is 48 pixels square with a 64 × 48 pixel link. The limited layout uses a 30 pixel phone logo and a 27 pixel menu logo. The community sticky offset follows the header height.
+
 The award icon immediately left of the home logo opens [Rewards](https://preview-erblbx.overskill.app/members/rewards). The icon carries the unread points badge or pending action indicator. The menu list no longer repeats Rewards. On phones, the shortcut is available both in the top bar and in the open drawer.
 
 The full menu starts with HousePlant Club, Community and Plant Care Library when Community is enabled for that member. The Community arrow only toggles its submenu. Limited access still offers Plant Answers without exposing the full Community. The visible duplicate HousePlant Club title is gone from both home layouts. Both retain a level-one heading for screen readers.
@@ -37,4 +39,6 @@ Apply the frontend patches in sequence with `git apply --unidiff-zero` from the 
 3. [Dashboard order and points card removal](home-order.patch) follows preview 1053343. Overskill verified preview 1053361, followed by production 1053388.
 4. [Rewards shortcut and Community order](menu-header.patch) follows production 1053388.
 
-Overskill verified preview **1053428**. [Phone header](rewards-header.png) shows the award with no unread points. The full phone header uses five evenly spaced controls. At 320, 390 and 600 pixels, layout tests checked the center of the logo, the midpoint between the menu and logo for Rewards, and vertical alignment within one pixel. Tests on simulated accounts also covered desktop, the limited layout, closing the drawer when opening Rewards, home navigation, the Community submenu, the unread badge and the pending action indicator. This change awaits manual publication.
+Overskill verified preview **1053428**. [Phone header](rewards-header.png) shows the award with no unread points. The full phone header uses five evenly spaced controls. At 320, 390 and 600 pixels, layout tests checked the center of the logo, the midpoint between the menu and logo for Rewards, and vertical alignment within one pixel. Tests on simulated accounts also covered desktop, the limited layout, closing the drawer when opening Rewards, home navigation, the Community submenu, the unread badge and the pending action indicator. Production build 1053441 followed this preview.
+
+[Compact header patch](compact-header.patch) follows production 1053441. Overskill verified preview 1053472. The [phone header](compact-header.png) shows the midpoint logo size. Six simulated navigation checks and four badge checks passed against the preview assets. Manual publication is pending.
