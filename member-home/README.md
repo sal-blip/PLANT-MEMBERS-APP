@@ -8,6 +8,12 @@ The member home keeps the original Launch Pad address and uses the name **HouseP
 - [Plant care and learning](https://preview-erblbx.overskill.app/dashboard#plant-care)
 - [Learning paths](https://preview-erblbx.overskill.app/dashboard#learning-paths)
 
+## Header and menu
+
+The award icon immediately left of the home logo opens [Rewards](https://preview-erblbx.overskill.app/members/rewards). The icon carries the unread points badge or pending action indicator. The menu list no longer repeats Rewards. On phones, the shortcut is available both in the top bar and in the open drawer.
+
+The full menu starts with HousePlant Club, Community and Plant Care Library when Community is enabled for that member. The Community arrow only toggles its submenu. Limited access still offers Plant Answers without exposing the full Community. The visible duplicate HousePlant Club title is gone from both home layouts. Both retain a level-one heading for screen readers.
+
 ## Home and menu changes
 
 Sign in to see the dashboard. In the full member view, Community sits immediately under Plant Weather. The dismissible What’s Coming notice sits directly above the membership card and respects prior dismissals. The separate community invitation remains configurable. The Plant Points card is off the dashboard in both layouts. Members can still check their balance and streak through Rewards.
@@ -28,4 +34,7 @@ Apply the frontend patches in sequence with `git apply --unidiff-zero` from the 
 
 1. [Combined member home](houseplant-club.patch) followed the [Whop release](../plant-helper/README.md) at build 1053160. Preview 1053210 was followed by production 1053215. [Earlier phone layout](mobile.png) shows the inline catalog before cleanup.
 2. [Library menu](library-menu.patch) follows production 1053215. Overskill verified preview 1053343.
-3. [Dashboard order and points card removal](home-order.patch) follows preview 1053343. Overskill verified preview 1053361. Publication is manual.
+3. [Dashboard order and points card removal](home-order.patch) follows preview 1053343. Overskill verified preview 1053361, followed by production 1053388.
+4. [Rewards shortcut and Community order](menu-header.patch) follows production 1053388.
+
+Overskill verified preview **1053428**. [Phone header](rewards-header.png) shows the award with no unread points. The full phone header uses five evenly spaced controls. At 320, 390 and 600 pixels, layout tests checked the center of the logo, the midpoint between the menu and logo for Rewards, and vertical alignment within one pixel. Tests on simulated accounts also covered desktop, the limited layout, closing the drawer when opening Rewards, home navigation, the Community submenu, the unread badge and the pending action indicator. This change awaits manual publication.

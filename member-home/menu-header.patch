@@ -1,0 +1,183 @@
+--- a/src/components/EarlyClub.tsx
++++ b/src/components/EarlyClub.tsx
+@@ -0,0 +1 @@
++import { RewardsShortcut } from '@/components/RewardsShortcut'
+@@ -4 +5 @@
+-import { ArrowLeft, ArrowRight, Award, BookOpen, ChevronRight, Camera, Home, Crown, ExternalLink, Leaf, LogOut, MessageCircleQuestion, Moon, Settings, ShoppingBag, Sun, Wrench } from 'lucide-react'
++import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Camera, Home, Crown, ExternalLink, Leaf, LogOut, MessageCircleQuestion, Moon, Settings, ShoppingBag, Sun, Wrench } from 'lucide-react'
+@@ -25 +25,0 @@
+-  ['/members/rewards','Rewards', Award],
+@@ -33 +33,4 @@
+-    <Link to="/dashboard" onClick={close} className="flex items-center gap-2 pr-6 font-display text-lg"><img data-app-icon src="/houseplant-gradient.svg" alt="" className="size-9 shrink-0" />HousePlant Club</Link>
++    <div className="flex items-center gap-1 pr-6 md:pr-0">
++      <RewardsShortcut onNavigate={close} />
++      <Link to="/dashboard" aria-label="HousePlant Club home" onClick={close} className="flex min-h-11 items-center gap-2 font-display text-base"><img data-app-icon src="/houseplant-gradient.svg" alt="" className="size-9 shrink-0" />HousePlant Club</Link>
++    </div>
+@@ -36 +39 @@
+-        <Icon aria-hidden className={'size-5 '+(title==='Rewards'?'text-amber-500':'')}/>{title}
++        <Icon aria-hidden className="size-5"/>{title}
+@@ -50,2 +52,0 @@
+-  const {wallet}=useRewards()
+-  const points=wallet?.unread_points || 0
+@@ -56 +57 @@
+-    <header className="sticky top-0 z-30 grid grid-cols-[48px_1fr_48px] items-center border-b bg-card px-2 py-1.5 md:hidden">
++    <header className="sticky top-0 z-30 grid grid-cols-[repeat(5,2.75rem)] items-center justify-between border-b bg-card px-3 py-1.5 md:hidden">
+@@ -58,3 +59 @@
+-        <SheetTrigger aria-label={points ? "Open Club menu · "+points+" new Plant Points" : "Open Club menu"} className="relative grid size-12 place-items-center text-primary"><MenuLeafIcon/>
+-          {points>0 && <span key={wallet?.through} aria-hidden className="absolute right-0.5 top-0.5 grid min-h-4 min-w-4 place-items-center rounded-full bg-amber-300 px-1 text-[10px] font-bold text-amber-950 motion-safe:animate-[s3-reward-shimmer_1.3s_ease-out_1]">{points>99?'99+':points}</span>}
+-        </SheetTrigger>
++        <SheetTrigger aria-label="Open Club menu" className="grid size-11 place-items-center text-primary"><MenuLeafIcon/></SheetTrigger>
+@@ -65,2 +64,2 @@
+-      <Link to="/dashboard" className="flex items-center justify-center gap-2 text-center font-display text-base tracking-tight"><img data-app-icon src="/houseplant-gradient.svg" alt="" className="size-9 shrink-0" />HousePlant Club</Link>
+-      <Link aria-label="Rewards" className="grid size-12 place-items-center text-amber-600 dark:text-amber-400" to="/members/rewards"><Award size={23}/></Link>
++      <RewardsShortcut />
++      <Link to="/dashboard" aria-label="HousePlant Club home" className="grid size-11 place-items-center"><img data-app-icon src="/houseplant-gradient.svg" alt="" className="size-10" /></Link>
+@@ -160,2 +159,2 @@
+-    <div className="flex flex-wrap items-center justify-between gap-2">
+-      <h1 className="font-display text-3xl tracking-tight sm:text-4xl">HousePlant Club</h1>
++    <div className="flex justify-end">
++      <h1 className="sr-only">HousePlant Club</h1>
+--- a/src/components/MembersLayout.tsx
++++ b/src/components/MembersLayout.tsx
+@@ -1 +1,2 @@
+-import { RewardsProvider, useRewards } from '@/hooks/useRewards'
++import { RewardsShortcut } from '@/components/RewardsShortcut'
++import { RewardsProvider } from '@/hooks/useRewards'
+@@ -12 +12,0 @@
+-  Award,
+@@ -122,0 +123,3 @@
++  const items = memberMenu(navItems, isAdmin)
++  const community = items.find(item => item.route_path === '/members/community')
++  const CommunityIcon = iconFor(community?.icon)
+@@ -128,0 +132,19 @@
++    {community && <div>
++      <div className={'flex items-stretch rounded-xl border ' + (inCommunity
++        ? 'garden-tile bg-primary text-primary-foreground'
++        : 'border-transparent')}>
++        <NavLink to="/members/community" onClick={onNavigate}
++          className="flex min-w-0 flex-1 items-center gap-3 rounded-l-xl px-4 py-3 text-sm font-semibold hover:bg-current/5">
++          <CommunityIcon size={19} aria-hidden="true" />{community.label}
++        </NavLink>
++        <button type="button" aria-controls={submenuId} aria-expanded={expanded}
++          aria-label={expanded ? 'Collapse Community submenu' : 'Expand Community submenu'}
++          className="grid min-h-11 w-11 shrink-0 place-items-center rounded-r-xl hover:bg-current/10 focus-visible:outline focus-visible:outline-2"
++          onClick={() => setExpanded(open => !open)}>
++          <ChevronDown size={17} aria-hidden="true" className={expanded ? 'rotate-180' : ''} />
++        </button>
++      </div>
++      <div id={submenuId} hidden={!expanded}>
++        {expanded && <CommunitySections canManage={!loading && isAdmin} onNavigate={onNavigate} />}
++      </div>
++    </div>}
+@@ -132 +153,0 @@
+-    <NavLink to="/members/rewards" onClick={onNavigate} className={({ isActive }) => 'flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold ' + (isActive ? 'garden-tile bg-primary text-primary-foreground' : 'border-transparent hover:bg-accent')}><Award size={19} className="text-amber-500" aria-hidden="true" />Rewards</NavLink>
+@@ -134 +155 @@
+-    {memberMenu(navItems, isAdmin).map(item => {
++    {items.filter(item => item.route_path !== '/members/community').map(item => {
+@@ -137,21 +157,0 @@
+-      if (to === '/members/community') {
+-        return <div key={item.id}>
+-          <div className={'flex items-stretch rounded-xl border ' + (inCommunity
+-            ? 'garden-tile bg-primary text-primary-foreground'
+-            : 'border-transparent')}>
+-            <NavLink to={to} onClick={onNavigate}
+-              className="flex min-w-0 flex-1 items-center gap-3 rounded-l-xl px-4 py-3 text-sm font-semibold hover:bg-current/5">
+-              <Icon size={19} aria-hidden="true" />{item.label}
+-            </NavLink>
+-            <button type="button" aria-controls={submenuId} aria-expanded={expanded}
+-              aria-label={expanded ? 'Collapse Community submenu' : 'Expand Community submenu'}
+-              className="grid min-h-11 w-11 shrink-0 place-items-center rounded-r-xl hover:bg-current/10 focus-visible:outline focus-visible:outline-2"
+-              onClick={() => setExpanded(open => !open)}>
+-              <ChevronDown size={17} aria-hidden="true" className={expanded ? 'rotate-180' : ''} />
+-            </button>
+-          </div>
+-          <div id={submenuId} hidden={!expanded}>
+-            {expanded && <CommunitySections canManage={!loading && isAdmin} onNavigate={onNavigate} />}
+-          </div>
+-        </div>
+-      }
+@@ -304,3 +303,0 @@
+-  const { wallet } = useRewards()
+-  const rewardCount = wallet?.unread_points ?? 0
+-  const hasRewardUpdate = rewardCount > 0 || wallet?.action_waiting
+@@ -328,23 +325,22 @@
+-      <header className="app-header-shadow member-masthead sticky top-0 z-40 grid grid-cols-[5.5rem_minmax(0,1fr)_5.5rem] items-center bg-transparent px-3 md:hidden">
+-        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+-          <SheetTrigger asChild>
+-            <button
+-              className="relative grid h-12 w-12 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+-              aria-label={hasRewardUpdate ? `Open menu · ${rewardCount > 0 ? rewardCount + " new Plant Points" : "Reward update"}` : "Open menu"}
+-            >
+-              <MenuLeafIcon />
+-              {hasRewardUpdate && <span key={String(wallet?.through) + rewardCount + String(wallet?.action_waiting)} aria-hidden="true"
+-                className="absolute right-0.5 top-0.5 grid min-h-4 min-w-4 place-items-center rounded-full bg-amber-300 px-0.5 text-[9px] font-bold text-amber-950 motion-safe:animate-[s3-reward-shimmer_1.3s_ease-out_1]">{rewardCount > 0 ? rewardCount > 99 ? '99+' : rewardCount : ''}</span>}
+-            </button>
+-          </SheetTrigger>
+-          <SheetContent side="left" onCloseAutoFocus={onDrawerClosed} className="botanical-menu flex w-72 flex-col bg-card p-0">
+-            <div className="app-header-shadow member-masthead relative flex shrink-0 items-center justify-center px-12">
+-              <SidebarBrand onNavigate={() => setMenuOpen(false)} />
+-            </div>
+-            <div className="flex-1 overflow-y-auto">
+-              <SidebarNav onNavigate={() => setMenuOpen(false)} />
+-            </div>
+-            <SidebarAccount onNavigate={() => setMenuOpen(false)} onOpenSettings={openSettingsFromDrawer} />
+-          </SheetContent>
+-        </Sheet>
+-        <div className="flex min-w-0 justify-center px-1">
++      <header className="app-header-shadow member-masthead sticky top-0 z-40 grid grid-cols-[repeat(5,2.75rem)] items-center justify-between bg-transparent px-3 md:hidden">
++        <div className="contents">
++          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
++            <SheetTrigger asChild>
++              <button aria-label="Open menu" className="grid size-11 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground">
++                <MenuLeafIcon />
++              </button>
++            </SheetTrigger>
++            <SheetContent side="left" onCloseAutoFocus={onDrawerClosed} className="botanical-menu flex w-72 flex-col bg-card p-0">
++              <div className="app-header-shadow member-masthead relative grid shrink-0 grid-cols-[1fr_4rem_1fr] items-center justify-items-center">
++                <RewardsShortcut onNavigate={() => setMenuOpen(false)} />
++                <SidebarBrand onNavigate={() => setMenuOpen(false)} />
++              </div>
++              <div className="flex-1 overflow-y-auto">
++                <SidebarNav onNavigate={() => setMenuOpen(false)} />
++              </div>
++              <SidebarAccount onNavigate={() => setMenuOpen(false)} onOpenSettings={openSettingsFromDrawer} />
++            </SheetContent>
++          </Sheet>
++          <RewardsShortcut />
++        </div>
++        <div className="flex w-16 justify-self-center justify-center">
+@@ -353 +349 @@
+-        <div className="flex shrink-0 items-center"><InviteButton />{mobile && <NotificationBell withSetup />}</div>
++        <div className="contents"><InviteButton />{mobile && <NotificationBell withSetup />}</div>
+@@ -358,0 +355 @@
++          <div className="flex justify-center"><RewardsShortcut /></div>
+--- /dev/null
++++ b/src/components/RewardsShortcut.tsx
+@@ -0,0 +1,22 @@
++import { Award } from 'lucide-react'
++import { NavLink } from 'react-router-dom'
++import { useRewards } from '@/hooks/useRewards'
++
++export function RewardsShortcut({ onNavigate }: { onNavigate?: () => void }) {
++  const { wallet } = useRewards()
++  const count = wallet?.unread_points ?? 0
++  const update = count > 0 ? count + ' new Plant Points' : wallet?.action_waiting ? 'Reward update' : ''
++
++  return (
++    <NavLink to="/members/rewards" onClick={onNavigate} title="Rewards"
++      aria-label={update ? 'Rewards · ' + update : 'Rewards'}
++      className="relative grid size-11 shrink-0 place-items-center rounded-xl text-amber-700 hover:bg-amber-500/10 focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-amber-500/15 dark:text-amber-400">
++      <Award size={23} aria-hidden />
++      {update && <span key={wallet?.through} aria-hidden
++        className={'absolute right-0 top-0 grid place-items-center rounded-full bg-amber-300 text-[10px] font-bold text-amber-950 motion-safe:animate-[s3-reward-shimmer_1.3s_ease-out_1] ' +
++          (count ? 'min-h-4 min-w-4 px-0.5' : 'size-2.5 right-1 top-1')}>
++        {count > 99 ? '99+' : count || null}
++      </span>}
++    </NavLink>
++  )
++}
+--- a/src/pages/Dashboard.tsx
++++ b/src/pages/Dashboard.tsx
+@@ -48 +48 @@
+-      <h1 className="font-display text-2xl font-bold tracking-tight">HousePlant Club</h1>
++      <h1 className="sr-only">HousePlant Club</h1>
